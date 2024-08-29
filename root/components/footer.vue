@@ -20,8 +20,8 @@ const navigateToContactUs = () => {
     <v-container class="container">
         <div class="d-flex flex-column content">
             <div class="footer-head" style="width: 100%;">
-                <div class="d-flex" style="width: 100%;">
-                    <div class="d-flex flex-column ga-8 pt-15 pl-12" style="flex: 1;">
+                <div class="d-flex schedule-learn-container" style="width: 100%;">
+                    <div class="d-flex flex-column ga-8 pt-15 pl-12 schedule-learn" style="flex: 1;">
                         <div class="d-flex flex-column ga-5">
                             <div class="schedule-footer">
                                 Schedule your own 1.1 session with one of our cloud expert
@@ -30,7 +30,7 @@ const navigateToContactUs = () => {
                                 Learn about our suite of cloud workload automation and optimization solutions.
                             </div>
                         </div>
-                        <div class="d-flex ga-5">
+                        <div class="d-flex ga-5 scedule-demo-btn">
                             <v-btn density="default" class="schedule-btn">Schedule a Call
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"
                                     fill="none">
@@ -246,7 +246,7 @@ const navigateToContactUs = () => {
     gap: 50px;
 }
 
-.footer-body-left-top {
+/* .footer-body-left-top {
     color: #000;
     font-family: Tobias;
     font-size: 36px;
@@ -254,16 +254,16 @@ const navigateToContactUs = () => {
     font-weight: 900;
     line-height: normal;
     text-transform: capitalize;
-}
+} */
 
-.footer-body-left-bottom {
+/* .footer-body-left-bottom {
     color: var(--Text-Primary, #231F20);
     font-family: Inter;
     font-size: 20px;
     font-style: normal;
     font-weight: 400;
     line-height: 155%;
-}
+} */
 
 .footer-body-right {
     display: flex;
@@ -350,9 +350,11 @@ const navigateToContactUs = () => {
     .schedule-footer {
         font-size: 36px;
     }
+
     .footer-body {
         gap: 100px !important;
     }
+
     .fbr-right {
         gap: 50px !important;
     }
@@ -365,8 +367,13 @@ const navigateToContactUs = () => {
     }
 
     .content {
+        padding-top: 0;
         gap: 50px;
         width: 100%;
+    }
+
+    .footer-head {
+        height: 50%;
     }
 
     .footer-head-top {
@@ -374,39 +381,56 @@ const navigateToContactUs = () => {
     }
 
     .footer-head-bottom {
-        font-size: 45px;
+        font-size: 32px;
+    }
+
+    .schedule-learn-container {
+        flex-direction: column;
+    }
+
+    .schedule-learn {
+        padding: 40px 20px 40px 20px !important;
+    }
+
+    .scedule-demo-btn {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .scedule-demo-btn button {
+        width: 197px;
     }
 
     .footer-body {
         flex-direction: column;
-        gap: 50px;
+        gap: 50px !important;
     }
 
     .footer-body-left {
         gap: 25px;
     }
 
-    .footer-bottom-left {
+    /* .footer-bottom-left {
         font-size: 16px;
-    }
+    } */
 
     .footer-body-right {
         width: 100%;
         flex-direction: column;
-        gap: 50px;        
+        gap: 50px;
     }
 
     .fbr-right {
         justify-content: space-between;
     }
 
-    .footer-body-left-top {
+    /* .footer-body-left-top {
         font-size: 30px;
-    }
+    } */
 
-    .footer-body-left-bottom {
+    /* .footer-body-left-bottom {
         font-size: 18px;
-    }
+    } */
 
     .footer-bottom {
         flex-direction: column;
@@ -416,6 +440,10 @@ const navigateToContactUs = () => {
     .fbr-left,
     .fbr-right {
         font-size: 20px;
+    }
+
+    .fbr-right {
+        flex-direction: column;
     }
 }
 

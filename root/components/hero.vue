@@ -4,7 +4,7 @@
 
 <template>
     <div class="hero">
-        <div class="d-flex flex-column justify-center align-center ga-5">
+        <div class="d-flex flex-column justify-center align-center ga-5 hero-container">
             <div class="d-flex justify-center align-center ga-1 pa-2 hero-featured-bg" data-aos="fade-up" data-aos-delay="100">
                 <v-btn density="default" class="hero-featured">Featurd
                 </v-btn>
@@ -43,7 +43,7 @@
                 </v-btn>
 
             </div>
-            <div class="d-flex mt-n10">
+            <div class="d-flex mt-n10 hero-img-container">
                 <img class="hero-img" src="../assets/images/hero.png" alt="hero" />
             </div>
         </div>
@@ -118,7 +118,7 @@
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
     .hero-title {
-        font-size: 44px;
+        font-size: 44px;        
     }
 
     .hero-sub-title {
@@ -143,7 +143,26 @@
 }
 
 /* Further adjustments for smaller screens */
-@media screen and (max-width: 768px) {}
+@media screen and (max-width: 768px) {
+    .hero-container {
+        width: 90%;
+    }
+    .hero-title {
+        font-size: 40px;
+        text-align: center;
+    }
+    .hero-sub-title {
+        width: 90%;;
+        font-size: 20px;
+    }
+    .click {
+        margin-top: 0;
+        margin-right: 70px;
+    }
+    .hero-img-container {
+        margin-top: -20px !important;
+    }
+}
 
 @media screen and (max-width: 480px) {}
 </style>

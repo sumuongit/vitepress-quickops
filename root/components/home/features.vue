@@ -34,14 +34,14 @@ const toggleExpand = (index, newPath) => {
                         Platform
                     </div>
                     <div v-for="(feature, index) in features" :key="index" class="feature-item"
-                        @click="toggleExpand(index, feature.imgSrc)">                        
+                        @click="toggleExpand(index, feature.imgSrc)">
                         <p
                             :class="{ 'inactive-feature pb-7': expandedIndex != index, 'active-feature pb-7': expandedIndex === index }">
                             {{ feature.title }}
-                        </p>                        
+                        </p>
                         <div v-if="expandedIndex === index" class="feature-content">
                             <p class="pb-7">{{ feature.content }}</p>
-                        </div>                       
+                        </div>
                     </div>
                 </div>
                 <div class="d-flex justify-end align-end" style="width: 50%;">
@@ -49,7 +49,8 @@ const toggleExpand = (index, newPath) => {
                 </div>
             </div>
 
-            <div class="d-flex justify-center align-center cloud-native-environment px-16 ga-16" style="width: 100%;" data-aos="fade-up" data-aos-delay="200">
+            <div class="d-flex justify-center align-center cloud-native-environment px-16 ga-16" style="width: 100%;"
+                data-aos="fade-up" data-aos-delay="200">
                 <div class="d-flex flex-column justify-center align-center ga-16 cloud-native-icon-container"
                     style="width: 50%;">
                     <div class="d-flex ga-16 horizontal-gap">
@@ -128,7 +129,7 @@ const toggleExpand = (index, newPath) => {
                         QuickOps is designed to operate effortlessly in any cloud-native environment, ensuring
                         compatibility and flexibility.
                     </div>
-                    <div class="d-flex ga-5">
+                    <div class="d-flex ga-5 demo-talk-btn">
                         <div>
                             <v-btn density="default" class="demo-btn">Book a Demo
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"
@@ -358,7 +359,57 @@ const toggleExpand = (index, newPath) => {
 }
 
 /* Further adjustments for smaller screens */
-@media screen and (max-width: 768px) {}
+@media screen and (max-width: 768px) {
+    .content-body {
+        width: 90%;
+    }
+    .cloud-native-environment {
+        flex-direction: column;
+        height: 100%;
+        padding: 40px 0 40px 0 !important;
+    }
 
-@media screen and (max-width: 480px) {}
+    .demo-talk-btn {
+        flex-direction: column;
+        align-items: center;       
+    }
+
+    .demo-talk-btn button {
+        width: 197px;
+    }
+
+    .cloud-native-content {
+        width: 90% !important;
+    }
+
+    .cloud-native-icon-container {
+        width: 90% !important;
+    }
+
+    .cloud-native-icon-container svg {
+        width: 80px;
+        height: 80px;
+    }
+
+    .cloud-native-icon-container .cloud-native-icon {
+        width: 80px;    
+        height: auto;    
+    }
+
+    .cloud-native-icon-container .horizontal-gap {
+        gap: 10px !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .cloud-native-environment {
+        flex-direction: column;       
+        height: 100%;
+        /* padding: 0 32px 0 32px !important; */
+    }
+
+    /* .cloud-native-icon-container {
+        width: 100% !important;
+    } */
+}
 </style>
