@@ -179,7 +179,7 @@ const navigateToContactUs = () => {
                 </div>
             </div>
             <div class="d-flex flex-column ga-5" style="border-top: 1px solid #333C71;">
-                <div class="footer-bottom pt-10">
+                <div class="footer-bottom pt-5 pb-10">
                     <div>© by QuickOps 2024 - All rights reserved</div>
                     <div class="d-flex ga-5 privacy-terms-pointer">
                         <div @click="navigateToCareer">Privacy Policy </div>
@@ -196,7 +196,7 @@ const navigateToContactUs = () => {
     display: flex;
     justify-content: center;
     background: #111A4A;
-    height: 100vh;
+    height: auto;
 }
 
 .content {
@@ -345,8 +345,21 @@ const navigateToContactUs = () => {
     text-transform: unset !important;
 }
 
-/* Media queries for mobile responsiveness */
-@media (max-width: 768px) {
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+    .schedule-footer {
+        font-size: 36px;
+    }
+    .footer-body {
+        gap: 100px !important;
+    }
+    .fbr-right {
+        gap: 50px !important;
+    }
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
     .container {
         padding: 100px 20px 50px 20px !important;
     }
@@ -405,4 +418,6 @@ const navigateToContactUs = () => {
         font-size: 20px;
     }
 }
+
+@media screen and (max-width: 480px) {}
 </style>

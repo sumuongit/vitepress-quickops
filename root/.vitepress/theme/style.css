@@ -1,27 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800&display=swap');
-@import url('https://fonts.cdnfonts.com/css/edward-signature');
+
 
 @font-face {
   font-family: 'Inter';
   src: url('../../assets/fonts/Inter/static/Inter-Regular.ttf') format('ttf');
-  /* Add more src declarations for different font formats if necessary */
 }
 
-@font-face {
-  font-family: 'Edwarstile Signature';
-  src: url('../../assets/fonts/Edwarstile-Signature/Edwarstile-Signature.otf') format('otf');
-  /* Add more src declarations for different font formats if necessary */
-}
+/* @font-face {
+  font-family: 'General Sans';
+  src: url('../../assets/fonts/GeneralSans_Complete/Fonts/TTF/GeneralSans-Variable.ttf') format('ttf');  
+} */
 
 @font-face {
-  font-family: 'Tobias';
-  src: url('../../assets/fonts/Tobias/Tobias-Regular.ttf') format('ttf');
-  /* Add more src declarations for different font formats if necessary */
+  font-family: 'General Sans';
+  src: url('../../assets/fonts/GeneralSans_Complete/Fonts/TTF/GeneralSans-Variable.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
 }
+
 
 /* Global styling */
 body {
-  font-family: 'Inter', 'Edwarstile Signature', 'Tobias', sans-serif, ;
+  font-family: 'Inter', 'General Sans', sans-serif;
   /* Use your custom font */
 }
 

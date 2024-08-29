@@ -60,7 +60,7 @@ const updateImage = (newPath, iconNumber) => {
             </div>
             <div class="d-flex ga-16">
                 <div class="feature-container" @click="updateImage('../../assets/images/one-click-everything.png', 1)">
-                    <div class="d-flex justify-center align-center ga-5">
+                    <div class="d-flex justify-center align-start ga-5">
                         <div class="outer-circle">
                             <div class="inner-circle" :class="{ 'active-icon': activeIcon === 1 }">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 33 40"
@@ -109,7 +109,7 @@ const updateImage = (newPath, iconNumber) => {
                     </div>
                 </div>
                 <div class="feature-container" @click="updateImage('../../assets/images/application-management.png', 2)">
-                    <div class="d-flex justify-center align-center ga-5">
+                    <div class="d-flex justify-center align-start ga-5">
                         <div class="outer-circle">
                             <div class="inner-circle" :class="{ 'active-icon': activeIcon === 2 }">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 42 40"
@@ -161,7 +161,7 @@ const updateImage = (newPath, iconNumber) => {
                 </div>
                 <div class="feature-container"
                     @click="updateImage('../../assets/images/multi-cluster-management.png', 3)">
-                    <div class="d-flex justify-center align-center ga-5">
+                    <div class="d-flex justify-center align-start ga-5">
                         <div class="outer-circle">
                             <div class="inner-circle" :class="{ 'active-icon': activeIcon === 3 }">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 41 40"

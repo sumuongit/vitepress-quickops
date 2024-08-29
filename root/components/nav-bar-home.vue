@@ -20,7 +20,7 @@ const currentPath = ref(window.location.pathname);
     <v-app>
         <v-app-bar app flat color="transparent">
             <v-toolbar-title>
-                <svg xmlns="http://www.w3.org/2000/svg" width="169" height="30" viewBox="0 0 169 30" fill="none">
+                <svg class="logo" xmlns="http://www.w3.org/2000/svg" width="169" height="30" viewBox="0 0 169 30" fill="none">
                     <path
                         d="M31.1857 9.08648C30.2883 3.92626 25.8011 0 20.4326 0H20.1601C14.7755 0 10.3204 3.91023 9.39096 9.08648C4.18266 9.08648 0 13.3653 0 18.6057C0 19.455 0.112178 20.2563 0.304485 21.0415C1.61858 21.1377 3.20511 21.1537 5.09612 20.9774C8.0288 20.7531 12.0192 19.7274 15.3044 17.9326C15.048 18.3012 12.0672 23.1409 4.29484 26.5703C5.80125 27.5639 7.59611 28.1408 9.55122 28.1408H31.0254C36.2978 28.1408 40.5767 23.878 40.5767 18.6217C40.5767 13.3653 36.394 9.10251 31.1697 9.10251L31.1857 9.08648ZM17.2595 20.6729C17.2595 20.6729 17.2595 19.2306 16.7787 16.9069C16.7787 16.9069 14.8076 16.3781 12.4358 15.9294C12.4358 15.9294 18.0127 14.1505 20.112 12.7884C20.112 12.7884 19.5832 16.5384 17.2595 20.689V20.6729Z"
                         fill="#FC6200" />
@@ -96,5 +96,25 @@ const currentPath = ref(window.location.pathname);
 .login-btn {
     height: 44px !important;
     text-transform: unset !important;
+}
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+    .logo {
+        width: 120px; 
+    }
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+    .logo {
+        width: 120px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .logo {
+        width: 100px;
+    }
 }
 </style>

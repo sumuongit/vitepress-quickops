@@ -52,7 +52,7 @@ const toggleExpand = (index, newPath) => {
             <div class="d-flex justify-center align-center cloud-native-environment px-16 ga-16" style="width: 100%;">
                 <div class="d-flex flex-column justify-center align-center ga-16 cloud-native-icon-container"
                     style="width: 50%;">
-                    <div class="d-flex ga-16">
+                    <div class="d-flex ga-16 horizontal-gap">
                         <div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="105" height="96" viewBox="0 0 105 96"
                                 fill="none">
@@ -70,7 +70,7 @@ const toggleExpand = (index, newPath) => {
                         </div>
                     </div>
 
-                    <div class="d-flex ga-16">
+                    <div class="d-flex ga-16 horizontal-gap">
                         <div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="105" height="96" viewBox="0 0 105 96"
                                 fill="none">
@@ -110,7 +110,7 @@ const toggleExpand = (index, newPath) => {
                         </div>
                     </div>
                 </div>
-                <div class="d-flex flex-column ga-14" style="width: 50%;">
+                <div class="d-flex flex-column ga-14 cloud-native-content" style="width: 50%;">
 
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
@@ -169,7 +169,7 @@ const toggleExpand = (index, newPath) => {
     /* align-items: center; */
     width: 80%;
     gap: 100px;
-    padding: 100px 0 100px 0;
+    padding: 0 0 100px 0;
 }
 
 .about-left-content {
@@ -342,28 +342,21 @@ const toggleExpand = (index, newPath) => {
     text-transform: unset !important;
 }
 
-@media (max-width: 768px) {
-    .container {
-        flex-direction: column;
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+    .cloud-native-icon-container .horizontal-gap {
+        gap: 30px !important;
     }
-
-    .content-body {
-        flex-direction: column;
-        width: 100%;
-        gap: 60px;
-        padding: 100px 20px 100px 20px;
+    .cloud-native-content {
+        gap: 20px !important;
     }
-
-    .about-left-content {
-        font-size: 42px;
-    }
-
-    .about-left-content-title {
-        font-size: 12px;
-    }
-
-    .about-right-content {
-        font-size: 16px;
+    .compatible-with {
+        font-size: 34px;
     }
 }
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {}
+
+@media screen and (max-width: 480px) {}
 </style>
