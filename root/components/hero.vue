@@ -5,13 +5,13 @@
 <template>
     <div class="hero">
         <div class="d-flex flex-column justify-center align-center ga-5">
-            <div class="d-flex justify-center align-center ga-1 pa-2 hero-featured-bg">
+            <div class="d-flex justify-center align-center ga-1 pa-2 hero-featured-bg" data-aos="fade-up" data-aos-delay="100">
                 <v-btn density="default" class="hero-featured">Featurd
                 </v-btn>
                 <span class="hero-featured-text">Deploy one click with QucikOps</span>
                 <img src="../assets/images/featured-icon.png" />
             </div>
-            <div class="d-flex flex-column">
+            <div class="d-flex flex-column" data-aos="fade-up" data-aos-delay="200">
                 <div class="hero-title">
                     Automate DevOps With a Click
                 </div>
@@ -23,7 +23,7 @@
                     </svg>
                 </div>
             </div>
-            <div class="hero-sub-title">
+            <div class="hero-sub-title" data-aos="fade-up" data-aos-delay="300">
                 QuickOps is an all-in-one DevOps solution that streamlines your development lifecycle.
             </div>
             <div>

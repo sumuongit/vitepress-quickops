@@ -2,8 +2,8 @@ import { defineConfig } from 'vitepress'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "AESL - Anwar Enterprise Systems Limited",
-  description: "A sister concern of Anwar Group of Industries",
+  title: "QuickOps",
+  description: "Automate DevOps With a Click",
   themeConfig: {
    
   },

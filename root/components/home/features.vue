@@ -22,8 +22,8 @@ const toggleExpand = (index, newPath) => {
 
 <template>
     <v-container class="container">
-        <div class="content-body" data-aos="fade-up">
-            <div class="d-flex" style="width: 100%;">
+        <div class="content-body">
+            <div class="d-flex" style="width: 100%;" data-aos="fade-up" data-aos-delay="100">
                 <div class="d-flex flex-column ga-5" style="width: 50%;">
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
@@ -33,23 +33,23 @@ const toggleExpand = (index, newPath) => {
                     <div class="simplified-developer pb-10">Simplified Developer Experience on One AI-Powered Robust
                         Platform
                     </div>
-
                     <div v-for="(feature, index) in features" :key="index" class="feature-item"
-                        @click="toggleExpand(index, feature.imgSrc)">
-                        <p v-if="expandedIndex != index" class="inactive-feature pb-7">{{ feature.title }}</p>
-                        <p v-if="expandedIndex === index" class="active-feature pb-7">{{ feature.title }}</p>
+                        @click="toggleExpand(index, feature.imgSrc)">                        
+                        <p
+                            :class="{ 'inactive-feature pb-7': expandedIndex != index, 'active-feature pb-7': expandedIndex === index }">
+                            {{ feature.title }}
+                        </p>                        
                         <div v-if="expandedIndex === index" class="feature-content">
                             <p class="pb-7">{{ feature.content }}</p>
-                        </div>
+                        </div>                       
                     </div>
-                   
                 </div>
                 <div class="d-flex justify-end align-end" style="width: 50%;">
                     <img :src="imagePath" alt="" />
                 </div>
             </div>
 
-            <div class="d-flex justify-center align-center cloud-native-environment px-16 ga-16" style="width: 100%;">
+            <div class="d-flex justify-center align-center cloud-native-environment px-16 ga-16" style="width: 100%;" data-aos="fade-up" data-aos-delay="200">
                 <div class="d-flex flex-column justify-center align-center ga-16 cloud-native-icon-container"
                     style="width: 50%;">
                     <div class="d-flex ga-16 horizontal-gap">
@@ -286,7 +286,7 @@ const toggleExpand = (index, newPath) => {
     background: url('../assets/images/feature-inner-bg.png');
     background-size: cover;
     background-position: 50% 50%;
-    background-repeat: no-repeat;    
+    background-repeat: no-repeat;
     box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
@@ -347,9 +347,11 @@ const toggleExpand = (index, newPath) => {
     .cloud-native-icon-container .horizontal-gap {
         gap: 30px !important;
     }
+
     .cloud-native-content {
         gap: 20px !important;
     }
+
     .compatible-with {
         font-size: 34px;
     }

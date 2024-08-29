@@ -17,8 +17,8 @@ const updateImage = (newPath, iconNumber) => {
 <template>
     <div style="background-color: white;">
     <v-container class="container">
-        <div class="content-body" data-aos="fade-up">
-            <div class="d-flex" style="width: 100%;">
+        <div class="content-body">
+            <div class="d-flex" style="width: 100%;" data-aos="fade-up" data-aos-delay="100">
                 <div class="d-flex flex-column ga-5" style="width: 90%;">
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
@@ -50,7 +50,7 @@ const updateImage = (newPath, iconNumber) => {
                     <img src="../../assets/images/cloud-server.png" alt="" />
                 </div>
             </div>
-            <div class="d-flex flex-column justify-center align-center ga-5">
+            <div class="d-flex flex-column justify-center align-center ga-5" data-aos="fade-up" data-aos-delay="200">
                 <div>
                     <v-btn density="default" class="meet-quickOps-btn">Meet QuickOps</v-btn>
                 </div>
@@ -58,7 +58,7 @@ const updateImage = (newPath, iconNumber) => {
                     Transforming Cloud Infrastructure for the Future
                 </div>
             </div>
-            <div class="d-flex ga-16">
+            <div class="d-flex ga-16" data-aos="fade-up" data-aos-delay="300">
                 <div class="feature-container" @click="updateImage('../../assets/images/one-click-everything.png', 1)">
                     <div class="d-flex justify-center align-start ga-5">
                         <div class="outer-circle">
@@ -211,13 +211,11 @@ const updateImage = (newPath, iconNumber) => {
                     </div>
                 </div>
             </div>
-
-            <div class="d-flex justify-center">
+            <div class="d-flex justify-center" data-aos="fade-up" data-aos-delay="400">
                 <div class="multi-cluster-image-outer-border">
                     <img :src="imagePath" alt="multi-cluster-management" class="multi-cluster-image-inner-border" />
                 </div>
             </div>
-
         </div>
     </v-container>
     </div>
@@ -300,6 +298,7 @@ const updateImage = (newPath, iconNumber) => {
     cursor: pointer;
     fill: #FC6200;
     stroke: #FFF;
+    transition: all 0.5s ease; 
 }
 
 .active-icon {
@@ -318,7 +317,7 @@ const updateImage = (newPath, iconNumber) => {
     background: linear-gradient(90deg, #000 0.75%, #FC6200 27.7%);
     background-clip: text;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: transparent;    
 }
 
 .active-icon svg path {
