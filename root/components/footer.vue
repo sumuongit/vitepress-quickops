@@ -24,7 +24,7 @@ const navigateToContactUs = () => {
                     <div class="d-flex flex-column ga-8 pt-15 pl-12 schedule-learn" style="flex: 1;">
                         <div class="d-flex flex-column ga-5">
                             <div class="schedule-footer">
-                                Schedule your own 1.1 session with one of our cloud expert
+                                Ready to Simplify Your Cloud Management?
                             </div>
                             <div class="learn-about-footer">
                                 Learn about our suite of cloud workload automation and optimization solutions.
@@ -184,6 +184,11 @@ const navigateToContactUs = () => {
                     <div class="d-flex ga-5 privacy-terms-pointer">
                         <div @click="navigateToCareer">Privacy Policy </div>
                         <div @click="navigateToCareer">Terms & Conditions</div>
+                    </div>
+                    <div class="whatsApp">
+                        <a href="#" target="_blank" rel="noopener noreferrer">
+                            <img src="../../assets/images/whats-app.png" alt="WhatsApp">
+                        </a>
                     </div>
                 </div>
             </div>
@@ -436,6 +441,11 @@ const navigateToContactUs = () => {
     .footer-bottom {
         flex-direction: column;
         gap: 20px;
+    }
+
+    .footer-bottom .whatsApp {
+        display: flex;
+        justify-content: flex-end;
     }
 
     .fbr-left,

@@ -6,9 +6,9 @@
     <div class="hero">
         <div class="d-flex flex-column justify-center align-center ga-5 hero-container">
             <div class="d-flex justify-center align-center ga-1 pa-2 hero-featured-bg" data-aos="fade-up" data-aos-delay="100">
-                <v-btn density="default" class="hero-featured">Featurd
+                <v-btn density="default" class="hero-featured">Featured
                 </v-btn>
-                <span class="hero-featured-text">Deploy one click with QucikOps</span>
+                <span class="hero-featured-text">Deploy one click with QuickOps</span>
                 <img src="../assets/images/featured-icon.png" />
             </div>
             <div class="d-flex flex-column" data-aos="fade-up" data-aos-delay="200">

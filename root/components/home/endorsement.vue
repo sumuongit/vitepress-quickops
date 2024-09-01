@@ -372,18 +372,18 @@ a.more:visited {
     color: var(--Color-3, #FC6200);
 }
 
-.multi-cluster-image-outer-border {
+/* .multi-cluster-image-outer-border {
     border-radius: 15px;
     border: 1px solid #B4C6D9;
     background: rgba(238, 244, 250, 0.42);
     padding: 10px;
-}
+} */
 
-.multi-cluster-image-inner-border {
+/* .multi-cluster-image-inner-border {
     border-radius: 11px;
     border: 6px solid #C9E1E3;
-    background: #FFF;
-}
+    background: #FFF; 
+} */
 
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {}

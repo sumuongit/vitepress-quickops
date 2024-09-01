@@ -13,10 +13,10 @@ const drawer = ref(false);
 
 const menuItems = ref([
     { title: 'Home', link: '/' },
-    { title: 'Solutions', link: '/solutions' },
-    { title: 'Pricing', link: '/pricing' },
-    { title: 'Blog', link: '/blog' },
-    { title: 'Contact Us', link: '/contact' }
+    { title: 'Solutions', link: '/#' },
+    { title: 'Pricing', link: '/#' },
+    { title: 'Blog', link: '/#' },
+    { title: 'Contact Us', link: '/#' }
 ]);
 
 const navBarMenuClass = ref('navbar-menu-home');
@@ -101,8 +101,8 @@ const isMdAndUp = computed(() => mdAndUp.value);
             <v-spacer></v-spacer>
             <!-- Desktop Menu Items -->
             <v-toolbar-items class="ga-10 pr-5 justify-center align-center" v-if="isMdAndUp">
-                <v-btn flat class="login-btn">Login</v-btn>{{ isMdAndUp }}
-                <v-btn flat class="sign-up-btn">Sign Up
+                <!-- <v-btn flat class="login-btn">Login</v-btn> -->
+                <v-btn flat class="sign-up-btn">Book a Demo
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                         <path
                             d="M12.6536 7.16751C12.6314 7.22118 12.5994 7.26954 12.5592 7.30979L8.47585 11.3931C8.39068 11.4783 8.27867 11.5214 8.16667 11.5214C8.05467 11.5214 7.94265 11.4789 7.85748 11.3931C7.68657 11.2222 7.68657 10.9451 7.85748 10.7742L11.1941 7.43753H1.75C1.5085 7.43753 1.3125 7.24153 1.3125 7.00003C1.3125 6.75853 1.5085 6.56253 1.75 6.56253H11.1936L7.85691 3.22588C7.686 3.05497 7.686 2.77786 7.85691 2.60695C8.02783 2.43603 8.30493 2.43603 8.47585 2.60695L12.5592 6.69028C12.5994 6.73053 12.6314 6.77889 12.6536 6.83255C12.6979 6.93989 12.6979 7.06018 12.6536 7.16751Z"
@@ -117,8 +117,8 @@ const isMdAndUp = computed(() => mdAndUp.value);
         <v-navigation-drawer v-model="drawer" app temporary>
             <ReusableNavbar :class="navBarMenuClass" :menuItems="menuItems" :currentPath="currentPath" />
             <v-divider></v-divider>
-            <v-btn flat class="login-btn">Login</v-btn>
-            <v-btn flat class="sign-up-btn">Sign Up
+            <!-- <v-btn flat class="login-btn">Login</v-btn> -->
+            <v-btn flat class="sign-up-btn">Book a Demo
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path
                         d="M12.6536 7.16751C12.6314 7.22118 12.5994 7.26954 12.5592 7.30979L8.47585 11.3931C8.39068 11.4783 8.27867 11.5214 8.16667 11.5214C8.05467 11.5214 7.94265 11.4789 7.85748 11.3931C7.68657 11.2222 7.68657 10.9451 7.85748 10.7742L11.1941 7.43753H1.75C1.5085 7.43753 1.3125 7.24153 1.3125 7.00003C1.3125 6.75853 1.5085 6.56253 1.75 6.56253H11.1936L7.85691 3.22588C7.686 3.05497 7.686 2.77786 7.85691 2.60695C8.02783 2.43603 8.30493 2.43603 8.47585 2.60695L12.5592 6.69028C12.5994 6.73053 12.6314 6.77889 12.6536 6.83255C12.6979 6.93989 12.6979 7.06018 12.6536 7.16751Z"
@@ -179,6 +179,10 @@ const isMdAndUp = computed(() => mdAndUp.value);
 
     .v-app-bar-nav-icon {
         display: block;
+    }
+
+    .sign-up-btn {
+        margin-left: 18px;
     }
 }
 
