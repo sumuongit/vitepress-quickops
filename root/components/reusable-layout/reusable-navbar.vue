@@ -54,4 +54,24 @@ const props = defineProps({
     width: 25%;
     border-bottom: 2px solid #FC6200;
 }
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+    .navbar-menu {
+        flex-direction: column;
+    }
+
+    .navbar-menu .v-btn {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .navbar-menu-home .isActive::before {
+        left: 0;
+        transform: translate(5%, -35%);
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 480px) {}
 </style>

@@ -1,12 +1,21 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
+import { useDisplay } from 'vuetify';
 import ReusableNavbar from './reusable-layout/reusable-navbar.vue';
+
+// Initialize Vuetify's display service
+//const display = useDisplay();
+
+const { mdAndUp } = useDisplay();
+
+// Define the drawer state as a reactive variable
+const drawer = ref(false);
 
 const menuItems = ref([
     { title: 'Home', link: '/' },
     { title: 'Solutions', link: '/solutions' },
     { title: 'Pricing', link: '/pricing' },
-    { title: 'BLog', link: '/blog' },
+    { title: 'Blog', link: '/blog' },
     { title: 'Contact Us', link: '/contact' }
 ]);
 
@@ -14,13 +23,38 @@ const navBarMenuClass = ref('navbar-menu-home');
 
 // Define a reactive variable to track the current route
 const currentPath = ref(window.location.pathname);
+
+// Click handler to close the drawer
+const handleOutsideClick = (event) => {
+    const drawerElement = document.querySelector('.v-navigation-drawer');
+    const navIconElement = document.querySelector('.v-app-bar-nav-icon');
+
+    // Check if the click is outside the drawer and hamburger icon
+    if (drawerElement && !drawerElement.contains(event.target) && !navIconElement.contains(event.target)) {
+        drawer.value = false;
+    }
+};
+
+onMounted(() => {
+    // Attach the click event listener when the component is mounted
+    document.addEventListener('click', handleOutsideClick);
+});
+
+onBeforeUnmount(() => {
+    // Clean up the event listener when the component is destroyed
+    document.removeEventListener('click', handleOutsideClick);
+});
+
+// Computed property to determine if the viewport is mdAndUp
+const isMdAndUp = computed(() => mdAndUp.value);
 </script>
 
 <template>
     <v-app>
         <v-app-bar app flat color="transparent">
             <v-toolbar-title>
-                <svg class="logo" xmlns="http://www.w3.org/2000/svg" width="169" height="30" viewBox="0 0 169 30" fill="none">
+                <svg class="logo" xmlns="http://www.w3.org/2000/svg" width="169" height="30" viewBox="0 0 169 30"
+                    fill="none">
                     <path
                         d="M31.1857 9.08648C30.2883 3.92626 25.8011 0 20.4326 0H20.1601C14.7755 0 10.3204 3.91023 9.39096 9.08648C4.18266 9.08648 0 13.3653 0 18.6057C0 19.455 0.112178 20.2563 0.304485 21.0415C1.61858 21.1377 3.20511 21.1537 5.09612 20.9774C8.0288 20.7531 12.0192 19.7274 15.3044 17.9326C15.048 18.3012 12.0672 23.1409 4.29484 26.5703C5.80125 27.5639 7.59611 28.1408 9.55122 28.1408H31.0254C36.2978 28.1408 40.5767 23.878 40.5767 18.6217C40.5767 13.3653 36.394 9.10251 31.1697 9.10251L31.1857 9.08648ZM17.2595 20.6729C17.2595 20.6729 17.2595 19.2306 16.7787 16.9069C16.7787 16.9069 14.8076 16.3781 12.4358 15.9294C12.4358 15.9294 18.0127 14.1505 20.112 12.7884C20.112 12.7884 19.5832 16.5384 17.2595 20.689V20.6729Z"
                         fill="#FC6200" />
@@ -60,13 +94,14 @@ const currentPath = ref(window.location.pathname);
                 </svg>
             </v-toolbar-title>
             <v-spacer></v-spacer>
-            <v-toolbar-items class="align-center">
+            <v-toolbar-items class="align-center" v-if="isMdAndUp">
                 <ReusableNavbar :class="navBarMenuClass" :menuItems="menuItems" :currentPath="currentPath">
                 </ReusableNavbar>
             </v-toolbar-items>
             <v-spacer></v-spacer>
-            <v-toolbar-items class="ga-10 pr-5 justify-center align-center">
-                <v-btn flat class="login-btn">Login</v-btn>
+            <!-- Desktop Menu Items -->
+            <v-toolbar-items class="ga-10 pr-5 justify-center align-center" v-if="isMdAndUp">
+                <v-btn flat class="login-btn">Login</v-btn>{{ isMdAndUp }}
                 <v-btn flat class="sign-up-btn">Sign Up
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                         <path
@@ -75,14 +110,33 @@ const currentPath = ref(window.location.pathname);
                     </svg>
                 </v-btn>
             </v-toolbar-items>
+            <!-- Mobile Menu Button -->
+            <v-app-bar-nav-icon @click="drawer = !drawer" v-if="!isMdAndUp"></v-app-bar-nav-icon>
         </v-app-bar>
+        <!-- Mobile Navigation Drawer -->
+        <v-navigation-drawer v-model="drawer" app temporary>
+            <ReusableNavbar :class="navBarMenuClass" :menuItems="menuItems" :currentPath="currentPath" />
+            <v-divider></v-divider>
+            <v-btn flat class="login-btn">Login</v-btn>
+            <v-btn flat class="sign-up-btn">Sign Up
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path
+                        d="M12.6536 7.16751C12.6314 7.22118 12.5994 7.26954 12.5592 7.30979L8.47585 11.3931C8.39068 11.4783 8.27867 11.5214 8.16667 11.5214C8.05467 11.5214 7.94265 11.4789 7.85748 11.3931C7.68657 11.2222 7.68657 10.9451 7.85748 10.7742L11.1941 7.43753H1.75C1.5085 7.43753 1.3125 7.24153 1.3125 7.00003C1.3125 6.75853 1.5085 6.56253 1.75 6.56253H11.1936L7.85691 3.22588C7.686 3.05497 7.686 2.77786 7.85691 2.60695C8.02783 2.43603 8.30493 2.43603 8.47585 2.60695L12.5592 6.69028C12.5994 6.73053 12.6314 6.77889 12.6536 6.83255C12.6979 6.93989 12.6979 7.06018 12.6536 7.16751Z"
+                        fill="black" />
+                </svg>
+            </v-btn>
+        </v-navigation-drawer>
     </v-app>
 </template>
 
 <style scoped>
 .v-app-bar {
-    padding: 5px 10px 5px 10px;
+    padding: 5px 10px;
     position: absolute !important;
+}
+
+.v-app-bar-nav-icon {
+    display: none;
 }
 
 .sign-up-btn {
@@ -98,23 +152,39 @@ const currentPath = ref(window.location.pathname);
     text-transform: unset !important;
 }
 
+.logo {
+    width: 169px;
+}
+
+.v-toolbar-title {
+    flex: 1 1 auto;
+}
+
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
-    .logo {
-        width: 120px; 
-    }
+    /* .logo {
+        width: 120px;
+    } */
 }
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
-    .logo {
+    /* .logo {
         width: 120px;
+    } */
+
+    /* .v-toolbar-items {
+        display: none;
+    } */
+
+    .v-app-bar-nav-icon {
+        display: block;
     }
 }
 
 @media screen and (max-width: 480px) {
-    .logo {
+    /* .logo {
         width: 100px;
-    }
+    } */
 }
 </style>

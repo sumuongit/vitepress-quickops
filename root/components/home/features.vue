@@ -24,7 +24,7 @@ const toggleExpand = (index, newPath) => {
     <v-container class="container">
         <div class="content-body">
             <div class="d-flex" style="width: 100%;" data-aos="fade-up" data-aos-delay="100">
-                <div class="d-flex flex-column ga-5" style="width: 50%;">
+                <div class="d-flex flex-column ga-5 feature-container" style="width: 50%;">
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
                         <div class="features">Features</div>
@@ -44,7 +44,7 @@ const toggleExpand = (index, newPath) => {
                         </div>
                     </div>
                 </div>
-                <div class="d-flex justify-end align-end" style="width: 50%;">
+                <div class="d-flex justify-end align-end feature-specific-img" style="width: 50%;">
                     <img :src="imagePath" alt="" />
                 </div>
             </div>
@@ -392,12 +392,20 @@ const toggleExpand = (index, newPath) => {
     }
 
     .cloud-native-icon-container .cloud-native-icon {
-        width: 80px;    
-        height: auto;    
+        /* width: 80px;     */
+        height: 80px;    
     }
 
     .cloud-native-icon-container .horizontal-gap {
         gap: 10px !important;
+    }
+
+    .feature-container {
+        width: 100% !important;
+    }
+
+    .feature-specific-img {
+        display: none !important;
     }
 }
 

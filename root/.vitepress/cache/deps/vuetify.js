@@ -3,13 +3,11 @@ import {
   DateOptionsSymbol,
   DisplaySymbol,
   GoToSymbol,
-  IconSymbol,
   LocaleSymbol,
   ThemeSymbol,
   createDate,
   createDisplay,
   createGoTo,
-  createIcons,
   createLocale,
   createTheme,
   useDate,
@@ -19,7 +17,11 @@ import {
   useLocale,
   useRtl,
   useTheme
-} from "./chunk-MGNG7GYN.js";
+} from "./chunk-L4HQAIF3.js";
+import {
+  IconSymbol,
+  createIcons
+} from "./chunk-J2ZQELAX.js";
 import {
   DefaultsSymbol,
   IN_BROWSER,

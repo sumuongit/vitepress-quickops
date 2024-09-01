@@ -1,9 +1,4 @@
 import {
-  IconValue,
-  VClassIcon,
-  VComponentIcon,
-  VLigatureIcon,
-  VSvgIcon,
   breakpoints,
   createLayout,
   getWeek,
@@ -15,7 +10,6 @@ import {
   provideTheme,
   useDate,
   useDisplay,
-  useIcon,
   useLayout,
   useLayoutItem,
   useLocale,
@@ -24,7 +18,15 @@ import {
   useRtl,
   useTheme,
   useToggleScope
-} from "./chunk-MGNG7GYN.js";
+} from "./chunk-L4HQAIF3.js";
+import {
+  IconValue,
+  VClassIcon,
+  VComponentIcon,
+  VLigatureIcon,
+  VSvgIcon,
+  useIcon
+} from "./chunk-J2ZQELAX.js";
 import {
   ClickOutside,
   Ripple,

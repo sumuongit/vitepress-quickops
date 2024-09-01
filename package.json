@@ -8,6 +8,7 @@
     "root:preview": "vitepress preview root"
   },
   "dependencies": {
+    "@mdi/font": "^7.4.47",
     "aos": "^2.3.4",
     "vuetify": "^3.5.11"
   }

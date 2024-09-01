@@ -377,11 +377,11 @@ const navigateToContactUs = () => {
     }
 
     .footer-head-top {
-        font-size: 30px;
+        font-size: 26px;
     }
 
     .footer-head-bottom {
-        font-size: 32px;
+        font-size: 28px;
     }
 
     .schedule-learn-container {
@@ -407,6 +407,7 @@ const navigateToContactUs = () => {
     }
 
     .footer-body-left {
+        width: 100%;
         gap: 25px;
     }
 

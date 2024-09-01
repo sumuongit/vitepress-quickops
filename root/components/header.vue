@@ -14,7 +14,7 @@ import Hero from './hero.vue';
 .container {
     display: flex;
     flex-direction: column;
-    gap: 100px;
+    gap: 80px;
     background: url('../assets/images/hero-bg.png') no-repeat;
     background-size: cover;
     background-position: 50% 15%;
