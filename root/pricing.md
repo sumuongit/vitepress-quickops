@@ -5,8 +5,8 @@ navbar: false
 
 <script setup>
 
-import Home from './components/pricing/pricing.vue';
+import Pricing from './components/pricing/pricing.vue';
 
 </script>
 
-<Home></Home>
+<Pricing></Pricing>
