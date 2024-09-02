@@ -187,7 +187,13 @@ const navigateToContactUs = () => {
                     </div>
                     <div class="whatsApp">
                         <a href="#" target="_blank" rel="noopener noreferrer">
-                            <img src="../../assets/images/whats-app.png" alt="WhatsApp">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"
+                                fill="none">
+                                <circle cx="30" cy="30" r="30" fill="#4DC247" />
+                                <path
+                                    d="M35.1702 32.2626C34.6025 32.2626 33.5098 34.3839 32.8536 34.3839C32.6826 34.3767 32.5167 34.3241 32.3729 34.2313C31.1489 33.6178 30.0776 32.9845 29.0719 32.023C28.2402 31.2355 27.323 30.0543 26.8437 29.0272C26.7776 28.93 26.7391 28.8166 26.7324 28.6992C26.7324 28.1955 28.2432 27.257 28.2432 26.4252C28.2432 26.207 27.1291 23.2356 26.9735 22.8617C26.7553 22.2941 26.6469 22.1185 26.0578 22.1185C25.7724 22.1185 25.5084 22.0529 25.249 22.0529C24.7881 22.0529 24.4402 22.2285 24.1105 22.5337C23.0605 23.518 22.5356 24.5451 22.4929 25.9888V26.1627C22.47 27.6736 23.2132 29.1798 24.0449 30.4053C25.922 33.1829 27.8693 35.6094 30.9948 37.0286C31.9348 37.4667 34.1004 38.3838 35.1488 38.3838C36.3957 38.3838 38.43 37.5979 38.9305 36.3724C39.1289 35.8688 39.3029 35.2583 39.3029 34.712C39.3029 34.6235 39.3029 34.4923 39.2571 34.3839C39.1045 34.1214 35.5426 32.2626 35.1702 32.2626ZM30.7323 43.8504C28.0662 43.8504 25.4215 43.0416 23.1902 41.5764L17.8992 43.2582L19.6268 38.1656C17.9225 35.829 17.0035 33.012 17.0018 30.1199C17.0018 22.5581 23.1673 16.3926 30.7322 16.3926C38.2971 16.3926 44.4642 22.5566 44.4642 30.1184C44.4642 37.6849 38.2987 43.8504 30.7323 43.8504ZM30.7323 13.6365C21.6367 13.6365 14.2503 21.0259 14.2503 30.1185C14.2503 33.1158 15.0591 36.0673 16.6096 38.625L13.6367 47.4795L22.7537 44.5494C30.7279 48.9516 40.761 46.0559 45.1632 38.0817C46.5091 35.6438 47.2157 32.9047 47.2173 30.12C47.2173 21.0274 39.8278 13.638 30.7322 13.638L30.7323 13.6365Z"
+                                    fill="white" />
+                            </svg>
                         </a>
                     </div>
                 </div>
@@ -201,7 +207,7 @@ const navigateToContactUs = () => {
     display: flex;
     justify-content: center;
     background: #111A4A;
-    height: auto;
+    /* height: auto; */
 }
 
 .content {
@@ -250,25 +256,6 @@ const navigateToContactUs = () => {
     flex-direction: column;
     gap: 50px;
 }
-
-/* .footer-body-left-top {
-    color: #000;
-    font-family: Tobias;
-    font-size: 36px;
-    font-style: normal;
-    font-weight: 900;
-    line-height: normal;
-    text-transform: capitalize;
-} */
-
-/* .footer-body-left-bottom {
-    color: var(--Text-Primary, #231F20);
-    font-family: Inter;
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 155%;
-} */
 
 .footer-body-right {
     display: flex;
@@ -416,10 +403,6 @@ const navigateToContactUs = () => {
         gap: 25px;
     }
 
-    /* .footer-bottom-left {
-        font-size: 16px;
-    } */
-
     .footer-body-right {
         width: 100%;
         flex-direction: column;
@@ -429,14 +412,6 @@ const navigateToContactUs = () => {
     .fbr-right {
         justify-content: space-between;
     }
-
-    /* .footer-body-left-top {
-        font-size: 30px;
-    } */
-
-    /* .footer-body-left-bottom {
-        font-size: 18px;
-    } */
 
     .footer-bottom {
         flex-direction: column;
