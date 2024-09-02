@@ -1,0 +1,32 @@
+<script setup>
+import NavBarHome from './nav-bar-home.vue'
+</script>
+
+<template>
+    <div class="container">
+        <NavBarHome></NavBarHome>       
+    </div>
+</template>
+
+<style scoped>
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    /* background: url('/images/hero-bg.png') no-repeat;
+    background-size: cover;
+    background-position: 50% 15%; */
+}
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+    .container {        
+        /* background-position: 50% 5%;; */
+    }
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {}
+
+@media screen and (max-width: 480px) {}
+</style>
