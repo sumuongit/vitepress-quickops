@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 
 const features = ref([
-    { title: 'Cost Optimization', imgSrc: '/images/cost-optimization.png', content: 'Optimize your cloud spend with AI-driven recommendations and automated resource management.' },
+    { title: 'Cost Optimization', imgSrc: '/images/cost-optimization.png', content: 'Cut your cloud spending by up to 30% with QuickOps intelligent resource management and usage insights.' },
     { title: 'End to end Monitoring', imgSrc: '/images/end-to-end-monitoring.png', content: 'Track your resource usage, network traffic, and system health—our monitoring got your back!' },
     { title: 'Integrated CI/CD', imgSrc: '/images/integrated-ci-cd.png', content: 'Enhance efficiency and reduce downtime with CI/CD’s automated integration and deployment.' },
     { title: 'Database Management', imgSrc: '/images/database-management.png', content: 'Take charge of your database with QuickOps powerful management tools— deploy, backup, and monitor your data like a pro!' },
@@ -25,29 +25,37 @@ const toggleExpand = (index, newPath) => {
     <v-container class="container">
         <div class="content-body">
             <div class="d-flex" style="width: 100%;" data-aos="fade-up" data-aos-delay="100">
-                <div class="d-flex flex-column ga-5 feature-container" style="width: 50%;">
+                <div class="d-flex flex-column ga-5 feature-container" style="width: 100%;">
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
                         <div class="features">Features</div>
                         <div>⚡️</div>
                     </div>
-                    <div class="simplified-developer pb-10">Simplified Developer Experience on One AI-Powered Robust
+                    <div class="simplified-developer pb-10" style="width: 50%;">Simplified Developer Experience on One
+                        AI-Powered Robust
                         Platform
                     </div>
-                    <div v-for="(feature, index) in features" :key="index" class="feature-item"
-                        @click="toggleExpand(index, feature.imgSrc)">
-                        <p
-                            :class="{ 'inactive-feature pb-7': expandedIndex != index, 'active-feature pb-7': expandedIndex === index }">
-                            {{ feature.title }}
-                        </p>
-                        <div v-if="expandedIndex === index" class="feature-content">
-                            <p class="pb-7">{{ feature.content }}</p>
+                    <div class="d-flex">
+                        <div class="feature-list" style="width: 50%;">
+                            <div v-for="(feature, index) in features" :key="index" class="feature-item"
+                                @click="toggleExpand(index, feature.imgSrc)">
+                                <p
+                                    :class="{ 'inactive-feature pb-7': expandedIndex != index, 'active-feature pb-7': expandedIndex === index }">
+                                    {{ feature.title }}
+                                </p>
+                                <div v-if="expandedIndex === index" class="feature-content">
+                                    <p class="pb-7">{{ feature.content }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-end align-center feature-specific-img" style="width: 50%;">
+                            <img :src="imagePath" alt="" />
                         </div>
                     </div>
                 </div>
-                <div class="d-flex justify-end align-end feature-specific-img" style="width: 50%;">
+                <!-- <div class="d-flex justify-end align-end feature-specific-img" style="width: 50%;">
                     <img :src="imagePath" alt="" />
-                </div>
+                </div> -->
             </div>
 
             <div class="d-flex justify-center align-center cloud-native-environment px-16 ga-16" style="width: 100%;"
@@ -206,6 +214,7 @@ const toggleExpand = (index, newPath) => {
     line-height: 32px;
     border-bottom: 1px solid #D0D0D0;
     cursor: pointer;
+    flex: 1 1 auto;
 }
 
 .inactive-feature:hover {
@@ -252,7 +261,7 @@ const toggleExpand = (index, newPath) => {
     /* background: rgba(255, 255, 255, 0.60); */
     /* background: linear-gradient(180deg, #FFF 0%, #EDF2F6 100%); */
     background: url('/images/feature-inner-bg.png');
-    background-size: cover;
+    /* background-size: cover; */
     background-position: 50% 50%;
     background-repeat: no-repeat;
     box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
@@ -330,6 +339,7 @@ const toggleExpand = (index, newPath) => {
     .content-body {
         width: 90%;
     }
+
     .cloud-native-environment {
         flex-direction: column;
         height: 100%;
@@ -338,7 +348,7 @@ const toggleExpand = (index, newPath) => {
 
     .demo-talk-btn {
         flex-direction: column;
-        align-items: center;       
+        align-items: center;
     }
 
     .demo-talk-btn button {
@@ -359,8 +369,8 @@ const toggleExpand = (index, newPath) => {
     }
 
     .cloud-native-icon-container .cloud-native-icon {
-        width: 80px;    
-        height: 80px;    
+        width: 80px;
+        height: 80px;
     }
 
     .cloud-native-icon-container .horizontal-gap {
@@ -374,11 +384,19 @@ const toggleExpand = (index, newPath) => {
     .feature-specific-img {
         display: none !important;
     }
+
+    .simplified-developer {
+        width: 100% !important;
+    }
+
+    .feature-list {
+        width: 100% !important;
+    }
 }
 
 @media screen and (max-width: 480px) {
     .cloud-native-environment {
-        flex-direction: column;       
+        flex-direction: column;
         height: 100%;
         /* padding: 0 32px 0 32px !important; */
     }

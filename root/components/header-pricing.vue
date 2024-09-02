@@ -15,7 +15,7 @@ import HeroPricing from './hero-pricing.vue';
     display: flex;
     flex-direction: column;
     gap: 80px;
-    background: url('/images/hero-bg.png') no-repeat;
+    background: url('/images/hero-pricing-bg.png') no-repeat;
     background-size: cover;
     background-position: 50% 15%;
 }

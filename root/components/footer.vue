@@ -161,7 +161,7 @@ const navigateToContactUs = () => {
                                 Get a Demo
                             </div>
                             <div @click="navigateToServices">
-                                Service
+                                Solutions
                             </div>
                             <div @click="navigateToServices">
                                 Pricing
@@ -169,7 +169,7 @@ const navigateToContactUs = () => {
                         </div>
                         <div class="third-column">
                             <div @click="navigateToCareer">
-                                About Us
+                                Blog
                             </div>
                             <div @click="navigateToContactUs">
                                 Contact Us

@@ -14,11 +14,11 @@ const updateImage = (newPath, iconNumber) => {
 };
 </script>
 
-<template>
-    <div style="background-color: white;">
-        <v-container class="container">
-            <div class="content-body">
-                <div class="d-flex" style="width: 100%;" data-aos="fade-up" data-aos-delay="100">
+<template>    
+        <div class="d-flex flex-column">
+
+            <div class="d-flex justify-center" style="padding-top: 50px;">
+            <div class="d-flex" style="width: 80%;" data-aos="fade-up" data-aos-delay="100">
                     <div class="d-flex flex-column ga-5 works-with-container" style="width: 90%;">
                         <div class="d-flex ga-1 align-center">
                             <div class="little-bar"></div>
@@ -50,6 +50,41 @@ const updateImage = (newPath, iconNumber) => {
                         <img src="/images/cloud-server.png" alt="" />
                     </div>
                 </div>
+            </div>
+        <v-container class="container">           
+            <div class="content-body">
+                <!-- <div class="d-flex" style="width: 100%;" data-aos="fade-up" data-aos-delay="100">
+                    <div class="d-flex flex-column ga-5 works-with-container" style="width: 90%;">
+                        <div class="d-flex ga-1 align-center">
+                            <div class="little-bar"></div>
+                            <div class="endorse">Endorsed by Leading Authorities</div>
+                            <div>⚡️</div>
+                        </div>
+                        <div class="work-with-environment pb-10">Works with any Environment
+                        </div>
+                        <div class="d-flex work-environment">
+                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
+                                <img src="/images/startup.png" alt="" />
+                                <span>Startup</span>
+                            </div>
+                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
+                                <img src="/images/cloud.png" alt="" />
+                                <span>Financial Institution</span>
+                            </div>
+                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
+                                <img src="/images/enterprise.png" alt="" />
+                                <span>Enterprises</span>
+                            </div>
+                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
+                                <img src="/images/office.png" alt="" />
+                                <span>Government Entities</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-end align-end cloud-server" style="width: 10%;">
+                        <img src="/images/cloud-server.png" alt="" />
+                    </div>
+                </div> -->
                 <div class="d-flex flex-column justify-center align-center ga-5" data-aos="fade-up"
                     data-aos-delay="200">
                     <div>
@@ -223,7 +258,7 @@ const updateImage = (newPath, iconNumber) => {
                     </div>
                 </div>
             </div>
-        </v-container>
+        </v-container>  
     </div>
 </template>
 
@@ -372,18 +407,18 @@ a.more:visited {
     color: var(--Color-3, #FC6200);
 }
 
-/* .multi-cluster-image-outer-border {
+.multi-cluster-image-outer-border {
     border-radius: 15px;
     border: 1px solid #B4C6D9;
     background: rgba(238, 244, 250, 0.42);
     padding: 10px;
-} */
+}
 
-/* .multi-cluster-image-inner-border {
+.multi-cluster-image-inner-border {
     border-radius: 11px;
     border: 6px solid #C9E1E3;
     background: #FFF; 
-} */
+}
 
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {}

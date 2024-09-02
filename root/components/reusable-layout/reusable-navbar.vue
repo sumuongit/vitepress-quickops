@@ -21,7 +21,19 @@ const props = defineProps({
 
 /* HOME */
 .navbar-menu-home .v-btn {
-    color: var(--Grey-600, #637381);
+    color: var(--Black, #000);
+    text-align: right;
+    font-family: "General Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.16px;
+    text-decoration: none;
+    text-transform: unset !important;
+    cursor: pointer;
+
+    /* color: var(--Grey-600, #637381);
     font-family: Inter;
     font-size: 14px;
     font-style: normal;
@@ -31,20 +43,27 @@ const props = defineProps({
     cursor: pointer;
     height: 44px !important;
     width: 120px;
-    text-transform: unset !important;
+    text-transform: unset !important; */
 }
 
 .navbar-menu-home .v-btn:hover {
-    color: #FC6200;
+    background: linear-gradient(90deg, #000 0.75%, #FC6200 59.42%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .navbar-menu-home .isActive {
-    color: #FC6200;
+    background: linear-gradient(90deg, #000 0.75%, #FC6200 59.42%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* color: #FC6200;
     font-weight: 800;
-    position: relative;
+    position: relative; */
 }
 
-.navbar-menu-home .isActive::before {
+/* .navbar-menu-home .isActive::before {
     content: "";
     position: absolute;
     bottom: -10px;
@@ -53,7 +72,7 @@ const props = defineProps({
     transform: translate(-50%, -50%);
     width: 25%;
     border-bottom: 2px solid #FC6200;
-}
+} */
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {

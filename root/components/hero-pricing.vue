@@ -5,8 +5,7 @@
 <template>
     <div class="hero">
         <div class="d-flex flex-column justify-center align-center ga-5 hero-container">
-            <div class="d-flex justify-center align-center ga-1 pa-2 hero-featured-bg" data-aos="fade-up"
-                data-aos-delay="100">
+            <div class="d-flex justify-center align-center ga-1 pa-2" data-aos="fade-up" data-aos-delay="100">
                 <v-btn density="default" class="hero-featured">Pricing
                 </v-btn>
                 <!-- <span class="hero-featured-text">Deploy one click with QuickOps</span>
@@ -16,38 +15,22 @@
                 <div class="hero-title">
                     Choose the plan that fits your needs. Scale as you grow.
                 </div>
-                <div class="d-flex justify-end flex-end mt-n4 mr-7 mb-n8">
-                    <svg class="click" xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50"
-                        fill="none">
-                        <path
-                            d="M39.7914 31.1042L25.0624 18.3542C23.6457 17.125 21.6874 16.8333 19.979 17.625C18.2707 18.4167 17.2082 20.0625 17.2082 21.9583V41.3958C17.2082 43.0417 18.2081 44.4792 19.7289 45.0625C20.1872 45.2292 20.6665 45.3125 21.1248 45.3125C22.229 45.3125 23.2706 44.8542 24.0414 44L28.6039 38.875C29.1039 38.3125 29.8123 38 30.5414 38H37.229C38.8748 38 40.3331 37 40.8956 35.4375C41.479 33.8958 41.0414 32.1875 39.7914 31.1042ZM37.9789 34.3542C37.9164 34.5 37.729 34.875 37.229 34.875H30.5414C28.9164 34.875 27.3539 35.5833 26.2498 36.7917L21.6873 41.9167C21.3539 42.2917 20.9581 42.1875 20.8123 42.125C20.6665 42.0625 20.2915 41.875 20.2915 41.375V21.9375C20.2915 20.9583 21.0207 20.5625 21.2498 20.4583C21.3748 20.4167 21.6248 20.3125 21.9581 20.3125C22.2914 20.3125 22.6456 20.3958 22.9998 20.7083L37.7289 33.4583C38.1039 33.7917 38.0206 34.1875 37.9581 34.3333L37.9789 34.3542ZM24.8748 14.0417C24.5206 13.25 24.8539 12.3333 25.6248 11.9583L29.3956 10.2083C30.1664 9.85417 31.1039 10.1875 31.4789 10.9583C31.8331 11.75 31.4998 12.6667 30.729 13.0417L26.9581 14.7917C26.7498 14.8958 26.5206 14.9375 26.2915 14.9375C25.7081 14.9375 25.1456 14.6042 24.8748 14.0417ZM18.7498 10.2917L19.1248 6.14583C19.2081 5.29167 19.9998 4.64583 20.8123 4.72917C21.6665 4.8125 22.3123 5.5625 22.2289 6.41667L21.854 10.5625C21.7915 11.375 21.104 11.9792 20.2915 11.9792C20.2498 11.9792 20.2081 11.9792 20.1456 11.9792C19.2914 11.8958 18.6456 11.1458 18.729 10.2917H18.7498ZM14.604 12.2292C15.3123 12.7292 15.479 13.7083 14.979 14.3958C14.6665 14.8333 14.1873 15.0625 13.6873 15.0625C13.3748 15.0625 13.0623 14.9792 12.7915 14.7708L9.37481 12.375C8.66648 11.875 8.49982 10.8958 8.99982 10.2083C9.49982 9.5 10.4789 9.33333 11.1664 9.83333L14.5831 12.2292H14.604ZM13.5415 19.3333C13.8956 20.125 13.5623 21.0417 12.7915 21.4167L9.02068 23.1667C8.81234 23.2708 8.58316 23.3125 8.354 23.3125C7.77066 23.3125 7.20818 22.9792 6.93735 22.4167C6.58318 21.625 6.91648 20.7083 7.68731 20.3333L11.4581 18.5833C12.229 18.2292 13.1665 18.5625 13.5415 19.3333Z"
-                            fill="#FC6200" />
-                    </svg>
-                </div>
             </div>
             <div class="hero-sub-title" data-aos="fade-up" data-aos-delay="300">
                 Find new efficiencies and cut your cloud bill with all QuickOps plans.
             </div>
             <div>
-                <v-btn density="default" class="hero-btn">Book a Demo
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path
-                            d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2ZM16.6919 12.2871C16.6539 12.3791 16.599 12.462 16.53 12.531L13.53 15.531C13.384 15.677 13.192 15.751 13 15.751C12.808 15.751 12.616 15.678 12.47 15.531C12.177 15.238 12.177 14.763 12.47 14.47L14.1899 12.75H8C7.586 12.75 7.25 12.414 7.25 12C7.25 11.586 7.586 11.25 8 11.25H14.189L12.469 9.53003C12.176 9.23703 12.176 8.76199 12.469 8.46899C12.762 8.17599 13.237 8.17599 13.53 8.46899L16.53 11.469C16.599 11.538 16.6539 11.6209 16.6919 11.7129C16.7679 11.8969 16.7679 12.1031 16.6919 12.2871Z"
-                            fill="url(#paint0_linear_4961_9599)" />
-                        <defs>
-                            <linearGradient id="paint0_linear_4961_9599" x1="3.30567" y1="-1.97616" x2="27.2872"
-                                y2="5.89878" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#F5FDFF" />
-                                <stop offset="1" stop-color="#F5FDFF" />
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                </v-btn>
-
+                <div class="d-flex justify-space-around pa-0 switch-btn"
+                    style="background: #EBF5F7; border-radius: 50px;">
+                    <v-btn-toggle rounded="xl">
+                        <v-btn icon="mdi-format-align-left" style="width: 200px; padding: 10px;">Annually (15%)</v-btn>
+                        <v-btn icon="mdi-format-align-justify" style="width: 200px; padding: 10px;">Monthly</v-btn>
+                    </v-btn-toggle>
+                </div>
             </div>
-            <!-- <div class="d-flex mt-n10 hero-img-container">
-                <img class="hero-img" src="/images/hero.png" alt="hero" />
-            </div> -->
+            <div class="d-flex mt-n10 hero-img-container">
+                <!-- <img class="hero-img" src="/images/hero-bg.png" alt="hero" /> -->
+            </div>
         </div>
     </div>
 </template>
@@ -63,12 +46,6 @@
     background-size: cover;
     transition: 0.5s ease;
     background-position: 25% 25%;
-}
-
-.hero-featured-bg {
-    /* border-radius: 6px;
-    border: 1px solid #EAF2F7;
-    background: linear-gradient(180deg, #F8FBFD 0%, #EBF4F9 100%); */
 }
 
 .hero-featured {
@@ -115,6 +92,14 @@
     font-style: normal;
     font-weight: 400;
     line-height: 30px;
+}
+
+.v-btn-group .v-btn {
+    border-radius: 50px;
+}
+
+.switch-btn .v-btn--variant-elevated {
+    background: #EBF5F7
 }
 
 /* Adjust size for a 1280px screen */
