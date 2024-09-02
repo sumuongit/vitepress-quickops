@@ -206,8 +206,7 @@ const navigateToContactUs = () => {
 .container {
     display: flex;
     justify-content: center;
-    background: #111A4A;
-    /* height: auto; */
+    background: #111A4A;  
 }
 
 .content {
@@ -365,7 +364,8 @@ const navigateToContactUs = () => {
     }
 
     .footer-head {
-        height: 50%;
+        height: auto;
+        padding-bottom: 50px;
     }
 
     .footer-head-top {
@@ -416,6 +416,7 @@ const navigateToContactUs = () => {
     .footer-bottom {
         flex-direction: column;
         gap: 20px;
+        padding-bottom: 0px !important;
     }
 
     .footer-bottom .whatsApp {
