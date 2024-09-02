@@ -358,7 +358,7 @@ const navigateToContactUs = () => {
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
     .container {
-        padding: 100px 20px 50px 20px !important;
+        padding: 100px 20px 20px 20px !important;
     }
 
     .content {
