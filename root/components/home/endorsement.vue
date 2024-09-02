@@ -5,7 +5,7 @@ import { ref } from 'vue';
 const activeIcon = ref(1);
 
 // Reactive property to hold the image path
-const imagePath = ref('../../assets/images/one-click-everything.png');
+const imagePath = ref('/images/one-click-everything.png');
 
 // Function to update the image based on the clicked icon
 const updateImage = (newPath, iconNumber) => {
@@ -29,25 +29,25 @@ const updateImage = (newPath, iconNumber) => {
                         </div>
                         <div class="d-flex work-environment">
                             <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="../../assets/images/startup.png" alt="" />
+                                <img src="/images/startup.png" alt="" />
                                 <span>Startup</span>
                             </div>
                             <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="../../assets/images/cloud.png" alt="" />
+                                <img src="/images/cloud.png" alt="" />
                                 <span>Financial Institution</span>
                             </div>
                             <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="../../assets/images/enterprise.png" alt="" />
+                                <img src="/images/enterprise.png" alt="" />
                                 <span>Enterprises</span>
                             </div>
                             <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="../../assets/images/office.png" alt="" />
+                                <img src="/images/office.png" alt="" />
                                 <span>Government Entities</span>
                             </div>
                         </div>
                     </div>
                     <div class="d-flex justify-end align-end cloud-server" style="width: 10%;">
-                        <img src="../../assets/images/cloud-server.png" alt="" />
+                        <img src="/images/cloud-server.png" alt="" />
                     </div>
                 </div>
                 <div class="d-flex flex-column justify-center align-center ga-5" data-aos="fade-up"
@@ -61,7 +61,7 @@ const updateImage = (newPath, iconNumber) => {
                 </div>
                 <div class="d-flex ga-16 oneClick-app-multiCluster" data-aos="fade-up" data-aos-delay="300">
                     <div class="feature-container"
-                        @click="updateImage('../../assets/images/one-click-everything.png', 1)">
+                        @click="updateImage('/images/one-click-everything.png', 1)">
                         <div class="d-flex justify-center align-start ga-5">
                             <div class="outer-circle">
                                 <div class="inner-circle" :class="{ 'active-icon': activeIcon === 1 }">
@@ -112,7 +112,7 @@ const updateImage = (newPath, iconNumber) => {
                         </div>
                     </div>
                     <div class="feature-container"
-                        @click="updateImage('../../assets/images/application-management.png', 2)">
+                        @click="updateImage('/images/application-management.png', 2)">
                         <div class="d-flex justify-center align-start ga-5">
                             <div class="outer-circle">
                                 <div class="inner-circle" :class="{ 'active-icon': activeIcon === 2 }">
@@ -165,7 +165,7 @@ const updateImage = (newPath, iconNumber) => {
                         </div>
                     </div>
                     <div class="feature-container"
-                        @click="updateImage('../../assets/images/multi-cluster-management.png', 3)">
+                        @click="updateImage('/images/multi-cluster-management.png', 3)">
                         <div class="d-flex justify-center align-start ga-5">
                             <div class="outer-circle">
                                 <div class="inner-circle" :class="{ 'active-icon': activeIcon === 3 }">
@@ -231,7 +231,7 @@ const updateImage = (newPath, iconNumber) => {
 .container {
     display: flex;
     justify-content: center;
-    background: url('../assets/images/endorsement-bg.png');
+    background: url('/images/endorsement-bg.png');
     background-size: cover;
     background-position: 50% 50%;
     background-repeat: no-repeat;

@@ -15,7 +15,7 @@ import Hero from './hero.vue';
     display: flex;
     flex-direction: column;
     gap: 80px;
-    background: url('../assets/images/hero-bg.png') no-repeat;
+    background: url('/images/hero-bg.png') no-repeat;
     background-size: cover;
     background-position: 50% 15%;
 }

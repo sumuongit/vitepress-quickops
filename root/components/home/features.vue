@@ -2,17 +2,17 @@
 import { ref } from 'vue';
 
 const features = ref([
-    { title: 'Cost Optimization', imgSrc: '../../assets/images/cost-optimization.png', content: 'Optimize your cloud spend with AI-driven recommendations and automated resource management.' },
-    { title: 'End to end Monitoring', imgSrc: '../../assets/images/end-to-end-monitoring.png', content: 'Track your resource usage, network traffic, and system health—our monitoring got your back!' },
-    { title: 'Integrated CI/CD', imgSrc: '../../assets/images/integrated-ci-cd.png', content: 'Enhance efficiency and reduce downtime with CI/CD’s automated integration and deployment.' },
-    { title: 'Database Management', imgSrc: '../../assets/images/database-management.png', content: 'Take charge of your database with QuickOps powerful management tools— deploy, backup, and monitor your data like a pro!' },
-    { title: 'Dynamic Staging', imgSrc: '../../assets/images/dynamic-staging.png', content: 'Elevate your project management with QuickOps dynamic staging—create, organize, and monitor your stages with ease and flair!' },
-    { title: 'Integrated AI', imgSrc: '../../assets/images/integrated-ai.png', content: 'Dive into instant, friendly help right from the chat window, and get all your QuickOps questions answered with a smile!' },
+    { title: 'Cost Optimization', imgSrc: '/images/cost-optimization.png', content: 'Optimize your cloud spend with AI-driven recommendations and automated resource management.' },
+    { title: 'End to end Monitoring', imgSrc: '/images/end-to-end-monitoring.png', content: 'Track your resource usage, network traffic, and system health—our monitoring got your back!' },
+    { title: 'Integrated CI/CD', imgSrc: '/images/integrated-ci-cd.png', content: 'Enhance efficiency and reduce downtime with CI/CD’s automated integration and deployment.' },
+    { title: 'Database Management', imgSrc: '/images/database-management.png', content: 'Take charge of your database with QuickOps powerful management tools— deploy, backup, and monitor your data like a pro!' },
+    { title: 'Dynamic Staging', imgSrc: '/images/dynamic-staging.png', content: 'Elevate your project management with QuickOps dynamic staging—create, organize, and monitor your stages with ease and flair!' },
+    { title: 'Integrated AI', imgSrc: '/images/integrated-ai.png', content: 'Dive into instant, friendly help right from the chat window, and get all your QuickOps questions answered with a smile!' },
 ]);
 
 // Track the index of the expanded item
 const expandedIndex = ref(0);
-const imagePath = ref('../../assets/images/cost-optimization.png');
+const imagePath = ref('/images/cost-optimization.png');
 
 const toggleExpand = (index, newPath) => {
     imagePath.value = newPath
@@ -56,25 +56,25 @@ const toggleExpand = (index, newPath) => {
                     style="width: 50%;">
                     <div class="d-flex ga-16 horizontal-gap">
                         <div class="cloud-native-icon">
-                            <img src="../../assets/images/cloud/quick-ops.png" alt="quick ops">
+                            <img src="/images/cloud/quick-ops.png" alt="quick ops">
                         </div>
                         <div class="cloud-native-icon">
-                            <img src="../../assets/images/cloud/google-cloud.png" alt="google cloud">
+                            <img src="/images/cloud/google-cloud.png" alt="google cloud">
                         </div>
                         <div class="cloud-native-icon">
-                            <img src="../../assets/images/cloud/aws.png" alt="aws">
+                            <img src="/images/cloud/aws.png" alt="aws">
                         </div>
                     </div>
 
                     <div class="d-flex ga-16 horizontal-gap">
                         <div class="cloud-native-icon">
-                            <img src="../../assets/images/cloud/digital-ocean.png" alt="digital ocean">
+                            <img src="/images/cloud/digital-ocean.png" alt="digital ocean">
                         </div>
                         <div class="cloud-native-icon">
-                            <img src="../../assets/images/cloud/kubernetes.png" alt="kubernetes">
+                            <img src="/images/cloud/kubernetes.png" alt="kubernetes">
                         </div>
                         <div class="cloud-native-icon">
-                            <img src="../../assets/images/cloud/azure.png" alt="azure">
+                            <img src="/images/cloud/azure.png" alt="azure">
                         </div>
                     </div>
                 </div>
@@ -251,7 +251,7 @@ const toggleExpand = (index, newPath) => {
     border: 1px solid #DFE3EE;
     /* background: rgba(255, 255, 255, 0.60); */
     /* background: linear-gradient(180deg, #FFF 0%, #EDF2F6 100%); */
-    background: url('../assets/images/feature-inner-bg.png');
+    background: url('/images/feature-inner-bg.png');
     background-size: cover;
     background-position: 50% 50%;
     background-repeat: no-repeat;

@@ -9,7 +9,7 @@
                 <v-btn density="default" class="hero-featured">Featured
                 </v-btn>
                 <span class="hero-featured-text">Deploy one click with QuickOps</span>
-                <img src="../assets/images/featured-icon.png" />
+                <img src="/images/featured-icon.png" />
             </div>
             <div class="d-flex flex-column" data-aos="fade-up" data-aos-delay="200">
                 <div class="hero-title">
@@ -44,7 +44,7 @@
 
             </div>
             <div class="d-flex mt-n10 hero-img-container">
-                <img class="hero-img" src="../assets/images/hero.png" alt="hero" />
+                <img class="hero-img" src="/images/hero.png" alt="hero" />
             </div>
         </div>
     </div>
@@ -59,8 +59,7 @@
     align-items: center;
     justify-content: center;
     background-size: cover;
-    transition: 0.5s ease;
-    /* background-image: url('../assets/images/hero.png'); */
+    transition: 0.5s ease;   
     background-position: 25% 25%;
 }
 
