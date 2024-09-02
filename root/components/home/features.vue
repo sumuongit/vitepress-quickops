@@ -359,7 +359,7 @@ const toggleExpand = (index, newPath) => {
     }
 
     .cloud-native-icon-container .cloud-native-icon {
-        /* width: 80px;     */
+        width: 80px;    
         height: 80px;    
     }
 
