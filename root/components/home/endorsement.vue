@@ -14,44 +14,44 @@ const updateImage = (newPath, iconNumber) => {
 };
 </script>
 
-<template>    
-        <div class="d-flex flex-column">
+<template>
+    <div class="d-flex flex-column">
 
-            <div class="d-flex justify-center" style="padding-top: 50px;">
+        <div class="d-flex justify-center" style="padding-top: 50px;">
             <div class="d-flex" style="width: 80%;" data-aos="fade-up" data-aos-delay="100">
-                    <div class="d-flex flex-column ga-5 works-with-container" style="width: 90%;">
-                        <div class="d-flex ga-1 align-center">
-                            <div class="little-bar"></div>
-                            <div class="endorse">Endorsed by Leading Authorities</div>
-                            <div>⚡️</div>
-                        </div>
-                        <div class="work-with-environment pb-10">Works with any Environment
-                        </div>
-                        <div class="d-flex work-environment">
-                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="/images/startup.png" alt="" />
-                                <span>Startup</span>
-                            </div>
-                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="/images/cloud.png" alt="" />
-                                <span>Financial Institution</span>
-                            </div>
-                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="/images/enterprise.png" alt="" />
-                                <span>Enterprises</span>
-                            </div>
-                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="/images/office.png" alt="" />
-                                <span>Government Entities</span>
-                            </div>
-                        </div>
+                <div class="d-flex flex-column ga-5 works-with-container" style="width: 90%;">
+                    <div class="d-flex ga-1 align-center">
+                        <div class="little-bar"></div>
+                        <div class="endorse">Endorsed by Leading Authorities</div>
+                        <div>⚡️</div>
                     </div>
-                    <div class="d-flex justify-end align-end cloud-server" style="width: 10%;">
-                        <img src="/images/cloud-server.png" alt="" />
+                    <div class="work-with-environment pb-10">Works with any Environment
+                    </div>
+                    <div class="d-flex work-environment">
+                        <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
+                            <img src="/images/startup.png" alt="" />
+                            <span>Startup</span>
+                        </div>
+                        <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
+                            <img src="/images/cloud.png" alt="" />
+                            <span>Financial Institution</span>
+                        </div>
+                        <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
+                            <img src="/images/enterprise.png" alt="" />
+                            <span>Enterprises</span>
+                        </div>
+                        <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
+                            <img src="/images/office.png" alt="" />
+                            <span>Government Entities</span>
+                        </div>
                     </div>
                 </div>
+                <div class="d-flex justify-end align-end cloud-server" style="width: 10%;">
+                    <img src="/images/cloud-server.png" alt="" />
+                </div>
             </div>
-        <v-container class="container">           
+        </div>
+        <v-container class="container">
             <div class="content-body">
                 <!-- <div class="d-flex" style="width: 100%;" data-aos="fade-up" data-aos-delay="100">
                     <div class="d-flex flex-column ga-5 works-with-container" style="width: 90%;">
@@ -88,15 +88,14 @@ const updateImage = (newPath, iconNumber) => {
                 <div class="d-flex flex-column justify-center align-center ga-5" data-aos="fade-up"
                     data-aos-delay="200">
                     <div>
-                        <v-btn density="default" class="meet-quickOps-btn">Meet QuickOps</v-btn>
+                        <v-btn density="default" class="elevation-0 meet-quickOps-btn">Meet QuickOps</v-btn>
                     </div>
                     <div class="transforming-cloud">
                         Transforming Cloud Infrastructure for the Future
                     </div>
                 </div>
                 <div class="d-flex ga-16 oneClick-app-multiCluster" data-aos="fade-up" data-aos-delay="300">
-                    <div class="feature-container"
-                        @click="updateImage('/images/one-click-everything.png', 1)">
+                    <div class="feature-container" @click="updateImage('/images/one-click-everything.png', 1)">
                         <div class="d-flex justify-center align-start ga-5">
                             <div class="outer-circle">
                                 <div class="inner-circle" :class="{ 'active-icon': activeIcon === 1 }">
@@ -146,8 +145,7 @@ const updateImage = (newPath, iconNumber) => {
                             </div>
                         </div>
                     </div>
-                    <div class="feature-container"
-                        @click="updateImage('/images/application-management.png', 2)">
+                    <div class="feature-container" @click="updateImage('/images/application-management.png', 2)">
                         <div class="d-flex justify-center align-start ga-5">
                             <div class="outer-circle">
                                 <div class="inner-circle" :class="{ 'active-icon': activeIcon === 2 }">
@@ -199,8 +197,7 @@ const updateImage = (newPath, iconNumber) => {
                             </div>
                         </div>
                     </div>
-                    <div class="feature-container"
-                        @click="updateImage('/images/multi-cluster-management.png', 3)">
+                    <div class="feature-container" @click="updateImage('/images/multi-cluster-management.png', 3)">
                         <div class="d-flex justify-center align-start ga-5">
                             <div class="outer-circle">
                                 <div class="inner-circle" :class="{ 'active-icon': activeIcon === 3 }">
@@ -258,7 +255,7 @@ const updateImage = (newPath, iconNumber) => {
                     </div>
                 </div>
             </div>
-        </v-container>  
+        </v-container>
     </div>
 </template>
 
@@ -307,7 +304,14 @@ const updateImage = (newPath, iconNumber) => {
 }
 
 .meet-quickOps-btn {
+    height: 21px;   
     color: #FFF;
+    font-family: "General Sans";
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.13px;
     border-radius: 4px;
     background: var(--gradiant, linear-gradient(180deg, #FC6200 0%, #D24121 100%));
     text-transform: unset !important;
@@ -417,7 +421,7 @@ a.more:visited {
 .multi-cluster-image-inner-border {
     border-radius: 11px;
     border: 6px solid #C9E1E3;
-    background: #FFF; 
+    background: #FFF;
 }
 
 /* Adjust size for a 1280px screen */
@@ -428,19 +432,24 @@ a.more:visited {
     .content-body {
         width: 90%;
     }
+
     .work-environment {
         flex-direction: column;
         gap: 75px;
-    }    
-    .oneClick-app-multiCluster {       
+    }
+
+    .oneClick-app-multiCluster {
         flex-direction: column;
     }
+
     .transforming-cloud {
         font-size: 26px;
     }
+
     .cloud-server {
         display: none !important;
     }
+
     .works-with-container {
         width: 100% !important;
     }
@@ -449,8 +458,9 @@ a.more:visited {
 @media screen and (max-width: 480px) {
     .work-environment {
         flex-direction: column;
-    }    
-    .oneClick-app-multiCluster {       
+    }
+
+    .oneClick-app-multiCluster {
         flex-direction: column;
     }
 }

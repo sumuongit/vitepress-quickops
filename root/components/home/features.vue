@@ -58,36 +58,35 @@ const toggleExpand = (index, newPath) => {
                 </div> -->
             </div>
 
-            <div class="d-flex justify-center align-center cloud-native-environment px-16 ga-16" style="width: 100%;"
-                data-aos="fade-up" data-aos-delay="200">
-                <div class="d-flex flex-column justify-center align-center ga-16 cloud-native-icon-container"
-                    style="width: 50%;">
-                    <div class="d-flex ga-16 horizontal-gap">
-                        <div class="cloud-native-icon">
-                            <img src="/images/cloud/quick-ops.png" alt="quick ops">
+            <div class="d-flex justify-center align-center cloud-native-environment px-16 ga-16" data-aos="fade-up"
+                data-aos-delay="200">
+                <div class="d-flex cloud-icon-bg">
+                    <div class="d-flex flex-column justify-center align-center pa-12 ga-16 cloud-native-icon-container">
+                        <div class="d-flex ga-16 horizontal-gap">
+                            <div class="cloud-native-icon">
+                                <img src="/images/cloud/quick-ops.png" alt="quick ops">
+                            </div>
+                            <div class="cloud-native-icon">
+                                <img src="/images/cloud/google-cloud.png" alt="google cloud">
+                            </div>
+                            <div class="cloud-native-icon">
+                                <img src="/images/cloud/aws.png" alt="aws">
+                            </div>
                         </div>
-                        <div class="cloud-native-icon">
-                            <img src="/images/cloud/google-cloud.png" alt="google cloud">
-                        </div>
-                        <div class="cloud-native-icon">
-                            <img src="/images/cloud/aws.png" alt="aws">
-                        </div>
-                    </div>
-
-                    <div class="d-flex ga-16 horizontal-gap">
-                        <div class="cloud-native-icon">
-                            <img src="/images/cloud/digital-ocean.png" alt="digital ocean">
-                        </div>
-                        <div class="cloud-native-icon">
-                            <img src="/images/cloud/kubernetes.png" alt="kubernetes">
-                        </div>
-                        <div class="cloud-native-icon">
-                            <img src="/images/cloud/azure.png" alt="azure">
+                        <div class="d-flex ga-16 horizontal-gap">
+                            <div class="cloud-native-icon">
+                                <img src="/images/cloud/digital-ocean.png" alt="digital ocean">
+                            </div>
+                            <div class="cloud-native-icon">
+                                <img src="/images/cloud/kubernetes.png" alt="kubernetes">
+                            </div>
+                            <div class="cloud-native-icon">
+                                <img src="/images/cloud/azure.png" alt="azure">
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="d-flex flex-column ga-14 cloud-native-content" style="width: 50%;">
-
+                <div class="d-flex flex-column ga-14 cloud-native-content">
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
                         <div class="cloud-native-env-title">
@@ -95,8 +94,6 @@ const toggleExpand = (index, newPath) => {
                         </div>
                         <div>⚡️</div>
                     </div>
-
-
                     <div class="compatible-with">
                         Compatible with Any Cloud-Native Environment
                     </div>
@@ -106,7 +103,8 @@ const toggleExpand = (index, newPath) => {
                     </div>
                     <div class="d-flex ga-5 demo-talk-btn">
                         <div>
-                            <v-btn density="default" class="demo-btn">Book a Demo
+                            <v-btn density="default" class="elevation-0 demo-btn">
+                                <span style="margin-right: 5px;">Book a Demo</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"
                                     fill="none">
                                     <path
@@ -116,7 +114,8 @@ const toggleExpand = (index, newPath) => {
                             </v-btn>
                         </div>
                         <div>
-                            <v-btn density="default" class="talk-to-expert-btn">Talk to an Expert
+                            <v-btn density="default" class="elevation-0 talk-to-expert-btn">
+                                <span style="margin-right: 5px;">Talk to an Expert</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="14" viewBox="0 0 15 14"
                                     fill="none">
                                     <path
@@ -244,7 +243,6 @@ const toggleExpand = (index, newPath) => {
     font-weight: 400;
     line-height: 40px;
     border-bottom: 1px solid #000;
-    /* transition: all 0.5s ease; */
 }
 
 .cloud-native-environment {
@@ -260,11 +258,33 @@ const toggleExpand = (index, newPath) => {
     border: 1px solid #DFE3EE;
     /* background: rgba(255, 255, 255, 0.60); */
     /* background: linear-gradient(180deg, #FFF 0%, #EDF2F6 100%); */
-    background: url('/images/feature-inner-bg.png');
-    /* background-size: cover; */
+
+
+    /* background: url('/images/feature-inner-bg.png');
+    background-size: cover;
     background-position: 50% 50%;
     background-repeat: no-repeat;
-    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25); */
+}
+
+.cloud-icon-bg {
+    /* height: 400px;
+    border-radius: 10px;
+    border: 1px solid #DFE3EE; */
+    /* background: rgba(255, 255, 255, 0.60); */
+    /* background: linear-gradient(180deg, #FFF 0%, #EDF2F6 100%); */
+
+    /* width: auto;
+    height: auto; */
+
+
+    justify-content: center;
+    background: url('/images/feature-inner-bg.png');
+    background-size: cover;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    /* box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+    padding: 50px; */
 }
 
 .cloud-native-icon {
@@ -305,18 +325,35 @@ const toggleExpand = (index, newPath) => {
     line-height: 35px;
 }
 
-.demo-btn {
+.demo-btn {    
+width: 197px;
+height: 52px;
     color: #FFF;
     border-radius: 6px;
     background: var(--Color-3, #FC6200);
     text-transform: unset !important;
+font-family: "General Sans";
+font-size: 16px;
+font-style: normal;
+font-weight: 500;
+line-height: 24px; 
+letter-spacing: -0.16px;
 }
 
 .talk-to-expert-btn {
+    width: 197px;
+height: 52px;
+    color: #000;
     border-radius: 6px;
     border: 1px solid #DCE4ED;
     background: #FFF;
     text-transform: unset !important;
+    font-family: "General Sans";
+font-size: 16px;
+font-style: normal;
+font-weight: 500;
+line-height: 24px; 
+letter-spacing: -0.16px;
 }
 
 /* Adjust size for a 1280px screen */

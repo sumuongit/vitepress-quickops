@@ -20,7 +20,7 @@ const navigateToContactUs = () => {
     <v-container class="container">
         <div class="d-flex flex-column content">
             <div class="footer-head" style="width: 100%;">
-                <div class="d-flex schedule-learn-container" style="width: 100%;">
+                <div class="d-flex schedule-learn-container ready-to-simplify-bg" style="width: 100%;">
                     <div class="d-flex flex-column ga-8 pt-15 pl-12 schedule-learn" style="flex: 1;">
                         <div class="d-flex flex-column ga-5">
                             <div class="schedule-footer">
@@ -31,7 +31,8 @@ const navigateToContactUs = () => {
                             </div>
                         </div>
                         <div class="d-flex ga-5 scedule-demo-btn">
-                            <v-btn density="default" class="schedule-btn">Schedule a Call
+                            <v-btn density="default" class="elevation-0 schedule-btn">
+                                <span style="margin-right: 5px;">Schedule a Call</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"
                                     fill="none">
                                     <path
@@ -40,7 +41,8 @@ const navigateToContactUs = () => {
                                 </svg>
                             </v-btn>
 
-                            <v-btn density="default" class="demo-btn">Book a Demo
+                            <v-btn density="default" class="elevation-0 demo-btn">
+                                <span style="margin-right: 5px;">Book a Demo</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="14" viewBox="0 0 15 14"
                                     fill="none">
                                     <path
@@ -323,14 +325,30 @@ const navigateToContactUs = () => {
 }
 
 .schedule-btn {
+    width: 197px;
+    height: 56px;
     color: #FFF;
+    font-family: "General Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.16px;
     border-radius: 6px;
     background: var(--Color-3, #FC6200);
     text-transform: unset !important;
 }
 
 .demo-btn {
+    width: 197px;
+    height: 56px;
     color: #FFF;
+    font-family: "General Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.16px;
     border-radius: 6px;
     background: #2A335D;
     text-transform: unset !important;
@@ -338,6 +356,13 @@ const navigateToContactUs = () => {
 
 .whatsApp {
     background: #111A4A;
+}
+
+.ready-to-simplify-bg {
+    background: url('/images/ready-to-simplify-bg.png');
+    background-size: cover;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
 }
 
 /* Adjust size for a 1280px screen */

@@ -78,6 +78,7 @@ const props = defineProps({
 @media screen and (max-width: 768px) {
     .navbar-menu {
         flex-direction: column;
+        padding-top: 25px;
     }
 
     .navbar-menu .v-btn {
