@@ -274,7 +274,7 @@ const updateImage = (newPath, iconNumber) => {
     flex-direction: column;
     /* align-items: center; */
     width: 80%;
-    gap: 100px;
+    gap: 50px;
     padding: 100px 0 100px 0;
 }
 

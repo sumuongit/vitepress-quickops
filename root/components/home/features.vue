@@ -31,7 +31,7 @@ const toggleExpand = (index, newPath) => {
                         <div class="features">Features</div>
                         <div>⚡️</div>
                     </div>
-                    <div class="simplified-developer pb-10" style="width: 50%;">Simplified Developer Experience on One
+                    <div class="simplified-developer pb-5" style="width: 50%;">Simplified Developer Experience on One
                         AI-Powered Robust
                         Platform
                     </div>
@@ -58,71 +58,68 @@ const toggleExpand = (index, newPath) => {
                 </div> -->
             </div>
 
-            <div class="d-flex justify-center align-center cloud-native-environment px-16 ga-16" data-aos="fade-up"
-                data-aos-delay="200">
-                <div class="d-flex cloud-icon-bg">
-                    <div class="d-flex flex-column justify-center align-center pa-12 ga-16 cloud-native-icon-container">
-                        <div class="d-flex ga-16 horizontal-gap">
-                            <div class="cloud-native-icon">
-                                <img src="/images/cloud/quick-ops.png" alt="quick ops">
+            <div class="d-flex cloud-native-environment-container" data-aos="fade-up" data-aos-delay="200">
+                <div 
+                    class="d-flex justify-center align-center ga-16 cloud-native-environment cloud-icon-bg">
+                    <div class="d-flex cloud-native-icon-container-parent">
+                        <div
+                            class="d-flex flex-column d-flex justify-center align-center pa-12 ga-16 cloud-native-icon-container">
+                            <div class="d-flex ga-16 horizontal-gap">                               
+                                <div class="cloud-native-icon">
+                                    <img src="/images/cloud/google-cloud.png" alt="google cloud">
+                                </div>
+                                <div class="cloud-native-icon">
+                                    <img src="/images/cloud/aws.png" alt="aws">
+                                </div>
                             </div>
-                            <div class="cloud-native-icon">
-                                <img src="/images/cloud/google-cloud.png" alt="google cloud">
-                            </div>
-                            <div class="cloud-native-icon">
-                                <img src="/images/cloud/aws.png" alt="aws">
-                            </div>
-                        </div>
-                        <div class="d-flex ga-16 horizontal-gap">
-                            <div class="cloud-native-icon">
-                                <img src="/images/cloud/digital-ocean.png" alt="digital ocean">
-                            </div>
-                            <div class="cloud-native-icon">
-                                <img src="/images/cloud/kubernetes.png" alt="kubernetes">
-                            </div>
-                            <div class="cloud-native-icon">
-                                <img src="/images/cloud/azure.png" alt="azure">
+                            <div class="d-flex ga-16 horizontal-gap">
+                                <div class="cloud-native-icon">
+                                    <img src="/images/cloud/digital-ocean.png" alt="digital ocean">
+                                </div>                              
+                                <div class="cloud-native-icon">
+                                    <img src="/images/cloud/azure.png" alt="azure">
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="d-flex flex-column ga-14 cloud-native-content">
-                    <div class="d-flex ga-1 align-center">
-                        <div class="little-bar"></div>
-                        <div class="cloud-native-env-title">
-                            Cloud Native Environment
+                    <div class="d-flex flex-column ga-12 cloud-native-content">
+                        <div class="d-flex ga-1 align-center">
+                            <div class="little-bar"></div>
+                            <div class="cloud-native-env-title">
+                                Cloud Native Environment
+                            </div>
+                            <div>⚡️</div>
                         </div>
-                        <div>⚡️</div>
-                    </div>
-                    <div class="compatible-with">
-                        Compatible with Any Cloud-Native Environment
-                    </div>
-                    <div class="quick-ops">
-                        QuickOps is designed to operate effortlessly in any cloud-native environment, ensuring
-                        compatibility and flexibility.
-                    </div>
-                    <div class="d-flex ga-5 demo-talk-btn">
-                        <div>
-                            <v-btn density="default" class="elevation-0 demo-btn">
-                                <span style="margin-right: 5px;">Book a Demo</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"
-                                    fill="none">
-                                    <path
-                                        d="M12.6536 7.16751C12.6314 7.22118 12.5994 7.26954 12.5592 7.30979L8.47585 11.3931C8.39068 11.4783 8.27867 11.5214 8.16667 11.5214C8.05467 11.5214 7.94265 11.4789 7.85748 11.3931C7.68657 11.2222 7.68657 10.9451 7.85748 10.7742L11.1941 7.43753H1.75C1.5085 7.43753 1.3125 7.24153 1.3125 7.00003C1.3125 6.75853 1.5085 6.56253 1.75 6.56253H11.1936L7.85691 3.22588C7.686 3.05497 7.686 2.77786 7.85691 2.60695C8.02783 2.43603 8.30493 2.43603 8.47585 2.60695L12.5592 6.69028C12.5994 6.73053 12.6314 6.77889 12.6536 6.83255C12.6979 6.93989 12.6979 7.06018 12.6536 7.16751Z"
-                                        fill="white" />
-                                </svg>
-                            </v-btn>
+                        <div class="compatible-with">
+                            Compatible with Any Cloud-Native Environment
                         </div>
-                        <div>
-                            <v-btn density="default" class="elevation-0 talk-to-expert-btn">
-                                <span style="margin-right: 5px;">Talk to an Expert</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="14" viewBox="0 0 15 14"
-                                    fill="none">
-                                    <path
-                                        d="M13.1536 7.16751C13.1314 7.22118 13.0994 7.26954 13.0592 7.30979L8.97585 11.3931C8.89068 11.4783 8.77867 11.5214 8.66667 11.5214C8.55467 11.5214 8.44265 11.4789 8.35748 11.3931C8.18657 11.2222 8.18657 10.9451 8.35748 10.7742L11.6941 7.43753H2.25C2.0085 7.43753 1.8125 7.24153 1.8125 7.00003C1.8125 6.75853 2.0085 6.56253 2.25 6.56253H11.6936L8.35691 3.22588C8.186 3.05497 8.186 2.77786 8.35691 2.60695C8.52783 2.43603 8.80493 2.43603 8.97585 2.60695L13.0592 6.69028C13.0994 6.73053 13.1314 6.77889 13.1536 6.83255C13.1979 6.93989 13.1979 7.06018 13.1536 7.16751Z"
-                                        fill="black" />
-                                </svg>
-                            </v-btn>
+                        <div class="quick-ops">
+                            QuickOps is designed to operate effortlessly in any cloud-native environment, ensuring
+                            compatibility and flexibility.
+                        </div>
+                        <div class="d-flex ga-5 demo-talk-btn">
+                            <div>
+                                <v-btn density="default" class="elevation-0 demo-btn">
+                                    <span style="margin-right: 5px;">Book a Demo</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"
+                                        fill="none">
+                                        <path
+                                            d="M12.6536 7.16751C12.6314 7.22118 12.5994 7.26954 12.5592 7.30979L8.47585 11.3931C8.39068 11.4783 8.27867 11.5214 8.16667 11.5214C8.05467 11.5214 7.94265 11.4789 7.85748 11.3931C7.68657 11.2222 7.68657 10.9451 7.85748 10.7742L11.1941 7.43753H1.75C1.5085 7.43753 1.3125 7.24153 1.3125 7.00003C1.3125 6.75853 1.5085 6.56253 1.75 6.56253H11.1936L7.85691 3.22588C7.686 3.05497 7.686 2.77786 7.85691 2.60695C8.02783 2.43603 8.30493 2.43603 8.47585 2.60695L12.5592 6.69028C12.5994 6.73053 12.6314 6.77889 12.6536 6.83255C12.6979 6.93989 12.6979 7.06018 12.6536 7.16751Z"
+                                            fill="white" />
+                                    </svg>
+                                </v-btn>
+                            </div>
+                            <div>
+                                <v-btn density="default" class="elevation-0 talk-to-expert-btn">
+                                    <span style="margin-right: 5px;">Talk to an Expert</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="14" viewBox="0 0 15 14"
+                                        fill="none">
+                                        <path
+                                            d="M13.1536 7.16751C13.1314 7.22118 13.0994 7.26954 13.0592 7.30979L8.97585 11.3931C8.89068 11.4783 8.77867 11.5214 8.66667 11.5214C8.55467 11.5214 8.44265 11.4789 8.35748 11.3931C8.18657 11.2222 8.18657 10.9451 8.35748 10.7742L11.6941 7.43753H2.25C2.0085 7.43753 1.8125 7.24153 1.8125 7.00003C1.8125 6.75853 2.0085 6.56253 2.25 6.56253H11.6936L8.35691 3.22588C8.186 3.05497 8.186 2.77786 8.35691 2.60695C8.52783 2.43603 8.80493 2.43603 8.97585 2.60695L13.0592 6.69028C13.0994 6.73053 13.1314 6.77889 13.1536 6.83255C13.1979 6.93989 13.1979 7.06018 13.1536 7.16751Z"
+                                            fill="black" />
+                                    </svg>
+                                </v-btn>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -246,14 +243,14 @@ const toggleExpand = (index, newPath) => {
 }
 
 .cloud-native-environment {
-    height: 550px;
+    /* height: 550px; */
     border-radius: 15px;
     border: 1px solid #EAEDF0;
     background: #FFF;
 }
 
 .cloud-native-icon-container {
-    height: 400px;
+    /* height: 400px; */
     border-radius: 10px;
     border: 1px solid #DFE3EE;
     /* background: rgba(255, 255, 255, 0.60); */
@@ -265,6 +262,11 @@ const toggleExpand = (index, newPath) => {
     background-position: 50% 50%;
     background-repeat: no-repeat;
     box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25); */
+    /* 
+    border-radius: 10px;
+border: 1px solid #DFE3EE;
+background: rgba(255, 255, 255, 0.60); */
+    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
 .cloud-icon-bg {
@@ -277,14 +279,13 @@ const toggleExpand = (index, newPath) => {
     /* width: auto;
     height: auto; */
 
-
     justify-content: center;
     background: url('/images/feature-inner-bg.png');
-    background-size: cover;
-    background-position: 50% 50%;
+    background-size: auto;
+    background-position: -20% 50%;
     background-repeat: no-repeat;
-    /* box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
-    padding: 50px; */
+    /* box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25); */
+    padding: 5rem 5rem 5rem 5rem;
 }
 
 .cloud-native-icon {
@@ -325,35 +326,40 @@ const toggleExpand = (index, newPath) => {
     line-height: 35px;
 }
 
-.demo-btn {    
-width: 197px;
-height: 52px;
+.demo-btn {
+    width: 197px;
+    height: 52px;
     color: #FFF;
     border-radius: 6px;
     background: var(--Color-3, #FC6200);
     text-transform: unset !important;
-font-family: "General Sans";
-font-size: 16px;
-font-style: normal;
-font-weight: 500;
-line-height: 24px; 
-letter-spacing: -0.16px;
+    font-family: "General Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.16px;
 }
 
 .talk-to-expert-btn {
     width: 197px;
-height: 52px;
+    height: 52px;
     color: #000;
     border-radius: 6px;
     border: 1px solid #DCE4ED;
     background: #FFF;
     text-transform: unset !important;
     font-family: "General Sans";
-font-size: 16px;
-font-style: normal;
-font-weight: 500;
-line-height: 24px; 
-letter-spacing: -0.16px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.16px;
+}
+
+.cloud-native-environment-container {
+    background-color: #FFF;
+    border-radius: 15px;
 }
 
 /* Adjust size for a 1280px screen */
@@ -363,12 +369,17 @@ letter-spacing: -0.16px;
     }
 
     .cloud-native-content {
-        gap: 20px !important;
+        gap: 15px !important;
     }
 
     .compatible-with {
         font-size: 34px;
     }
+
+    .cloud-icon-bg {      
+    background-position: -200% 50%;   
+}
+
 }
 
 /* Further adjustments for smaller screens */
@@ -381,6 +392,7 @@ letter-spacing: -0.16px;
         flex-direction: column;
         height: 100%;
         padding: 40px 0 40px 0 !important;
+        gap: 64px;
     }
 
     .demo-talk-btn {
@@ -394,10 +406,16 @@ letter-spacing: -0.16px;
 
     .cloud-native-content {
         width: 90% !important;
+        gap: 35px !important;
     }
 
     .cloud-native-icon-container {
         width: 90% !important;
+    }
+
+    .cloud-native-icon-container-parent {
+        width: 100%;
+        justify-content: center;
     }
 
     .cloud-native-icon-container svg {
@@ -411,7 +429,7 @@ letter-spacing: -0.16px;
     }
 
     .cloud-native-icon-container .horizontal-gap {
-        gap: 5px !important;
+        gap: 50px !important;
     }
 
     .feature-container {
@@ -428,6 +446,10 @@ letter-spacing: -0.16px;
 
     .feature-list {
         width: 100% !important;
+    }
+
+    .cloud-icon-bg {
+        background-position: 50% -100% !important
     }
 }
 
