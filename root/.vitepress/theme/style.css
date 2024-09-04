@@ -10,18 +10,28 @@
 @font-face {
   font-family: 'General Sans';
   src: url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.ttf') format('truetype'),
-       url('../../assets/fonts/GeneralSans_Complete/Fonts/OTF/GeneralSans-Regular.otf') format('otf'),
-       url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.woff') format('woff'),
-       url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.woff2') format('woff2'),
-       url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.eot') format('eot');
+    url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.woff') format('woff'),
+    url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.woff2') format('woff2'),
+    url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.eot') format('eot'),
+    url('../../assets/fonts/GeneralSans_Complete/Fonts/OTF/GeneralSans-Regular.otf') format('otf');
+
   font-weight: normal;
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'General Sans Medium';
+  src: url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Medium.ttf') format('truetype'),
+    url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Medium.woff') format('woff'),
+    url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Medium.woff2') format('woff2'),
+    url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Medium.eot') format('eot');
+  font-weight: normal;
+  font-style: normal;
+}
 
 /* Global styling */
 body {
-  font-family: 'Inter', 'General Sans', sans-serif;
+  font-family: 'Inter', 'General Sans', 'General Sans Medium', sans-serif;
   /* Use your custom font */
 }
 

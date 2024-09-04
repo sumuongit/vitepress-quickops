@@ -53,18 +53,14 @@ const toggleExpand = (index, newPath) => {
                         </div>
                     </div>
                 </div>
-                <!-- <div class="d-flex justify-end align-end feature-specific-img" style="width: 50%;">
-                    <img :src="imagePath" alt="" />
-                </div> -->
             </div>
 
             <div class="d-flex cloud-native-environment-container" data-aos="fade-up" data-aos-delay="200">
-                <div 
-                    class="d-flex justify-center align-center ga-16 cloud-native-environment cloud-icon-bg">
+                <div class="d-flex justify-center align-center ga-16 cloud-native-environment cloud-icon-bg">
                     <div class="d-flex cloud-native-icon-container-parent">
                         <div
                             class="d-flex flex-column d-flex justify-center align-center pa-12 ga-16 cloud-native-icon-container">
-                            <div class="d-flex ga-16 horizontal-gap">                               
+                            <div class="d-flex ga-16 horizontal-gap">
                                 <div class="cloud-native-icon">
                                     <img src="/images/cloud/google-cloud.png" alt="google cloud">
                                 </div>
@@ -75,7 +71,7 @@ const toggleExpand = (index, newPath) => {
                             <div class="d-flex ga-16 horizontal-gap">
                                 <div class="cloud-native-icon">
                                     <img src="/images/cloud/digital-ocean.png" alt="digital ocean">
-                                </div>                              
+                                </div>
                                 <div class="cloud-native-icon">
                                     <img src="/images/cloud/azure.png" alt="azure">
                                 </div>
@@ -141,7 +137,7 @@ const toggleExpand = (index, newPath) => {
     /* align-items: center; */
     width: 80%;
     gap: 100px;
-    padding: 0 0 100px 0;
+    padding: 50px 0 100px 0;
 }
 
 .about-left-content {
@@ -245,41 +241,17 @@ const toggleExpand = (index, newPath) => {
 .cloud-native-environment {
     /* height: 550px; */
     border-radius: 15px;
-    border: 1px solid #EAEDF0;
+    border: 2px solid #EAEDF0;
     background: #FFF;
 }
 
 .cloud-native-icon-container {
-    /* height: 400px; */
     border-radius: 10px;
     border: 1px solid #DFE3EE;
-    /* background: rgba(255, 255, 255, 0.60); */
-    /* background: linear-gradient(180deg, #FFF 0%, #EDF2F6 100%); */
-
-
-    /* background: url('/images/feature-inner-bg.png');
-    background-size: cover;
-    background-position: 50% 50%;
-    background-repeat: no-repeat;
-    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25); */
-    /* 
-    border-radius: 10px;
-border: 1px solid #DFE3EE;
-background: rgba(255, 255, 255, 0.60); */
     box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
 .cloud-icon-bg {
-    /* height: 400px;
-    border-radius: 10px;
-    border: 1px solid #DFE3EE; */
-    /* background: rgba(255, 255, 255, 0.60); */
-    /* background: linear-gradient(180deg, #FFF 0%, #EDF2F6 100%); */
-
-    /* width: auto;
-    height: auto; */
-
-    justify-content: center;
     background: url('/images/feature-inner-bg.png');
     background-size: auto;
     background-position: -20% 50%;
@@ -364,6 +336,10 @@ background: rgba(255, 255, 255, 0.60); */
 
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
+    .content-body {      
+        padding: 0 0 100px 0;
+    }
+
     .cloud-native-icon-container .horizontal-gap {
         gap: 30px !important;
     }
@@ -376,16 +352,16 @@ background: rgba(255, 255, 255, 0.60); */
         font-size: 34px;
     }
 
-    .cloud-icon-bg {      
-    background-position: -200% 50%;   
-}
-
+    .cloud-icon-bg {
+        background-position: -200% 50%;
+    }
 }
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
     .content-body {
         width: 90%;
+        padding: 0 0 100px 0;
     }
 
     .cloud-native-environment {

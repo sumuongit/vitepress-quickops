@@ -23,8 +23,8 @@ const props = defineProps({
 .navbar-menu-home .v-btn {
     color: var(--Black, #000);
     text-align: right;
-    font-family: "General Sans";
-    font-size: 18px;
+    font-family: "General Sans Medium";
+    font-size: 16px;
     font-style: normal;
     font-weight: 500;
     line-height: 24px;

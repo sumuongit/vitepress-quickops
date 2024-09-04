@@ -14,7 +14,7 @@ const drawer = ref(false);
 const menuItems = ref([
     // { title: 'Home', link: '/' },
     { title: 'Solutions', link: '/#' },
-    { title: 'Pricing', link: '/#' },
+    { title: 'Pricing', link: '/pricing' },
     { title: 'Blog', link: '/#' },
     { title: 'Contact Us', link: '/#' }
 ]);
@@ -145,8 +145,8 @@ const isMdAndUp = computed(() => mdAndUp.value);
 
 .sign-up-btn {
     color: var(--Black, #000);
-    font-family: "General Sans";
-    font-size: 18px;
+    font-family: "General Sans Medium";
+    font-size: 16px;
     font-style: normal;
     font-weight: 500;
     line-height: 24px;

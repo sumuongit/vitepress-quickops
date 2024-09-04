@@ -27,7 +27,7 @@ const navigateToContactUs = () => {
                                 Ready to Simplify Your Cloud Management?
                             </div>
                             <div class="learn-about-footer">
-                                Learn about our suite of cloud workload automation and optimization solutions.
+                                Experience how our platform simplifies cloud management. Book a live demo with our experts today!
                             </div>
                         </div>
                         <div class="d-flex ga-5 scedule-demo-btn">

@@ -16,16 +16,15 @@ const updateImage = (newPath, iconNumber) => {
 
 <template>
     <div class="d-flex flex-column">
-
         <div class="d-flex justify-center" style="padding-top: 50px;">
             <div class="d-flex" style="width: 80%;" data-aos="fade-up" data-aos-delay="100">
-                <div class="d-flex flex-column ga-5 works-with-container" style="width: 90%;">
+                <div class="d-flex flex-column ga-5 driving-digital-container" style="width: 90%;">
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
                         <div class="endorse">Endorsed by Leading Authorities</div>
                         <div>⚡️</div>
                     </div>
-                    <div class="work-with-environment pb-10">Works with any Environment
+                    <div class="work-with-environment pb-10">Driving Digital Transformation Across Key Industries
                     </div>
                     <div class="d-flex work-environment">
                         <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
@@ -51,7 +50,7 @@ const updateImage = (newPath, iconNumber) => {
                 </div>
             </div>
         </div>
-        <v-container class="container">
+        <div class="container">
             <div class="content-body">
                 <!-- <div class="d-flex" style="width: 100%;" data-aos="fade-up" data-aos-delay="100">
                     <div class="d-flex flex-column ga-5 works-with-container" style="width: 90%;">
@@ -255,7 +254,7 @@ const updateImage = (newPath, iconNumber) => {
                     </div>
                 </div>
             </div>
-        </v-container>
+        </div>
     </div>
 </template>
 
@@ -271,8 +270,7 @@ const updateImage = (newPath, iconNumber) => {
 
 .content-body {
     display: flex;
-    flex-direction: column;
-    /* align-items: center; */
+    flex-direction: column;  
     width: 80%;
     gap: 50px;
     padding: 100px 0 100px 0;
@@ -301,10 +299,11 @@ const updateImage = (newPath, iconNumber) => {
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+    width: 50%;
 }
 
 .meet-quickOps-btn {
-    height: 21px;   
+    height: 21px;
     color: #FFF;
     font-family: "General Sans";
     font-size: 13px;
@@ -450,8 +449,12 @@ a.more:visited {
         display: none !important;
     }
 
-    .works-with-container {
+    .driving-digital-container {
         width: 100% !important;
+    }
+
+    .work-with-environment {
+        width: 100%;
     }
 }
 
