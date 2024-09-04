@@ -113,7 +113,7 @@
 
 .hero-title {
     color: #10172A;
-    font-family: "General Sans";
+    font-family: "General Sans Medium";
     font-size: 64px;
     font-style: normal;
     font-weight: 500;

@@ -3,7 +3,7 @@ import Layout from './layout/custom-layout.vue'
 import Header from './header.vue'
 import Endorsement from './home/endorsement.vue'
 import Features from './home/features.vue'
-import Footer from './footer.vue'
+import Footer from './footer/footer-home.vue'
 </script>
 
 <template>

@@ -1,13 +1,13 @@
 <script setup>
 import Layout from '../layout/custom-layout.vue'
-import HeaderPricing from '../header-pricing.vue'
-import Footer from '../footer.vue'
+import Header from '../header-pricing.vue'
+import Footer from '../footer/footer-pricing.vue'
 </script>
 
 <template>
     <Layout>
         <template v-slot:header>
-            <HeaderPricing></HeaderPricing>
+            <Header></Header>
         </template>       
         <template v-slot:footer>
             <Footer></Footer>

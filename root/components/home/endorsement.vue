@@ -380,7 +380,7 @@ const updateImage = (newPath, iconNumber) => {
 
 .title {
     color: var(--Black, #000);
-    font-family: "General Sans";
+    font-family: "General Sans Medium";
     font-size: 24px;
     font-style: normal;
     font-weight: 500;
