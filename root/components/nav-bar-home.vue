@@ -14,7 +14,7 @@ const drawer = ref(false);
 const menuItems = ref([
     // { title: 'Home', link: '/' },
     { title: 'Solutions', link: '/#' },
-    { title: 'Pricing', link: '/pricing' },
+    { title: 'Pricing', link: '/#' },
     { title: 'Blog', link: '/#' },
     { title: 'Contact Us', link: '/#' }
 ]);
