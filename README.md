@@ -20,7 +20,7 @@ To clone and run this repository you will need [Git](https://git-scm.com/) insta
 
 ```
 # Clone this repository
-$ git clone https://192.168.100.34/websites/quickops-website.git
+$ git clone https://172.17.18.200/aes-cloud/quickops-website.git
 # Go into the repository
 $ cd quickops-website
 ```
