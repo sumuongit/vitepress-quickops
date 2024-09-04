@@ -4,6 +4,11 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   title: "QuickOps",
   description: "Automate DevOps With a Click",
+  head: [
+    ['link', { rel: 'icon', href: '/favicon.ico' }],
+    // For PNG favicon
+    //['link', { rel: 'icon', type: 'image/png', href: '/images/favicon.png', sizes: '105x96' }]
+  ],
   themeConfig: {
    
   },

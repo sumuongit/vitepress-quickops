@@ -146,7 +146,7 @@ const isMdAndUp = computed(() => mdAndUp.value);
 .sign-up-btn {
     color: var(--Black, #000);
     font-family: "General Sans";
-    font-size: 16px;
+    font-size: 18px;
     font-style: normal;
     font-weight: 500;
     line-height: 24px;
