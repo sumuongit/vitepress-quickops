@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
 import { useDisplay } from 'vuetify';
-import ReusableNavbar from './reusable-layout/reusable-navbar.vue';
+import ReusableNavbar from './reusable-component/reusable-navbar.vue';
 
 // Initialize Vuetify's display service
 //const display = useDisplay();
@@ -14,7 +14,7 @@ const drawer = ref(false);
 const menuItems = ref([
     // { title: 'Home', link: '/' },
     { title: 'Solutions', link: '/#' },
-    { title: 'Pricing', link: '/pricing' },
+    { title: 'Pricing', link: '/#' },
     { title: 'Blog', link: '/#' },
     { title: 'Contact Us', link: '/#' }
 ]);

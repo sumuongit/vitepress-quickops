@@ -6,7 +6,7 @@
     <div class="hero">
         <div class="d-flex flex-column justify-center align-center ga-5 hero-container">
             <div class="d-flex justify-center align-center ga-1 pa-2" data-aos="fade-up" data-aos-delay="100">
-                <v-btn density="default" class="hero-featured">Pricing
+                <v-btn density="default" class="elevation-0 hero-featured">Pricing
                 </v-btn>
                 <!-- <span class="hero-featured-text">Deploy one click with QuickOps</span>
                 <img src="/images/featured-icon.png" /> -->
@@ -23,8 +23,8 @@
                 <div class="d-flex justify-space-around pa-0 switch-btn"
                     style="background: #EBF5F7; border-radius: 50px;">
                     <v-btn-toggle rounded="xl">
-                        <v-btn icon="mdi-format-align-left" style="width: 200px; padding: 10px;">Annually (15%)</v-btn>
-                        <v-btn icon="mdi-format-align-justify" style="width: 200px; padding: 10px;">Monthly</v-btn>
+                        <v-btn icon="mdi-format-align-left" class="swith-btn-inner" style="width: 200px; padding: 10px;">Annually (15%)</v-btn>
+                        <v-btn icon="mdi-format-align-justify" class="swith-btn-inner" style="width: 200px; padding: 10px;">Monthly</v-btn>
                     </v-btn-toggle>
                 </div>
             </div>
@@ -38,8 +38,9 @@
 <style scoped>
 .hero {
     position: relative;
-    height: calc(100vh - 80px);
-    width: 100vw;
+    /* height: calc(100vh - 80px); */
+    height: calc(100vh - 500px);
+    
     display: flex;
     align-items: center;
     justify-content: center;
@@ -51,19 +52,17 @@
 .hero-featured {
     cursor: default;
     color: #FFF;
+    font-family: "General Sans";
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.13px;
+    width: 70px;
     height: 21px;
     border-radius: 4px;
     background: var(--gradiant, linear-gradient(180deg, #FC6200 0%, #D24121 100%));
     text-transform: unset !important;
-}
-
-.hero-featured-text {
-    color: #3A3A3A;
-    font-family: "General Sans";
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
 }
 
 .hero-btn {
@@ -98,8 +97,26 @@
     border-radius: 50px;
 }
 
-.switch-btn .v-btn--variant-elevated {
+/* .switch-btn .v-btn--variant-elevated {
     background: #EBF5F7
+} */
+
+.swith-btn-inner {
+    text-align: center;
+font-family: "General Sans Medium";
+font-size: 18px;
+font-style: normal;
+font-weight: 600;
+line-height: normal;
+background: #FFF;
+
+ background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
+background-clip: text;
+-webkit-background-clip: text;
+/* -webkit-text-fill-color: transparent;  */
+    height: 55px;
+padding: 10px 20px;
+text-transform: unset !important;
 }
 
 /* Adjust size for a 1280px screen */

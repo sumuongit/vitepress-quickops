@@ -51,39 +51,7 @@ const updateImage = (newPath, iconNumber) => {
             </div>
         </div>
         <div class="container">
-            <div class="content-body">
-                <!-- <div class="d-flex" style="width: 100%;" data-aos="fade-up" data-aos-delay="100">
-                    <div class="d-flex flex-column ga-5 works-with-container" style="width: 90%;">
-                        <div class="d-flex ga-1 align-center">
-                            <div class="little-bar"></div>
-                            <div class="endorse">Endorsed by Leading Authorities</div>
-                            <div>⚡️</div>
-                        </div>
-                        <div class="work-with-environment pb-10">Works with any Environment
-                        </div>
-                        <div class="d-flex work-environment">
-                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="/images/startup.png" alt="" />
-                                <span>Startup</span>
-                            </div>
-                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="/images/cloud.png" alt="" />
-                                <span>Financial Institution</span>
-                            </div>
-                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="/images/enterprise.png" alt="" />
-                                <span>Enterprises</span>
-                            </div>
-                            <div class="d-flex flex-column flex-fill justify-center align-center ga-5">
-                                <img src="/images/office.png" alt="" />
-                                <span>Government Entities</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="d-flex justify-end align-end cloud-server" style="width: 10%;">
-                        <img src="/images/cloud-server.png" alt="" />
-                    </div>
-                </div> -->
+            <div class="content-body">               
                 <div class="d-flex flex-column justify-center align-center ga-5" data-aos="fade-up"
                     data-aos-delay="200">
                     <div>

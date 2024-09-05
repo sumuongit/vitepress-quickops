@@ -1,0 +1,106 @@
+<script setup>
+import { defineProps } from 'vue';
+
+defineProps({
+    columns: {
+        type: Array,
+        required: true,
+    },
+    rows: {
+        type: Array,
+        required: true,
+    },
+});
+</script>
+
+<template>
+    <div class="data-table w-100">
+        <div class="header-row">
+            <div v-for="(column, index) in columns" :key="index"
+                :class="['d-flex header-cell', index === 0 ? 'justify-start' : 'justify-center']">
+                {{ column }}
+            </div>
+        </div>
+        <div class="body">
+            <div v-for="(row, rowIndex) in rows" :key="rowIndex" class="body-row">
+                <div class="body-cell">
+                    {{ row.name }}
+                </div>
+                <div class="d-flex justify-center body-cell">
+                    <span v-if="row.freeRun && row.freeRun.includes('.png')">
+                        <img :src="row.freeRun" />
+                    </span>
+                    <span v-else>
+                        {{ row.freeRun }}
+                    </span>
+                </div>
+                <div class="d-flex justify-center body-cell">
+                    <span v-if="row.team && row.team.includes('.png')">
+                        <img :src="row.team" />
+                    </span>
+                    <span v-else>
+                        {{ row.team }}
+                    </span>
+                </div>
+                <div class="d-flex justify-center body-cell">
+                    <span v-if="row.enterprise && row.enterprise.includes('.png')">
+                        <img :src="row.enterprise" />
+                    </span>
+                    <span v-else>
+                        {{ row.enterprise }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<style scoped>
+.data-table {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.header-row,
+.body-row {
+    display: flex;
+    /* width: 100%; */
+    gap: 30px;
+}
+
+.header-row {
+    color: #16161D;
+    font-family: "General Sans Medium";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.body-row {
+    color: var(--Black, #000);
+    font-family: "General Sans";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.header-cell,
+.body-cell {
+    flex: 1;
+    padding: 30px;
+    border-bottom: 1px solid #D0D0D0;
+}
+
+.header-cell {
+    font-weight: bold;
+    border-bottom: 1px solid #D0D0D0;
+}
+
+.body-cell img {
+    max-width: 50px;
+    max-height: 50px;
+}
+</style>
