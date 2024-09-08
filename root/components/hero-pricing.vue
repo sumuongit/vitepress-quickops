@@ -1,5 +1,7 @@
 <script setup>
+import { ref } from 'vue';
 
+const selected = ref('annually');
 </script>
 
 <template>
@@ -7,9 +9,7 @@
         <div class="d-flex flex-column justify-center align-center ga-5 hero-container">
             <div class="d-flex justify-center align-center ga-1 pa-2" data-aos="fade-up" data-aos-delay="100">
                 <v-btn density="default" class="elevation-0 hero-featured">Pricing
-                </v-btn>
-                <!-- <span class="hero-featured-text">Deploy one click with QuickOps</span>
-                <img src="/images/featured-icon.png" /> -->
+                </v-btn>               
             </div>
             <div class="d-flex flex-column" data-aos="fade-up" data-aos-delay="200">
                 <div class="hero-title">
@@ -21,10 +21,13 @@
             </div>
             <div>
                 <div class="d-flex justify-space-around pa-0 switch-btn"
-                    style="background: #EBF5F7; border-radius: 50px;">
-                    <v-btn-toggle rounded="xl">
-                        <v-btn icon="mdi-format-align-left" class="swith-btn-inner" style="width: 200px; padding: 10px;">Annually (15%)</v-btn>
-                        <v-btn icon="mdi-format-align-justify" class="swith-btn-inner" style="width: 200px; padding: 10px;">Monthly</v-btn>
+                    style="background: #EBF5F7; border-radius: 50px; padding: 5px !important">
+                    <v-btn-toggle v-model="selected" rounded="xl">
+                        <v-btn value="annually" :class="selected === 'annually' ? 'active' : ''"
+                            class="switch-btn-inner"
+                            style="width: 200px; padding: 10px; background-color: #EBF5F7;">Annually (15%)</v-btn>
+                        <v-btn value="monthly" :class="selected === 'monthly' ? 'active' : ''" class="switch-btn-inner"
+                            style="width: 200px; padding: 10px; background-color: #EBF5F7;">Monthly</v-btn>
                     </v-btn-toggle>
                 </div>
             </div>
@@ -38,9 +41,7 @@
 <style scoped>
 .hero {
     position: relative;
-    /* height: calc(100vh - 80px); */
-    height: calc(100vh - 500px);
-    
+    min-height: 350px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -97,26 +98,30 @@
     border-radius: 50px;
 }
 
-/* .switch-btn .v-btn--variant-elevated {
-    background: #EBF5F7
-} */
-
-.swith-btn-inner {
+.switch-btn-inner {
     text-align: center;
-font-family: "General Sans Medium";
-font-size: 18px;
-font-style: normal;
-font-weight: 600;
-line-height: normal;
-background: #FFF;
+    font-family: "General Sans Medium";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    height: 85px;
+    padding: 10px 20px;
+    text-transform: unset !important;
+}
 
- background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
-background-clip: text;
--webkit-background-clip: text;
-/* -webkit-text-fill-color: transparent;  */
-    height: 55px;
-padding: 10px 20px;
-text-transform: unset !important;
+.switch-btn-inner:hover {
+    background-color: #FFFFFF !important;
+    /* Custom hover background color */
+
+}
+
+::v-deep .v-btn--active.switch-btn-inner {
+    background-color: #FFFFFF !important;
+    background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 /* Adjust size for a 1280px screen */

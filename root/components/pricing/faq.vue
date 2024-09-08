@@ -1,6 +1,6 @@
 <script setup>
 import FAQComponent from '../../components/reusable-component/reusable-expansion-panels.vue'
-import ReviewerComponent from '../../components/reusable-component/reusable-reviewer-carousel.vue'
+import ReviewerComponent from '../../components/pricing/reviewer-carousel.vue'
 const faqList = [
     {
         question: 'Can we modify our package plan if our usage changes?',
@@ -78,7 +78,7 @@ const reviewerList = [
                 </div>
             </div>
             <div class="d-flex cloud-native-environment-containers">
-                <ReviewerComponent :reviewers="reviewerList"></ReviewerComponent>
+               <ReviewerComponent></ReviewerComponent>
             </div>
         </div>
     </v-container>

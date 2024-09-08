@@ -56,7 +56,7 @@
 <style scoped>
 .hero {
     position: relative;
-    height: calc(100vh - 80px);
+    min-height: calc(100vh - 80px);
     width: 100vw;
     display: flex;
     align-items: center;
