@@ -29,6 +29,16 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'General Sans Bold';
+  src: url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Bold.ttf') format('truetype'),
+    url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Bold.woff') format('woff'),
+    url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Bold.woff2') format('woff2'),
+    url('../../assets/fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Bold.eot') format('eot');
+  font-weight: normal;
+  font-style: normal;
+}
+
 /* Global styling */
 body {
   font-family: 'Inter', 'General Sans', 'General Sans Medium', sans-serif;

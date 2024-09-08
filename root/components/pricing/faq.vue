@@ -4,43 +4,19 @@ import ReviewerComponent from '../../components/pricing/reviewer-carousel.vue'
 const faqList = [
     {
         question: 'Can we modify our package plan if our usage changes?',
-        answer: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+        answer: 'Yes, you can adjust your package plan to accommodate changes in your usage. QuickOps allows you to upgrade or downgrade your plan based on your current needs. Adjustments will be applied starting from the next billing cycle.',
     },
     {
         question: 'What types of payments do you accept?',
-        answer: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+        answer: 'We accept a variety of payment methods, including: \n Credit and Debit Cards: Visa, MasterCard, American Express, and Discover. \n Other Payment Methods: Contact us for additional options or to inquire about specific requirements.',
     },
     {
         question: 'Are there any hidden costs?',
-        answer: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+        answer: 'QuickOps does not have any hidden costs. All pricing is transparent, and any additional charges will be clearly outlined before you finalize your purchase.',
     },
     {
         question: 'Do you offer a trial period for your paid plans?',
-        answer: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-    },
-];
-
-const reviewerList = [
-    {
-        reviewerPhoto: '/path/to/reviewer1-photo.jpg',
-        companyLogo: '/path/to/company1-logo.png',
-        reviewerName: 'John Doe',
-        reviewerDesignation: 'Software Engineer',
-        reviewText: 'Amazing product! It has greatly improved our workflow and productivity.',
-    },
-    {
-        reviewerPhoto: '/path/to/reviewer2-photo.jpg',
-        companyLogo: '/path/to/company2-logo.png',
-        reviewerName: 'Jane Smith',
-        reviewerDesignation: 'CTO',
-        reviewText: 'This is an excellent solution for our DevOps needs.',
-    },
-    {
-        reviewerPhoto: '/path/to/reviewer3-photo.jpg',
-        companyLogo: '/path/to/company3-logo.png',
-        reviewerName: 'Emily Johnson',
-        reviewerDesignation: 'Product Manager',
-        reviewText: 'The support team was incredible. QuickOps has changed how we handle DevOps.',
+        answer: 'Yes, we provide a 14-day free trial for both our Team and Enterprise plans. This trial lets you experience the full range of features available in these plans before making a commitment.',
     },
 ];
 </script>
@@ -78,7 +54,7 @@ const reviewerList = [
                 </div>
             </div>
             <div class="d-flex cloud-native-environment-containers">
-               <ReviewerComponent></ReviewerComponent>
+                <ReviewerComponent></ReviewerComponent>
             </div>
         </div>
     </v-container>

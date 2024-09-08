@@ -1,0 +1,100 @@
+<script setup>
+const props = defineProps({
+    title: String,
+    subtitle: String,
+    content1: String,
+    content2: String,
+    content1Color: String,
+    color: String,
+    btnText: String,
+    btnTextColor: String,
+    btnBgColor: String,
+    btnIcon: String,
+    bgColor: String
+});
+</script>
+
+<template>
+    <v-card :style="{ backgroundColor: bgColor }" class="pa-5 elevation-0">
+        <v-card-title :style="{ color: color }">{{ title }}</v-card-title>
+        <v-card-subtitle class="text-wrap" :style="{ color: color }">{{ subtitle }}</v-card-subtitle>
+        <div class="d-flex flex-column justify-space-between">
+        <v-card-text>
+            <div class="d-flex align-center ga-5">
+                <span class="content1" :style="{ color: content1Color }">{{ content1 }}</span>
+                <span class="content2" :style="{ color: color }">{{ content2 }}</span>
+            </div>
+        </v-card-text>
+        <v-card-actions class="justify-end align-end">
+            <v-btn :color="btnTextColor" :style="{ backgroundColor: btnBgColor }"><span style="margin-right: 5px;">{{
+        btnText }}</span><img :src=btnIcon alt="" /></v-btn>
+        </v-card-actions>
+    </div>
+    </v-card>
+</template>
+
+<style scoped>
+.v-card {
+    /* height: 370px; */
+    width: 320px;
+    height: 100%;
+    border-radius: 30px;
+    border: 1px solid #D0D0D0;
+
+}
+
+.v-card-title {
+    font-family: "General Sans Bold";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.v-card-subtitle {
+    color: var(--Black, #000);
+    font-family: "General Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.v-card-text .content1 {
+    /* color: #16161D;
+leading-trim: both;
+text-edge: cap; */
+    font-family: "General Sans Bold";
+    font-size: 55px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    letter-spacing: -2.2px;
+}
+
+.v-card-text .content2 {
+    font-family: "General Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.v-card-actions {
+    justify-content: center;
+}
+
+.v-btn {
+    width: 260px;
+    height: 62px;
+    border-radius: 31px;
+    font-family: "General Sans Medium";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.72px;
+    border: 1px solid var(--Black, #000);
+    text-transform: unset;
+}
+</style>

@@ -1,5 +1,7 @@
 <script setup>
 import { ref } from 'vue';
+import PricingCard from '../components/pricing/pricing-card.vue'
+import PricingTable from '../components/pricing/pricing-table.vue'
 
 const selected = ref('annually');
 </script>
@@ -9,7 +11,7 @@ const selected = ref('annually');
         <div class="d-flex flex-column justify-center align-center ga-5 hero-container">
             <div class="d-flex justify-center align-center ga-1 pa-2" data-aos="fade-up" data-aos-delay="100">
                 <v-btn density="default" class="elevation-0 hero-featured">Pricing
-                </v-btn>               
+                </v-btn>
             </div>
             <div class="d-flex flex-column" data-aos="fade-up" data-aos-delay="200">
                 <div class="hero-title">
@@ -33,9 +35,13 @@ const selected = ref('annually');
             </div>
             <div class="d-flex mt-n10 hero-img-container">
                 <!-- <img class="hero-img" src="/images/hero-bg.png" alt="hero" /> -->
+
             </div>
         </div>
     </div>
+
+    <PricingCard :package="selected"></PricingCard>
+    <PricingTable :package="selected"></PricingTable>
 </template>
 
 <style scoped>
@@ -113,10 +119,9 @@ const selected = ref('annually');
 .switch-btn-inner:hover {
     background-color: #FFFFFF !important;
     /* Custom hover background color */
-
 }
 
-::v-deep .v-btn--active.switch-btn-inner {
+::deep .v-btn--active.switch-btn-inner {
     background-color: #FFFFFF !important;
     background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
     background-clip: text;
@@ -163,8 +168,7 @@ const selected = ref('annually');
     }
 
     .hero-sub-title {
-        width: 90%;
-        ;
+        width: 90%;   
         font-size: 20px;
     }
 

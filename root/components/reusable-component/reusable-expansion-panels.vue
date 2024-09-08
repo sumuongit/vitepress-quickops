@@ -1,17 +1,21 @@
 <script setup>
+import { ref } from 'vue';
+
 const props = defineProps({
     faqs: {
         type: Array,
         required: true,
-    },
+    }
 });
+
+const expandedIndex = ref(0);
 </script>
 
 <template>
-    <v-expansion-panels>
+    <v-expansion-panels v-model="expandedIndex">
         <v-expansion-panel v-for="(faq, index) in faqs" :key="index" elevation="0">
             <v-expansion-panel-title collapse-icon="mdi-minus" expand-icon="mdi-plus" class="question-text">
-                {{ faq.question }}
+               <span :class="{ 'active-faq': expandedIndex === index }">{{ faq.question }}</span>
             </v-expansion-panel-title>
             <v-expansion-panel-text class="answer-text">
                 {{ faq.answer }}
@@ -41,5 +45,19 @@ const props = defineProps({
     font-style: normal;
     font-weight: 400;
     line-height: 40px;
+}
+
+.question-text:hover {
+    /* background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; */
+}
+
+.active-faq {
+    background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 </style>

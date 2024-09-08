@@ -10,6 +10,9 @@ defineProps({
         type: Array,
         required: true,
     },
+    infoIcon: {
+        type: String
+    }
 });
 </script>
 
@@ -24,7 +27,13 @@ defineProps({
         <div class="body">
             <div v-for="(row, rowIndex) in rows" :key="rowIndex" class="body-row">
                 <div class="body-cell">
-                    {{ row.name }}
+                    <span>{{ row.name }}</span>
+                    <v-tooltip location="top">
+                        <template #activator="{ props }">
+                            <img v-bind="props" :src="infoIcon" class="info-icon" />
+                        </template>
+                        <span>{{ row.tooltip }}</span>
+                    </v-tooltip>
                 </div>
                 <div class="d-flex justify-center body-cell">
                     <span v-if="row.freeRun && row.freeRun.includes('.png')">
@@ -69,6 +78,11 @@ defineProps({
     gap: 30px;
 }
 
+.body-row:hover {
+    background-color: #F5F5F5;
+    border-radius: 10px;
+}
+
 .header-row {
     color: #16161D;
     font-family: "General Sans Medium";
@@ -80,7 +94,7 @@ defineProps({
 
 .body-row {
     color: var(--Black, #000);
-    font-family: "General Sans";
+    font-family: "General Sans Medium";
     font-size: 18px;
     font-style: normal;
     font-weight: 500;
@@ -89,9 +103,12 @@ defineProps({
 
 .header-cell,
 .body-cell {
+    display: flex;
+    gap: 10px;
     flex: 1;
     padding: 30px;
     border-bottom: 1px solid #D0D0D0;
+
 }
 
 .header-cell {
@@ -102,5 +119,14 @@ defineProps({
 .body-cell img {
     max-width: 50px;
     max-height: 50px;
+}
+
+.info-icon {
+    display: none;
+}
+
+.body-row:hover .info-icon {
+    display: inline;
+    cursor: pointer;
 }
 </style>

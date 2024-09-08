@@ -10,13 +10,11 @@ const features = ref([
     { title: 'Integrated AI', imgSrc: '/images/integrated-ai.png', content: 'Dive into instant, friendly help right from the chat window, and get all your QuickOps questions answered with a smile!' },
 ]);
 
-// Track the index of the expanded item
 const expandedIndex = ref(0);
 const imagePath = ref('/images/cost-optimization.png');
 
 const toggleExpand = (index, newPath) => {
-    imagePath.value = newPath
-    // Toggle the expanded item
+    imagePath.value = newPath 
     expandedIndex.value = expandedIndex.value === index ? null : index;
 };
 </script>
