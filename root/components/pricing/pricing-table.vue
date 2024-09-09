@@ -121,6 +121,6 @@ const selectedTables = computed(() => {
     display: flex;
     flex-direction: column;
     width: 80%;
-    padding: 50px 0 100px 0;
+    padding: 0 0 100px 0;
 }
 </style>

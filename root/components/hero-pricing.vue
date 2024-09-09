@@ -24,22 +24,25 @@ const selected = ref('annually');
             <div>
                 <div class="d-flex justify-space-around pa-0 switch-btn"
                     style="background: #EBF5F7; border-radius: 50px; padding: 5px !important">
+                    <v-img v-if="selected === 'annually'" class="overlap-save" height="25" width="auto"
+                        src="/images/pricing/save.png" alt=""></v-img>
                     <v-btn-toggle v-model="selected" rounded="xl">
                         <v-btn value="annually" :class="selected === 'annually' ? 'active' : ''"
                             class="switch-btn-inner"
-                            style="width: 200px; padding: 10px; background-color: #EBF5F7;">Annually (15%)</v-btn>
+                            style="width: 190px; padding: 10px; background-color: #EBF5F7;">Annually (15%)</v-btn>
                         <v-btn value="monthly" :class="selected === 'monthly' ? 'active' : ''" class="switch-btn-inner"
-                            style="width: 200px; padding: 10px; background-color: #EBF5F7;">Monthly</v-btn>
+                            style="width: 190px; padding: 10px; background-color: #EBF5F7;">Monthly</v-btn>
                     </v-btn-toggle>
                 </div>
             </div>
-            <div class="d-flex mt-n10 hero-img-container">
+            <div class="d-flex" style="margin-top: -100px;">
                 <!-- <img class="hero-img" src="/images/hero-bg.png" alt="hero" /> -->
 
             </div>
         </div>
     </div>
 
+    <v-img class="overlap-popular" height="25" width="auto" src="/images/pricing/popular.png" alt=""></v-img>
     <PricingCard :package="selected"></PricingCard>
     <PricingTable :package="selected"></PricingTable>
 </template>
@@ -51,9 +54,9 @@ const selected = ref('annually');
     display: flex;
     align-items: center;
     justify-content: center;
-    background-size: cover;
+    /* background-size: cover;
     transition: 0.5s ease;
-    background-position: 25% 25%;
+    background-position: 25% 25%; */
 }
 
 .hero-featured {
@@ -69,14 +72,6 @@ const selected = ref('annually');
     height: 21px;
     border-radius: 4px;
     background: var(--gradiant, linear-gradient(180deg, #FC6200 0%, #D24121 100%));
-    text-transform: unset !important;
-}
-
-.hero-btn {
-    color: #FFF;
-    height: 52px;
-    border-radius: 6px;
-    background: var(--Color-3, #FC6200);
     text-transform: unset !important;
 }
 
@@ -106,10 +101,10 @@ const selected = ref('annually');
 
 .switch-btn-inner {
     text-align: center;
-    font-family: "General Sans Medium";
+    font-family: "General Sans Bold";
     font-size: 18px;
     font-style: normal;
-    font-weight: 600;
+    font-weight: 500;
     line-height: normal;
     height: 85px;
     padding: 10px 20px;
@@ -118,68 +113,47 @@ const selected = ref('annually');
 
 .switch-btn-inner:hover {
     background-color: #FFFFFF !important;
-    /* Custom hover background color */
 }
 
-::deep .v-btn--active.switch-btn-inner {
-    background-color: #FFFFFF !important;
+.v-btn--active.switch-btn-inner {
+    font-weight: 600;
+    /* background-color: #FFFFFF !important; */
     background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
+.overlap-save {
+    position: absolute;
+    top: 270px;
+    left: 745px;
+    z-index: 1;
+}
+
+.overlap-popular {
+    position: absolute;
+    top: 400px;
+    left: 920px;
+    z-index: 1;
+}
+
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
-    .hero-title {
-        font-size: 44px;
-    }
+    .overlap-save {   
+    top: 270px;
+    left: 425px;   
+}
 
-    .hero-sub-title {
-        font-size: 20px;
-    }
-
-    .hero-btn {
-        height: 42px;
-    }
-
-    .hero-img {
-        width: 400px;
-        height: auto;
-        margin-top: 10px;
-    }
-
-    .click {
-        width: 40px;
-        margin-top: 5px;
-        margin-right: -15px;
-    }
+.overlap-popular {   
+    top: 400px;
+    left: 600px;   
+}    
 }
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
-    .hero-container {
-        width: 90%;
-    }
-
-    .hero-title {
-        font-size: 40px;
-        text-align: center;
-    }
-
-    .hero-sub-title {
-        width: 90%;   
-        font-size: 20px;
-    }
-
-    .click {
-        margin-top: 0;
-        margin-right: 70px;
-    }
-
-    .hero-img-container {
-        margin-top: -20px !important;
-    }
+   
 }
 
 @media screen and (max-width: 480px) {}

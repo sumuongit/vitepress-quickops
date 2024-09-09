@@ -124,7 +124,7 @@ const faqList = [
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
     .content-body {
-        padding: 0 0 100px 0;
+        padding: 100px 0 100px 0;
     }
 }
 

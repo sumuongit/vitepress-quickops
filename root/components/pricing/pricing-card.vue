@@ -60,7 +60,7 @@ const cardsMonthly = [
     },
     {
         title: 'Team Plan',
-        subtitle: 'This package includes 6 users at $10 per user.',
+        subtitle: 'This package includes 6 users at $30 per user.',
         content1: '$30',
         content2: 'per user / month billed annually',
         content1Color: '#FFFFFF',
@@ -101,10 +101,11 @@ const selectedCards = computed(() => {
 <template>
     <v-container class="container">
         <div class="content-body">
-            <ReusableCard v-for="(card, index) in selectedCards" :key="index" :title="card.title" :subtitle="card.subtitle"
-                :content1="card.content1" :content2="card.content2" :content1Color="card.content1Color"
-                :color="card.color" :btnText="card.btnText" :btnTextColor="card.btnTextColor"
-                :btnBgColor="card.btnBgColor" :btnIcon="card.btnIcon" :bgColor="card.bgColor"></ReusableCard>
+            <ReusableCard v-for="(card, index) in selectedCards" :key="index" :title="card.title"
+                :subtitle="card.subtitle" :content1="card.content1" :content2="card.content2"
+                :content1Color="card.content1Color" :color="card.color" :btnText="card.btnText"
+                :btnTextColor="card.btnTextColor" :btnBgColor="card.btnBgColor" :btnIcon="card.btnIcon"
+                :bgColor="card.bgColor"></ReusableCard>
         </div>
     </v-container>
 </template>
@@ -122,4 +123,20 @@ const selectedCards = computed(() => {
     /* padding: 0 0 50px 0; */
     gap: 70px;
 }
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+    .content-body {
+        gap: 25px;
+    }
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+    .content-body {
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 480px) {}
 </style>

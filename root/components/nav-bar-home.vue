@@ -14,7 +14,7 @@ const drawer = ref(false);
 const menuItems = ref([
     // { title: 'Home', link: '/' },
     { title: 'Solutions', link: '/#' },
-    { title: 'Pricing', link: '/#' },
+    { title: 'Pricing', link: '/pricing' },
     { title: 'Blog', link: '/#' },
     { title: 'Contact Us', link: '/#' }
 ]);
@@ -30,7 +30,15 @@ const handleOutsideClick = (event) => {
     const navIconElement = document.querySelector('.v-app-bar-nav-icon');
 
     // Check if the click is outside the drawer and hamburger icon
-    if (drawerElement && !drawerElement.contains(event.target) && !navIconElement.contains(event.target)) {
+    // if (drawerElement && !drawerElement.contains(event.target) && !navIconElement.contains(event.target)) {
+    //     drawer.value = false;
+    // }
+
+    if (
+        drawerElement && navIconElement &&
+        !drawerElement.contains(event.target) &&
+        !navIconElement.contains(event.target)
+    ) {
         drawer.value = false;
     }
 };

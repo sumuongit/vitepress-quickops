@@ -18,18 +18,19 @@ const props = defineProps({
     <v-card :style="{ backgroundColor: bgColor }" class="pa-5 elevation-0">
         <v-card-title :style="{ color: color }">{{ title }}</v-card-title>
         <v-card-subtitle class="text-wrap" :style="{ color: color }">{{ subtitle }}</v-card-subtitle>
-        <div class="d-flex flex-column justify-space-between">
-        <v-card-text>
-            <div class="d-flex align-center ga-5">
-                <span class="content1" :style="{ color: content1Color }">{{ content1 }}</span>
-                <span class="content2" :style="{ color: color }">{{ content2 }}</span>
-            </div>
-        </v-card-text>
-        <v-card-actions class="justify-end align-end">
-            <v-btn :color="btnTextColor" :style="{ backgroundColor: btnBgColor }"><span style="margin-right: 5px;">{{
+        <div class="d-flex flex-column align-end" style="height: 75%;">
+            <v-card-text class="d-flex align-end">
+                <div class="d-flex align-center ga-5">
+                    <span class="content1" :style="{ color: content1Color }">{{ content1 }}</span>
+                    <span class="content2" :style="{ color: color }">{{ content2 }}</span>
+                </div>
+            </v-card-text>
+            <v-card-actions class="justify-end align-end">
+                <v-btn :color="btnTextColor" :style="{ backgroundColor: btnBgColor }"><span
+                        style="margin-right: 5px;">{{
         btnText }}</span><img :src=btnIcon alt="" /></v-btn>
-        </v-card-actions>
-    </div>
+            </v-card-actions>
+        </div>
     </v-card>
 </template>
 

@@ -14,19 +14,14 @@ import HeroPricing from './hero-pricing.vue';
 .container {
     display: flex;
     flex-direction: column;
-    /* gap: 80px; */
+    gap: 30px;
     background: url('/images/hero-pricing-bg.png') no-repeat;
-    background-size: contain;
-    /* background-position: 50% 15%; */
-
-    
+    background-size: contain;    
 }
 
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
-    .container {        
-        background-position: 50% 5%;;
-    }
+   
 }
 
 /* Further adjustments for smaller screens */

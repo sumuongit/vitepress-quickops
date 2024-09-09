@@ -20,13 +20,13 @@ defineProps({
     <div class="data-table w-100">
         <div class="header-row">
             <div v-for="(column, index) in columns" :key="index"
-                :class="['d-flex header-cell', index === 0 ? 'justify-start' : 'justify-center']">
+                :class="['d-flex header-cell', index === 0 ? 'first-column-width-fixed' : 'justify-center']">
                 {{ column }}
             </div>
         </div>
         <div class="body">
             <div v-for="(row, rowIndex) in rows" :key="rowIndex" class="body-row">
-                <div class="body-cell">
+                <div class="body-cell first-column-width-fixed">
                     <span>{{ row.name }}</span>
                     <v-tooltip location="top">
                         <template #activator="{ props }">
@@ -35,7 +35,7 @@ defineProps({
                         <span>{{ row.tooltip }}</span>
                     </v-tooltip>
                 </div>
-                <div class="d-flex justify-center body-cell">
+                <div class="d-flex justify-center align-center body-cell">
                     <span v-if="row.freeRun && row.freeRun.includes('.png')">
                         <img :src="row.freeRun" />
                     </span>
@@ -107,8 +107,7 @@ defineProps({
     gap: 10px;
     flex: 1;
     padding: 30px;
-    border-bottom: 1px solid #D0D0D0;
-
+    border-bottom: 1px solid #D0D0D0;    
 }
 
 .header-cell {
@@ -129,4 +128,35 @@ defineProps({
     display: inline;
     cursor: pointer;
 }
+
+.first-column-width-fixed {
+    justify-content: flex-start;
+    flex: 0 0 350px; 
+}
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+    /* .header-row,
+    .body-row {
+        gap:unset;
+    }   
+
+    .header-row {
+        font-size: 18px;
+    }
+
+    .body-row {
+        font-size: 16px;
+    } */
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+    
+}
+
+@media screen and (max-width: 480px) {
+    
+}
+
 </style>
