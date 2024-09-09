@@ -25,7 +25,11 @@ import HeroPricing from './hero-pricing.vue';
 }
 
 /* Further adjustments for smaller screens */
-@media screen and (max-width: 768px) {}
+@media screen and (max-width: 768px) {
+    .container {
+    gap: 80px;    
+}
+}
 
 @media screen and (max-width: 480px) {}
 </style>

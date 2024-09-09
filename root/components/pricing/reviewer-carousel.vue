@@ -171,4 +171,16 @@ onMounted(() => {
     font-weight: 400;
     line-height: 32px;
 }
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+    .outer-container {
+        padding: 50px 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {}
 </style>

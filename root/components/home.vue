@@ -11,15 +11,8 @@ import Footer from './footer/footer-home.vue'
         <template v-slot:header>
             <Header></Header>
         </template>
-        <!-- <Clients></Clients> -->
         <Endorsement></Endorsement>
         <Features></Features>
-        <!-- <MissionVision></MissionVision> -->
-        <!-- <Products></Products> -->
-        <!-- <Services></Services> -->
-        <!-- <Team></Team> -->
-            <!-- <Insights></Insights> -->
-        <!-- <HiringExpert></HiringExpert> -->
         <template v-slot:footer>
             <Footer></Footer>
         </template>

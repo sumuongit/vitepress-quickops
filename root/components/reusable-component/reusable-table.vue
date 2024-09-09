@@ -1,7 +1,7 @@
 <script setup>
-import { defineProps } from 'vue';
+import { ref, computed, onMounted, defineProps } from 'vue';
 
-defineProps({
+const props = defineProps({
     columns: {
         type: Array,
         required: true,
@@ -11,21 +11,62 @@ defineProps({
         required: true,
     },
     infoIcon: {
-        type: String
+        type: String,
+        required: true
     }
+});
+
+// Mobile screen detection
+const isMobile = computed(() => window.innerWidth < 768);
+
+// Reactive state for managing display text
+const displayTexts = ref([]);
+const displayHeads = ref([]);
+
+// Function to update text based on screen size and value of row.enterprise
+const updateText = () => {
+    displayTexts.value = props.rows.map(row => {
+        // Check if any of the fields are 'Unlimited' and update them accordingly
+        ['freeRun', 'team', 'enterprise'].forEach(field => {
+            if (row[field] === 'Unlimited') {
+                row[field] = isMobile.value ? '∞' : 'Unlimited';
+            }
+        });
+        return row;
+    });
+
+    displayHeads.value = props.columns.map(item => {
+        if (item === 'Free Run') {
+            item = isMobile.value ? 'FR' : 'Free Run';
+        }
+        if (item === 'Team') {
+            item = isMobile.value ? 'TM' : 'Team';
+        }
+        if (item === 'Enterprise') {
+            item = isMobile.value ? 'EP' : 'Enterprise';
+        }
+        return item;
+    });
+};
+
+// Watch for window resize to dynamically adjust the text
+window.addEventListener('resize', updateText);
+
+onMounted(() => {
+    updateText();
 });
 </script>
 
 <template>
     <div class="data-table w-100">
         <div class="header-row">
-            <div v-for="(column, index) in columns" :key="index"
+            <div v-for="(column, index) in displayHeads" :key="index"
                 :class="['d-flex header-cell', index === 0 ? 'first-column-width-fixed' : 'justify-center']">
                 {{ column }}
             </div>
         </div>
         <div class="body">
-            <div v-for="(row, rowIndex) in rows" :key="rowIndex" class="body-row">
+            <div v-for="(row, rowIndex) in displayTexts" :key="rowIndex" class="body-row">
                 <div class="body-cell first-column-width-fixed">
                     <span>{{ row.name }}</span>
                     <v-tooltip location="top">
@@ -74,7 +115,6 @@ defineProps({
 .header-row,
 .body-row {
     display: flex;
-    /* width: 100%; */
     gap: 30px;
 }
 
@@ -107,7 +147,7 @@ defineProps({
     gap: 10px;
     flex: 1;
     padding: 30px;
-    border-bottom: 1px solid #D0D0D0;    
+    border-bottom: 1px solid #D0D0D0;
 }
 
 .header-cell {
@@ -131,32 +171,32 @@ defineProps({
 
 .first-column-width-fixed {
     justify-content: flex-start;
-    flex: 0 0 350px; 
+    flex: 0 0 350px;
 }
 
 /* Adjust size for a 1280px screen */
-@media screen and (max-width: 1280px) {
-    /* .header-row,
-    .body-row {
-        gap:unset;
-    }   
-
-    .header-row {
-        font-size: 18px;
-    }
-
-    .body-row {
-        font-size: 16px;
-    } */
-}
+@media screen and (max-width: 1280px) {}
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
-    
+    .first-column-width-fixed {
+        flex: 0 0 200px;
+    }
+
+    .header-cell,
+    .body-cell {
+        padding: 30px 0;
+    }
+
+    .header-row,
+    .body-row {
+        gap: 10px;
+    }
+
+    .body-cell {
+        align-items: center;
+    }
 }
 
-@media screen and (max-width: 480px) {
-    
-}
-
+@media screen and (max-width: 480px) {}
 </style>

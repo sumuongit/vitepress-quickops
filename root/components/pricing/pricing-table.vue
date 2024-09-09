@@ -103,9 +103,12 @@ const selectedTables = computed(() => {
 <template>
     <v-container class="container">
         <div class="content-body">
-            <ReusableTable :columns="selectedTables.columnsApplication" :rows="selectedTables.rowsApplication" :infoIcon="infoIcon" class="w-100" />
-            <ReusableTable :columns="selectedTables.columnsSecurity" :rows="selectedTables.rowsSecurity" :infoIcon="infoIcon" class="flex-grow-1" />
-            <ReusableTable :columns="selectedTables.columnsSupport" :rows="selectedTables.rowsSupport" :infoIcon="infoIcon" class="flex-grow-1" />
+            <ReusableTable :columns="selectedTables.columnsApplication" :rows="selectedTables.rowsApplication"
+                :infoIcon="infoIcon" class="w-100" />
+            <ReusableTable :columns="selectedTables.columnsSecurity" :rows="selectedTables.rowsSecurity"
+                :infoIcon="infoIcon" class="flex-grow-1" />
+            <ReusableTable :columns="selectedTables.columnsSupport" :rows="selectedTables.rowsSupport"
+                :infoIcon="infoIcon" class="flex-grow-1" />
         </div>
     </v-container>
 </template>

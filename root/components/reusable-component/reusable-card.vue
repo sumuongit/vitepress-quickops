@@ -18,7 +18,7 @@ const props = defineProps({
     <v-card :style="{ backgroundColor: bgColor }" class="pa-5 elevation-0">
         <v-card-title :style="{ color: color }">{{ title }}</v-card-title>
         <v-card-subtitle class="text-wrap" :style="{ color: color }">{{ subtitle }}</v-card-subtitle>
-        <div class="d-flex flex-column align-end" style="height: 75%;">
+        <div class="d-flex flex-column align-end h-75 align-center-height-auto">
             <v-card-text class="d-flex align-end">
                 <div class="d-flex align-center ga-5">
                     <span class="content1" :style="{ color: content1Color }">{{ content1 }}</span>
@@ -98,4 +98,21 @@ text-edge: cap; */
     border: 1px solid var(--Black, #000);
     text-transform: unset;
 }
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {  
+    .v-card {
+        width: 90%;
+    }
+
+    .align-center-height-auto {
+        align-items: center !important;
+        height: auto !important;
+    }
+}
+
+@media screen and (max-width: 480px) {}
 </style>

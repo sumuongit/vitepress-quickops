@@ -153,7 +153,12 @@ const selected = ref('annually');
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
-   
+    .hero {
+        padding: 20px;
+    }
+    .switch-btn-inner {
+    width: 175px !important;
+}
 }
 
 @media screen and (max-width: 480px) {}

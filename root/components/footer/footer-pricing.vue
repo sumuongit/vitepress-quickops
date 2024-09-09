@@ -111,11 +111,6 @@ import Footer from '../footer.vue'
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
-    .footer-head {
-        height: auto;
-        padding-bottom: 50px;
-    }
-
     .schedule-learn-container {
         flex-direction: column;
     }

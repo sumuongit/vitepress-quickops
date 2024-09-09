@@ -24,8 +24,8 @@ const faqList = [
 <template>
     <v-container class="container">
         <div class="content-body">
-            <div class="d-flex" data-aos="fade-up" data-aos-delay="100">
-                <div class="d-flex flex-grow-1 w-50 flex-column ga-5">
+            <div class="d-flex flex-direction" data-aos="fade-up" data-aos-delay="100">
+                <div class="d-flex flex-1-1 flex-column ga-5">
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
                         <div class="features">FAQs</div>
@@ -49,11 +49,11 @@ const faqList = [
                         <img src="/images/pricing/bubble-purple.png"></img>
                     </div>
                 </div>
-                <div class="d-flex flex-grow-1 w-50">
+                <div class="d-flex flex-1-1">
                     <FAQComponent :faqs="faqList" />
                 </div>
             </div>
-            <div class="d-flex cloud-native-environment-containers">
+            <div class="d-flex flex-direction">
                 <ReviewerComponent></ReviewerComponent>
             </div>
         </div>
@@ -116,9 +116,8 @@ const faqList = [
     letter-spacing: -0.16px;
 }
 
-.cloud-native-environment-container {
-    background-color: #FFF;
-    border-radius: 15px;
+.flex-1-1 {
+    flex: 1 1 !important;
 }
 
 /* Adjust size for a 1280px screen */
@@ -132,12 +131,16 @@ const faqList = [
 @media screen and (max-width: 768px) {
     .content-body {
         width: 90%;
-        padding: 0 0 100px 0;
+        padding: 100px 0 100px 0;
+    }
+
+    .flex-direction {
+        flex-direction: column;       
     }
 
     .simplified-developer {
         width: 100% !important;
-    }
+    }    
 }
 
 @media screen and (max-width: 480px) {}

@@ -135,6 +135,7 @@ const selectedCards = computed(() => {
 @media screen and (max-width: 768px) {
     .content-body {
         flex-direction: column;
+        align-items: center;
     }
 }
 
