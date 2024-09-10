@@ -54,9 +54,6 @@ const selected = ref('annually');
     display: flex;
     align-items: center;
     justify-content: center;
-    /* background-size: cover;
-    transition: 0.5s ease;
-    background-position: 25% 25%; */
 }
 
 .hero-featured {
@@ -117,7 +114,6 @@ const selected = ref('annually');
 
 .v-btn--active.switch-btn-inner {
     font-weight: 600;
-    /* background-color: #FFFFFF !important; */
     background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
     background-clip: text;
     -webkit-background-clip: text;
@@ -140,15 +136,15 @@ const selected = ref('annually');
 
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
-    .overlap-save {   
-    top: 270px;
-    left: 425px;   
-}
+    .overlap-save {
+        top: 270px;
+        left: 425px;
+    }
 
-.overlap-popular {   
-    top: 400px;
-    left: 600px;   
-}    
+    .overlap-popular {
+        top: 400px;
+        left: 600px;
+    }
 }
 
 /* Further adjustments for smaller screens */
@@ -156,9 +152,20 @@ const selected = ref('annually');
     .hero {
         padding: 20px;
     }
+
     .switch-btn-inner {
-    width: 175px !important;
-}
+        width: 175px !important;
+    }
+
+    .overlap-save {
+        top: 330px;
+        left: 20px;
+    }
+
+    .overlap-popular {
+        top: 840px;
+        left: 170px;
+    }
 }
 
 @media screen and (max-width: 480px) {}

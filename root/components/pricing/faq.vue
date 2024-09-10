@@ -72,7 +72,7 @@ const faqList = [
     flex-direction: column;
     width: 80%;
     gap: 100px;
-    padding: 100px 0 100px 0;
+    padding: 80px 0 100px 0;
 }
 
 .little-bar {
@@ -123,6 +123,7 @@ const faqList = [
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
     .content-body {
+        gap: 80px;
         padding: 100px 0 100px 0;
     }
 }
@@ -131,7 +132,7 @@ const faqList = [
 @media screen and (max-width: 768px) {
     .content-body {
         width: 90%;
-        padding: 100px 0 100px 0;
+        padding: 80px 0 100px 0;
     }
 
     .flex-direction {

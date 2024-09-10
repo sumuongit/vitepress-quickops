@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, defineProps } from 'vue';
+import { ref, computed, onMounted, onUnmounted, watchEffect, defineProps } from 'vue';
 
 const props = defineProps({
     columns: {
@@ -16,17 +16,15 @@ const props = defineProps({
     }
 });
 
-// Mobile screen detection
-const isMobile = computed(() => window.innerWidth < 768);
+const windowWidth = ref(window.innerWidth);
+const isMobile = computed(() => windowWidth.value < 768);
 
-// Reactive state for managing display text
 const displayTexts = ref([]);
 const displayHeads = ref([]);
 
-// Function to update text based on screen size and value of row.enterprise
 const updateText = () => {
     displayTexts.value = props.rows.map(row => {
-        // Check if any of the fields are 'Unlimited' and update them accordingly
+        //const newRow = { ...row }; 
         ['freeRun', 'team', 'enterprise'].forEach(field => {
             if (row[field] === 'Unlimited') {
                 row[field] = isMobile.value ? '∞' : 'Unlimited';
@@ -36,23 +34,44 @@ const updateText = () => {
     });
 
     displayHeads.value = props.columns.map(item => {
+        let newItem = item;
         if (item === 'Free Run') {
-            item = isMobile.value ? 'FR' : 'Free Run';
+            newItem  = isMobile.value ? 'FR' : 'Free Run';
         }
         if (item === 'Team') {
-            item = isMobile.value ? 'TM' : 'Team';
+            newItem  = isMobile.value ? 'TM' : 'Team';
         }
         if (item === 'Enterprise') {
-            item = isMobile.value ? 'EP' : 'Enterprise';
+            newItem  = isMobile.value ? 'EP' : 'Enterprise';
         }
-        return item;
+        return newItem ;
     });
 };
 
 // Watch for window resize to dynamically adjust the text
-window.addEventListener('resize', updateText);
+//window.addEventListener('resize', updateText);
 
+// onMounted(() => {
+//     updateText();
+// });
+
+// Watch for window resize using a reactive windowWidth
+const handleResize = () => {
+    windowWidth.value = window.innerWidth;
+};
+
+// Add resize event listener and clean up on unmount
 onMounted(() => {
+    updateText();
+    window.addEventListener('resize', handleResize);
+});
+
+onUnmounted(() => {
+    window.removeEventListener('resize', handleResize);
+});
+
+// Automatically update text when window size changes or on initial mount
+watchEffect(() => {
     updateText();
 });
 </script>
@@ -67,7 +86,8 @@ onMounted(() => {
         </div>
         <div class="body">
             <div v-for="(row, rowIndex) in displayTexts" :key="rowIndex" class="body-row">
-                <div class="body-cell first-column-width-fixed">
+                <div class="first-column-width-fixed"
+                    :class="[rowIndex !== displayTexts.length - 1 ? 'body-cell' : 'body-cell-no-border-bottom']">
                     <span>{{ row.name }}</span>
                     <v-tooltip location="top">
                         <template #activator="{ props }">
@@ -76,7 +96,8 @@ onMounted(() => {
                         <span>{{ row.tooltip }}</span>
                     </v-tooltip>
                 </div>
-                <div class="d-flex justify-center align-center body-cell">
+                <div class="d-flex justify-center align-center"
+                    :class="[rowIndex !== displayTexts.length - 1 ? 'body-cell' : 'body-cell-no-border-bottom']">
                     <span v-if="row.freeRun && row.freeRun.includes('.png')">
                         <img :src="row.freeRun" />
                     </span>
@@ -84,7 +105,8 @@ onMounted(() => {
                         {{ row.freeRun }}
                     </span>
                 </div>
-                <div class="d-flex justify-center body-cell">
+                <div class="d-flex justify-center"
+                    :class="[rowIndex !== displayTexts.length - 1 ? 'body-cell' : 'body-cell-no-border-bottom']">
                     <span v-if="row.team && row.team.includes('.png')">
                         <img :src="row.team" />
                     </span>
@@ -92,7 +114,8 @@ onMounted(() => {
                         {{ row.team }}
                     </span>
                 </div>
-                <div class="d-flex justify-center body-cell">
+                <div class="d-flex justify-center"
+                    :class="[rowIndex !== displayTexts.length - 1 ? 'body-cell' : 'body-cell-no-border-bottom']">
                     <span v-if="row.enterprise && row.enterprise.includes('.png')">
                         <img :src="row.enterprise" />
                     </span>
@@ -150,9 +173,11 @@ onMounted(() => {
     border-bottom: 1px solid #D0D0D0;
 }
 
-.header-cell {
-    font-weight: bold;
-    border-bottom: 1px solid #D0D0D0;
+.body-cell-no-border-bottom {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+    padding: 30px;
 }
 
 .body-cell img {
@@ -184,9 +209,10 @@ onMounted(() => {
     }
 
     .header-cell,
-    .body-cell {
+    .body-cell,
+    .body-cell-no-border-bottom {
         padding: 30px 0;
-    }
+    }    
 
     .header-row,
     .body-row {

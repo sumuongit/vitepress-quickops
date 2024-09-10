@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { watch, ref, computed } from 'vue';
 import ReusableTable from '../reusable-component/reusable-table.vue'
 
 //FOR ANNUALLY
@@ -31,11 +31,11 @@ const rowsSecurityAnnually = [
 
 const columnsSupportAnnually = ['Support', 'Free Run', 'Team', 'Enterprise']
 const rowsSupportAnnually = [
-    { name: 'Service level Agreement', tooltip: 'Frontend, Backend, Database, Messaging Queue', freeRun: '/images/pricing/check-circle.png', team: '/images/pricing/check-circle.png', enterprise: '/images/pricing/check-circle.png' },
+    { name: 'Service Level Agreement', tooltip: 'Frontend, Backend, Database, Messaging Queue', freeRun: '/images/pricing/check-circle.png', team: '/images/pricing/check-circle.png', enterprise: '/images/pricing/check-circle.png' },
     { name: 'On Demand Enterprise', tooltip: 'Frontend, Backend, Database, Messaging Queue', freeRun: '/images/pricing/times-circle.png', team: '/images/pricing/check-circle.png', enterprise: 'Unlimited' },
 ];
 
-//FOR MANUALLY
+//FOR MONTHLY
 const columnsApplicationMonthly = ['Application Infrastructure', 'Free Run', 'Team', 'Enterprise']
 const rowsApplicationMonthly = [
     { name: 'One-Click Deployment', tooltip: 'Frontend, Backend, Database, Messaging Queue', freeRun: '/images/pricing/times-circle.png', team: '/images/pricing/check-circle.png', enterprise: 'Unlimited' },
@@ -64,7 +64,7 @@ const rowsSecurityMonthly = [
 
 const columnsSupportMonthly = ['Support', 'Free Run', 'Team', 'Enterprise']
 const rowsSupportMonthly = [
-    { name: 'Service level Agreement', tooltip: 'Frontend, Backend, Database, Messaging Queue', freeRun: '/images/pricing/check-circle.png', team: '/images/pricing/check-circle.png', enterprise: '/images/pricing/check-circle.png' },
+    { name: 'Service Level Agreement', tooltip: 'Frontend, Backend, Database, Messaging Queue', freeRun: '/images/pricing/check-circle.png', team: '/images/pricing/check-circle.png', enterprise: '/images/pricing/check-circle.png' },
     { name: 'On Demand Enterprise', tooltip: 'Frontend, Backend, Database, Messaging Queue', freeRun: '/images/pricing/times-circle.png', team: '/images/pricing/check-circle.png', enterprise: 'Unlimited' },
 ];
 
@@ -98,6 +98,34 @@ const selectedTables = computed(() => {
         };
     }
 });
+
+// const selectedTables = ref({});
+
+// watch(() => props.package, (newValue, oldValue) => {
+//   console.log("Package changed from", oldValue, "to", newValue);
+// });
+
+// watch(() => props.package, (newVal) => {
+//     if (newVal === 'annually') {
+//         selectedTables.value = {
+//             columnsApplication: columnsApplicationAnnually,
+//             rowsApplication: rowsApplicationAnnually,
+//             columnsSecurity: columnsSecurityAnnually,
+//             rowsSecurity: rowsSecurityAnnually,
+//             columnsSupport: columnsSupportAnnually,
+//             rowsSupport: rowsSupportAnnually
+//         };
+//     } else {
+//         selectedTables.value = {
+//             columnsApplication: columnsApplicationMonthly,
+//             rowsApplication: rowsApplicationMonthly,
+//             columnsSecurity: columnsSecurityMonthly,
+//             rowsSecurity: rowsSecurityMonthly,
+//             columnsSupport: columnsSupportMonthly,
+//             rowsSupport: rowsSupportMonthly
+//         };
+//     }
+// }, { immediate: true });
 </script>
 
 <template>
@@ -124,6 +152,18 @@ const selectedTables = computed(() => {
     display: flex;
     flex-direction: column;
     width: 80%;
-    padding: 0 0 100px 0;
+    padding: 0 0 50px 0;
 }
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+    .container {
+        margin-top: -50px;
+    }
+}
+
+@media screen and (max-width: 480px) {}
 </style>

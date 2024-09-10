@@ -54,6 +54,7 @@ const props = defineProps({
 
 .v-card-subtitle {
     color: var(--Black, #000);
+    opacity: 1;
     font-family: "General Sans";
     font-size: 16px;
     font-style: normal;

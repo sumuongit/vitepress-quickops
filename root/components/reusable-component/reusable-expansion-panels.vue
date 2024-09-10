@@ -47,12 +47,12 @@ const expandedIndex = ref(0);
     line-height: 40px;
 }
 
-.question-text:hover {
-    /* background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
+/* .question-text:hover {
+    background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
     background-clip: text;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent; */
-}
+    -webkit-text-fill-color: transparent;
+} */
 
 .active-faq {
     background: var(--Linear, linear-gradient(90deg, #000 0.75%, #FC6200 59.42%));
