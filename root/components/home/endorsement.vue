@@ -442,8 +442,9 @@ span.more:visited {
     background: #FFF;
 }
 
-.work-environment span {
+.work-environment span {   
     font-size: 24px;
+    color: #000;
 }
 
 /* Adjust size for a 1280px screen */
