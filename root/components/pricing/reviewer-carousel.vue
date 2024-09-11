@@ -124,10 +124,6 @@ onMounted(() => {
     min-width: 100%;
 }
 
-/* .carousel-slide .active {
-    display: flex;
-} */
-
 .company-logo img {
     width: 180px;
     height: 72px;

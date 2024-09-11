@@ -80,8 +80,7 @@
     font-style: normal;
     font-weight: 500;
     line-height: normal;
-    letter-spacing: -0.13px;
-    width: 70px;
+    letter-spacing: -0.13px;  
     height: 21px;
     border-radius: 4px;
     background: var(--gradiant, linear-gradient(180deg, #FC6200 0%, #D24121 100%));

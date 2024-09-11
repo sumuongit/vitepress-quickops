@@ -41,7 +41,7 @@ const toggleTextApplication = () => {
 <template>
     <div class="d-flex flex-column">
         <div class="d-flex justify-center" style="padding-top: 50px;">
-            <div class="d-flex" style="width: 80%;" data-aos="fade-up" data-aos-delay="100">
+            <div class="d-flex wrapper" data-aos="fade-up" data-aos-delay="100">
                 <div class="d-flex flex-column ga-5 driving-digital-container" style="width: 90%;">
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
@@ -283,6 +283,10 @@ const toggleTextApplication = () => {
     padding: 100px 0 100px 0;
 }
 
+.wrapper {
+    width: 80%;
+}
+
 .little-bar {
     width: 10px;
     height: 16px;
@@ -448,6 +452,10 @@ span.more:visited {
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
     .content-body {
+        width: 90%;
+    }
+
+    .wrapper {
         width: 90%;
     }
 

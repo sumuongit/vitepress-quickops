@@ -1,5 +1,5 @@
 <script setup>
-import Layout from './layout/custom-layout.vue'
+import BaseLayout from './layout/base-layout.vue'
 import Header from './header.vue'
 import Endorsement from './home/endorsement.vue'
 import Features from './home/features.vue'
@@ -7,7 +7,7 @@ import Footer from './footer/footer-home.vue'
 </script>
 
 <template>
-    <Layout>
+    <BaseLayout class="wrapper">
         <template v-slot:header>
             <Header></Header>
         </template>
@@ -16,7 +16,11 @@ import Footer from './footer/footer-home.vue'
         <template v-slot:footer>
             <Footer></Footer>
         </template>
-    </Layout>
+    </BaseLayout>
 </template>
 
-<style scoped></style>
+<style scoped>
+.wrapper {
+    background-color: #FFF;
+}
+</style>

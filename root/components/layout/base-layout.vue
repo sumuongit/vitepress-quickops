@@ -12,9 +12,27 @@ AOS.init({
 </script>
 
 <template>
-  <slot name="header"></slot>
-  <slot></slot>
-  <slot name="footer"></slot>
+  <div class="layout">
+    <header>
+      <slot name="header"></slot>
+    </header>
+    <main class="main-content">
+      <slot></slot>
+    </main>
+    <footer>
+      <slot name="footer"></slot>
+    </footer>
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+}
+</style>

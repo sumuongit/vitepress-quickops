@@ -98,34 +98,6 @@ const selectedTables = computed(() => {
         };
     }
 });
-
-// const selectedTables = ref({});
-
-// watch(() => props.package, (newValue, oldValue) => {
-//   console.log("Package changed from", oldValue, "to", newValue);
-// });
-
-// watch(() => props.package, (newVal) => {
-//     if (newVal === 'annually') {
-//         selectedTables.value = {
-//             columnsApplication: columnsApplicationAnnually,
-//             rowsApplication: rowsApplicationAnnually,
-//             columnsSecurity: columnsSecurityAnnually,
-//             rowsSecurity: rowsSecurityAnnually,
-//             columnsSupport: columnsSupportAnnually,
-//             rowsSupport: rowsSupportAnnually
-//         };
-//     } else {
-//         selectedTables.value = {
-//             columnsApplication: columnsApplicationMonthly,
-//             rowsApplication: rowsApplicationMonthly,
-//             columnsSecurity: columnsSecurityMonthly,
-//             rowsSecurity: rowsSecurityMonthly,
-//             columnsSupport: columnsSupportMonthly,
-//             rowsSupport: rowsSupportMonthly
-//         };
-//     }
-// }, { immediate: true });
 </script>
 
 <template>
@@ -145,7 +117,7 @@ const selectedTables = computed(() => {
 .container {
     display: flex;
     justify-content: center;
-    background: linear-gradient(180deg, #FFF 0%, #EDF2F6 100%);
+    /* background: linear-gradient(180deg, #FFF 0%, #EDF2F6 100%); */
 }
 
 .content-body {
@@ -162,6 +134,10 @@ const selectedTables = computed(() => {
 @media screen and (max-width: 768px) {
     .container {
         margin-top: -50px;
+    }
+
+    .content-body {
+        width: 90%;
     }
 }
 

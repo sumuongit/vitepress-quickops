@@ -1,12 +1,12 @@
 <script setup>
-import Layout from '../layout/custom-layout.vue'
+import BaseLayout from '../layout/base-layout.vue'
 import Header from '../header-pricing.vue'
 import Faq from '../pricing/faq.vue'
 import Footer from '../footer/footer-pricing.vue'
 </script>
 
 <template>
-    <Layout>
+    <BaseLayout class="wrapper">
         <template v-slot:header>
             <Header></Header>
         </template>
@@ -14,7 +14,11 @@ import Footer from '../footer/footer-pricing.vue'
         <template v-slot:footer>
             <Footer></Footer>
         </template>
-    </Layout>
+    </BaseLayout>
 </template>
 
-<style scoped></style>
+<style scoped>
+.wrapper {
+    background-color: #FFF;
+}
+</style>

@@ -1,11 +1,11 @@
 <script setup>
-import NavBarHome from './nav-bar-home.vue';
+import NavBar from './nav-bar.vue';
 import Hero from './hero.vue';
 </script>
 
 <template>
     <div class="container">
-        <NavBarHome></NavBarHome>
+        <NavBar></NavBar>
         <Hero></Hero>
     </div>
 </template>
@@ -22,8 +22,8 @@ import Hero from './hero.vue';
 
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
-    .container {        
-        background-position: 50% 5%;;
+    .container {
+        background-position: 50% 5%;
     }
 }
 

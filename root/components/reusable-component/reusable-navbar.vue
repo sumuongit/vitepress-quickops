@@ -31,19 +31,7 @@ const props = defineProps({
     letter-spacing: -0.16px;
     text-decoration: none;
     text-transform: unset !important;
-    cursor: pointer;
-
-    /* color: var(--Grey-600, #637381);
-    font-family: Inter;
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-    text-decoration: none;
-    cursor: pointer;
-    height: 44px !important;
-    width: 120px;
-    text-transform: unset !important; */
+    cursor: pointer;   
 }
 
 .navbar-menu-home .v-btn:hover {
@@ -57,22 +45,8 @@ const props = defineProps({
     background: linear-gradient(90deg, #000 0.75%, #FC6200 59.42%);
     background-clip: text;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    /* color: #FC6200;
-    font-weight: 800;
-    position: relative; */
+    -webkit-text-fill-color: transparent;  
 }
-
-/* .navbar-menu-home .isActive::before {
-    content: "";
-    position: absolute;
-    bottom: -10px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 25%;
-    border-bottom: 2px solid #FC6200;
-} */
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {

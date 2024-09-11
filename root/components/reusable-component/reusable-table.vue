@@ -23,8 +23,7 @@ const displayTexts = ref([]);
 const displayHeads = ref([]);
 
 const updateText = () => {
-    displayTexts.value = props.rows.map(row => {
-        //const newRow = { ...row }; 
+    displayTexts.value = props.rows.map(row => {        
         ['freeRun', 'team', 'enterprise'].forEach(field => {
             if (row[field] === 'Unlimited') {
                 row[field] = isMobile.value ? '∞' : 'Unlimited';
@@ -36,31 +35,23 @@ const updateText = () => {
     displayHeads.value = props.columns.map(item => {
         let newItem = item;
         if (item === 'Free Run') {
-            newItem  = isMobile.value ? 'FR' : 'Free Run';
+            newItem = isMobile.value ? 'FR' : 'Free Run';
         }
         if (item === 'Team') {
-            newItem  = isMobile.value ? 'TM' : 'Team';
+            newItem = isMobile.value ? 'TM' : 'Team';
         }
         if (item === 'Enterprise') {
-            newItem  = isMobile.value ? 'EP' : 'Enterprise';
+            newItem = isMobile.value ? 'EP' : 'Enterprise';
         }
-        return newItem ;
+        return newItem;
     });
 };
-
-// Watch for window resize to dynamically adjust the text
-//window.addEventListener('resize', updateText);
-
-// onMounted(() => {
-//     updateText();
-// });
 
 // Watch for window resize using a reactive windowWidth
 const handleResize = () => {
     windowWidth.value = window.innerWidth;
 };
 
-// Add resize event listener and clean up on unmount
 onMounted(() => {
     updateText();
     window.addEventListener('resize', handleResize);
@@ -205,14 +196,14 @@ watchEffect(() => {
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
     .first-column-width-fixed {
-        flex: 0 0 200px;
+        flex: 0 0 225px;
     }
 
     .header-cell,
     .body-cell,
     .body-cell-no-border-bottom {
         padding: 30px 0;
-    }    
+    }
 
     .header-row,
     .body-row {

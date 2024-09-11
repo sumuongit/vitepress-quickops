@@ -8,7 +8,7 @@ import { aliases, mdi } from 'vuetify/iconsets/mdi'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import '@mdi/font/css/materialdesignicons.css'
-//import CustomLayout from '../../components/layout/custom-layout.vue'
+//import BaseLayout from '../../components/layout/base-layout.vue'
 
 const customTheme = {
   dark: false,
@@ -42,9 +42,9 @@ export default {
       // https://vitepress.dev/guide/extending-default-theme#layout-slots
     })
   },
-  //Layout: CustomLayout,
+  //Layout: BaseLayout,
   enhanceApp({ app, router, siteData }) {
-    // app.component('CustomLayout', CustomLayout)   
+    // app.component('BaseLayout', BaseLayout)   
     app.use(vuetify);
   }
 } satisfies Theme
