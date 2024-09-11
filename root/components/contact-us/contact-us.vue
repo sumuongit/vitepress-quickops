@@ -2,7 +2,7 @@
 import BaseLayout from '../layout/base-layout.vue'
 import Header from '../header-contact-us.vue'
 import Footer from '../footer.vue'
-import ContactInformation from '../contact-us/contact-information.vue'
+import Contact from '../contact-us/contact.vue'
 </script>
 
 <template>
@@ -10,13 +10,11 @@ import ContactInformation from '../contact-us/contact-information.vue'
         <template v-slot:header>
             <Header></Header>
         </template>
-         <ContactInformation></ContactInformation>
+        <Contact></Contact>
         <template v-slot:footer>
             <Footer></Footer>
         </template>
     </BaseLayout>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>
