@@ -132,7 +132,7 @@ const faqList = [
 @media screen and (max-width: 768px) {
     .content-body {
         width: 90%;
-        padding: 80px 0 100px 0;
+        padding: 25px 0 100px 0;
     }
 
     .flex-direction {
