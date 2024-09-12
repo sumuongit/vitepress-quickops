@@ -6,7 +6,6 @@ import ContactInformation from '../contact-us/contact-information.vue'
     <v-container class="container">
         <div class="content-body">
             <ContactInformation></ContactInformation>
-            <!-- <ContactInformation></ContactInformation> -->
         </div>
     </v-container>
 </template>

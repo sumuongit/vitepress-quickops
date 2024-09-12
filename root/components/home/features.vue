@@ -309,6 +309,11 @@ const toggleExpand = (index, newPath) => {
     font-weight: 500;
     line-height: 24px;
     letter-spacing: -0.16px;
+    text-decoration: none;
+}
+
+.demo-btn:hover {
+    color: #FFF;
 }
 
 .talk-to-expert-btn {

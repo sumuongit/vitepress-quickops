@@ -39,7 +39,7 @@ import {
   version,
   watch,
   watchEffect
-} from "./chunk-G5VR336C.js";
+} from "./chunk-6RQJXX2W.js";
 import "./chunk-P2LSHJDD.js";
 
 // node_modules/@vueuse/shared/index.mjs

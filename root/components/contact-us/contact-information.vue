@@ -1,5 +1,5 @@
 <script setup>
-
+import ContactForm from '../contact-us/contact-form.vue'
 </script>
 
 <template>
@@ -31,41 +31,32 @@
                 </div>
             </div>
         </div>
-
-        <div>
-            FORM
+        <div class="d-flex" style="width: 100%">
+            <ContactForm></ContactForm>
         </div>
     </div>
 </template>
 
 <style scoped>
 .outer-container {
-    display: flex;   
+    display: flex;
+    flex: 1 1;
     border-radius: 10px;
     border: 2px solid #CBDBE1;
     background: #FFF;
 }
 
 .inner-container {
-    /* position: relative;
-    width: 100%;
-    margin: auto;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 30px; */
-
     display: flex;
     flex-direction: column;
     gap: 100px;
     border-radius: 10px;
     border: 1px solid #DFE3EE;
-    background: rgba(255, 255, 255, 0.60);
-    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
-
     margin: 10px;
     padding: 40px;
+    background: url('/images/contact-us/contact-info-bg.png') no-repeat;
+    background-size: cover;
+    background-position: 50% 50%;
 }
 
 .contact-info-title {

@@ -29,9 +29,9 @@ const selected = ref('annually');
                     <v-btn-toggle v-model="selected" rounded="xl">
                         <v-btn value="annually" :class="selected === 'annually' ? 'active' : ''"
                             class="switch-btn-inner"
-                            style="width: 190px; padding: 10px; background-color: #EBF5F7;">Annually (15%)</v-btn>
+                            style="width: auto; padding: 10px; background-color: #EBF5F7;">Annually (15%)</v-btn>
                         <v-btn value="monthly" :class="selected === 'monthly' ? 'active' : ''" class="switch-btn-inner"
-                            style="width: 190px; padding: 10px; background-color: #EBF5F7;">Monthly</v-btn>
+                            style="width: auto; padding: 10px; background-color: #EBF5F7;">Monthly</v-btn>
                     </v-btn-toggle>
                 </div>
             </div>
@@ -121,7 +121,7 @@ const selected = ref('annually');
 .overlap-save {
     position: absolute;
     top: 270px;
-    left: 745px;
+    left: 785px;
     z-index: 1;
 }
 
@@ -136,7 +136,7 @@ const selected = ref('annually');
 @media screen and (max-width: 1280px) {
     .overlap-save {
         top: 270px;
-        left: 425px;
+        left: 465px;
     }
 
     .overlap-popular {

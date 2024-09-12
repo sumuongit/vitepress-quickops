@@ -29,7 +29,7 @@ import Footer from '../footer.vue'
                                 </svg>
                             </v-btn>
 
-                            <v-btn density="default" class="elevation-0 demo-btn">
+                            <v-btn density="default" href="/book-a-demo" class="elevation-0 demo-btn">
                                 <span style="margin-right: 5px;">Book a Demo</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="14" viewBox="0 0 15 14"
                                     fill="none">
@@ -128,6 +128,11 @@ import Footer from '../footer.vue'
     border-radius: 6px;
     background: #2A335D;
     text-transform: unset !important;
+    text-decoration: none;
+}
+
+.demo-btn:hover {
+    color: #FFF;
 }
 
 .ready-to-simplify-bg {

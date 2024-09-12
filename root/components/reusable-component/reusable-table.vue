@@ -139,7 +139,7 @@ watchEffect(() => {
 
 .header-row {
     color: #16161D;
-    font-family: "General Sans Medium";
+    font-family: "General Sans Bold";
     font-size: 20px;
     font-style: normal;
     font-weight: 600;

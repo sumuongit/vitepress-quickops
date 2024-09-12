@@ -29,7 +29,7 @@
                 QuickOps is an all-in-one DevOps solution that streamlines your development lifecycle.
             </div>
             <div>
-                <v-btn density="default" class="elevation-0 hero-btn">
+                <v-btn density="default" href="/book-a-demo" class="elevation-0 hero-btn">
                     <span style="margin-right: 5px;">Book a Demo</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <path
@@ -44,7 +44,6 @@
                         </defs>
                     </svg>
                 </v-btn>
-
             </div>
             <div class="d-flex mt-n10 hero-img-container">
                 <img class="hero-img" src="/images/hero.png" alt="hero" />
@@ -80,7 +79,7 @@
     font-style: normal;
     font-weight: 500;
     line-height: normal;
-    letter-spacing: -0.13px;  
+    letter-spacing: -0.13px;
     height: 21px;
     border-radius: 4px;
     background: var(--gradiant, linear-gradient(180deg, #FC6200 0%, #D24121 100%));
@@ -108,6 +107,11 @@
     border-radius: 6px;
     background: var(--Color-3, #FC6200);
     text-transform: unset !important;
+    text-decoration: none;
+}
+
+.hero-btn:hover {
+    color: #FFF;
 }
 
 .hero-title {

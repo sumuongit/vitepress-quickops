@@ -16,7 +16,7 @@ const menuItems = ref([
     { title: 'Solutions', link: '/#' },
     { title: 'Pricing', link: '/pricing' },
     { title: 'Blog', link: '/#' },
-    { title: 'Contact Us', link: '/#' }
+    { title: 'Contact Us', link: '/contact-us' }
 ]);
 
 const navBarMenuClass = ref('navbar-menu-home');
@@ -112,7 +112,7 @@ const isMdAndUp = computed(() => mdAndUp.value);
             <!-- Desktop Menu Items -->
             <v-toolbar-items class="flex-grow-1 ga-10 pr-5 justify-end align-center" v-if="isMdAndUp">
                 <!-- <v-btn flat class="login-btn">Login</v-btn> -->
-                <v-btn flat class="elevation-0 sign-up-btn">
+                <v-btn flat href="/book-a-demo" class="elevation-0 sign-up-btn">
                     <span style="margin-right: 5px;">Book a Demo</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                         <path
@@ -164,6 +164,11 @@ const isMdAndUp = computed(() => mdAndUp.value);
     border: 1px solid #DCE2EC;
     background: #FFF;
     text-transform: unset !important;
+    text-decoration: none;
+}
+
+.sign-up-btn:hover {
+    color: var(--Black, #000);
 }
 
 .login-btn {

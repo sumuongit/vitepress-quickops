@@ -1,15 +1,19 @@
 <script setup>
-const navigateToProducts = () => {
+const navigateToGetADemo = () => {
     window.location.href = '/';
 };
 
-const navigateToServices = () => {
+const navigateToSolutions = () => {
     window.location.href = '/';
 };
 
-const navigateToCareer = () => {
-    window.location.href = '/';
+const navigateToPricing = () => {
+    window.location.href = '/pricing';
 };
+
+const navigateToBlog = () => {
+    window.location.href = '/'
+}
 
 const navigateToContactUs = () => {
     window.location.href = '/';
@@ -101,18 +105,18 @@ const navigateToContactUs = () => {
                     </div>
                     <div class="fbr-right">
                         <div class="second-column">
-                            <div @click="navigateToProducts">
+                            <div @click="navigateToGetADemo">
                                 Get a Demo
                             </div>
-                            <div @click="navigateToServices">
+                            <div @click="navigateToSolutions">
                                 Solutions
                             </div>
-                            <div @click="navigateToServices">
+                            <div @click="navigateToPricing">
                                 Pricing
                             </div>
                         </div>
                         <div class="third-column">
-                            <div @click="navigateToCareer">
+                            <div @click="navigateToBlog">
                                 Blog
                             </div>
                             <div @click="navigateToContactUs">

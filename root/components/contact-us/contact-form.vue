@@ -1,0 +1,136 @@
+<script setup>
+import { ref } from 'vue';
+
+const formData = ref({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phoneNumber: '',
+    message: ''
+});
+
+const errors = ref({
+    firstName: null,
+    lastName: null,
+    email: null,
+    phoneNumber: null,
+    message: null
+});
+
+const rules = {
+    firstName: value => value ? '' : 'First Name is required',
+    lastName: value => value ? '' : 'Last Name is required',
+    email: value => {
+        if (!value) return 'Email is required';
+        const emailPattern = /^\S+@\S+\.\S+$/;
+        return emailPattern.test(value) ? '' : 'Email must be valid';
+    },
+    phoneNumber: value => value ? '' : 'Phone Number is required',
+    message: value => value ? '' : 'Message is required'
+};
+
+const validateForm = () => {
+    let isValid = true;
+    Object.keys(rules).forEach(field => {
+        const rule = rules[field];
+        const error = rule(formData.value[field]);
+        errors.value[field] = error;
+        if (error) isValid = false;
+    });
+    return isValid;
+};
+
+const submitForm = () => {
+    if (validateForm()) {
+        alert('Form submitted successfully!');
+        Object.keys(formData.value).forEach(key => {
+            formData.value[key] = '';
+        });
+    }
+};
+</script>
+
+<template>
+    <div class="d-flex flex-column ga-16" style="width: 100%; padding: 50px;">
+        <div>
+            <v-form>
+                <div class="d-flex flex-column gap-4">
+                    <div class="d-flex justify-space-between">
+                        <div class="d-flex flex-column w-45">
+                            <v-text-field variant="underlined" v-model="formData.firstName" label="First Name"
+                                :error-messages="errors.firstName ? [errors.firstName] : []"
+                                @input="errors.firstName = rules.firstName(formData.firstName)" required />
+                        </div>
+                        <div class="d-flex flex-column w-45">
+                            <v-text-field variant="underlined" v-model="formData.lastName" label="Last Name"
+                                :error-messages="errors.lastName ? [errors.lastName] : []"
+                                @input="errors.lastName = rules.lastName(formData.lastName)" required />
+                        </div>
+                    </div>
+                    <div class="d-flex justify-space-between">
+                        <div class="d-flex flex-column w-45">
+                            <v-text-field variant="underlined" v-model="formData.email" label="Email"
+                                :error-messages="errors.email ? [errors.email] : []"
+                                @input="errors.email = rules.email(formData.email)" required />
+                        </div>
+                        <div class="d-flex flex-column w-45">
+                            <v-text-field variant="underlined" v-model="formData.phoneNumber" label="Phone Number"
+                                :error-messages="errors.phoneNumber ? [errors.phoneNumber] : []"
+                                @input="errors.phoneNumber = rules.phoneNumber(formData.phoneNumber)" required />
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column">
+                        <v-textarea variant="underlined" v-model="formData.message" label="Message"
+                            :error-messages="errors.message ? [errors.message] : []"
+                            @input="errors.message = rules.message(formData.message)" required />
+                    </div>
+                    <div class="d-flex justify-end">
+                        <v-btn @click="submitForm" class="elevation-0 message-btn">
+                            <span style="margin-right: 5px;">Send Message</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none">
+                                <path
+                                    d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2ZM16.6919 12.2871C16.6539 12.3791 16.599 12.462 16.53 12.531L13.53 15.531C13.384 15.677 13.192 15.751 13 15.751C12.808 15.751 12.616 15.678 12.47 15.531C12.177 15.238 12.177 14.763 12.47 14.47L14.1899 12.75H8C7.586 12.75 7.25 12.414 7.25 12C7.25 11.586 7.586 11.25 8 11.25H14.189L12.469 9.53003C12.176 9.23703 12.176 8.76199 12.469 8.46899C12.762 8.17599 13.237 8.17599 13.53 8.46899L16.53 11.469C16.599 11.538 16.6539 11.6209 16.6919 11.7129C16.7679 11.8969 16.7679 12.1031 16.6919 12.2871Z"
+                                    fill="url(#paint0_linear_5252_12040)" />
+                                <defs>
+                                    <linearGradient id="paint0_linear_5252_12040" x1="3.30567" y1="-1.97616"
+                                        x2="27.2872" y2="5.89878" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#F5FDFF" />
+                                        <stop offset="1" stop-color="#F5FDFF" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </v-btn>
+                    </div>
+                </div>
+            </v-form>
+        </div>
+        <div class="d-flex justify-center">
+            <v-img width="347px" height="129px" src="/images/contact-us/flying-arrow-plane.png" alt=""></v-img>
+        </div>
+    </div>
+</template>
+
+<style scoped>
+.w-45 {
+    width: 45%;
+}
+
+.gap-4 {
+    gap: 25px;
+}
+
+.message-btn {
+    color: #FFF;
+    font-family: "General Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.16px;
+    text-transform: unset;
+    height: 52px;
+    border-radius: 6px;
+    background: var(--Color-3, #FC6200);
+}
+</style>
