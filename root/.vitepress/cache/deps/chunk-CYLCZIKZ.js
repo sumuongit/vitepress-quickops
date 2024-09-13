@@ -3,7 +3,7 @@ import {
   genericComponent,
   mergeDeep,
   propsFactory
-} from "./chunk-6F23EN6M.js";
+} from "./chunk-CPMM2OUN.js";
 import {
   computed,
   createVNode,
@@ -11,7 +11,7 @@ import {
   inject,
   mergeProps,
   unref
-} from "./chunk-6RQJXX2W.js";
+} from "./chunk-NYO4ELWQ.js";
 
 // node_modules/vuetify/lib/composables/icons.mjs
 var IconValue = [String, Function, Object, Array];
@@ -232,4 +232,4 @@ export {
   createIcons,
   useIcon
 };
-//# sourceMappingURL=chunk-RPCAV4V6.js.map
+//# sourceMappingURL=chunk-CYLCZIKZ.js.map

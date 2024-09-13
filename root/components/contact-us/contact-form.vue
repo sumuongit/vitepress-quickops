@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import axios from 'axios';
 
 const formData = ref({
     firstName: '',
@@ -40,9 +41,21 @@ const validateForm = () => {
     return isValid;
 };
 
-const submitForm = () => {
+const submitForm = async () => {
     if (validateForm()) {
-        alert('Form submitted successfully!');
+        try {
+            const response = await axios.post('http://localhost:5002/api/send-email', {
+                firstName: formData.firstName,
+                lastName: formData.lastName,
+                email: formData.email,
+                phoneNumber: formData.phoneNumber,
+                message: formData.message,
+            });
+            //console.log(response.data.message);
+        } catch (error) {
+            //console.error('Error sending email:', error);
+        }
+
         Object.keys(formData.value).forEach(key => {
             formData.value[key] = '';
         });

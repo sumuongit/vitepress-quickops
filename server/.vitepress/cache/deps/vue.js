@@ -1,12 +1,4 @@
 import {
-  Vue2,
-  del,
-  install,
-  isVue2,
-  isVue3,
-  set
-} from "./chunk-MZIEKQT7.js";
-import {
   BaseTransition,
   BaseTransitionPropsValidators,
   Comment,
@@ -163,7 +155,6 @@ import {
   vModelText,
   vShow,
   version,
-  vue_runtime_esm_bundler_exports,
   warn,
   watch,
   watchEffect,
@@ -177,8 +168,7 @@ import {
   withMemo,
   withModifiers,
   withScopeId
-} from "./chunk-6RQJXX2W.js";
-import "./chunk-P2LSHJDD.js";
+} from "./chunk-3OE2ZLDH.js";
 export {
   BaseTransition,
   BaseTransitionPropsValidators,
@@ -198,8 +188,6 @@ export {
   Transition,
   TransitionGroup,
   TriggerOpTypes,
-  vue_runtime_esm_bundler_exports as Vue,
-  Vue2,
   VueElement,
   assertNumber,
   callWithAsyncErrorHandling,
@@ -234,7 +222,6 @@ export {
   defineProps,
   defineSSRCustomElement,
   defineSlots,
-  del,
   devtools,
   effect,
   effectScope,
@@ -254,7 +241,6 @@ export {
   initCustomFormatter,
   initDirectivesForSSR,
   inject,
-  install,
   isMemoSame,
   isProxy,
   isReactive,
@@ -263,8 +249,6 @@ export {
   isRuntimeOnly,
   isShallow,
   isVNode,
-  isVue2,
-  isVue3,
   markRaw,
   mergeDefaults,
   mergeModels,
@@ -305,7 +289,6 @@ export {
   resolveDynamicComponent,
   resolveFilter,
   resolveTransitionHooks,
-  set,
   setBlockTracking,
   setDevtoolsHook,
   setTransitionHooks,
@@ -357,4 +340,4 @@ export {
   withModifiers,
   withScopeId
 };
-//# sourceMappingURL=vue-demi.js.map
+//# sourceMappingURL=vue.js.map
