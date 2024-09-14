@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 // Default to the first icon being active
 const activeIcon = ref(1);
@@ -36,6 +36,21 @@ const toggleTextApplication = () => {
     isExpandedApplication.value = !isExpandedApplication.value;
 };
 
+const windowWidth = ref(window.innerWidth);
+const isMobile = computed(() => windowWidth.value < 768);
+
+// Watch for window resize using a reactive windowWidth
+const handleResize = () => {
+    windowWidth.value = window.innerWidth;
+};
+
+onMounted(() => {
+    window.addEventListener('resize', handleResize);
+});
+
+onUnmounted(() => {
+    window.removeEventListener('resize', handleResize);
+});
 </script>
 
 <template>
@@ -144,6 +159,15 @@ const toggleTextApplication = () => {
                             </div>
                         </div>
                     </div>
+
+                    <!--FOR MOBILE-->                   
+                    <div v-if="activeIcon === 1 && isMobile" class="d-flex justify-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="multi-cluster-image-outer-border">
+                            <img :src="imagePath" alt="multi-cluster-management"
+                                class="multi-cluster-image-inner-border" />
+                        </div>
+                    </div>
+
                     <div class="feature-container" @click="updateImage('/images/one-click-everything.png', 2)">
                         <div class="d-flex justify-center align-start ga-5">
                             <div class="outer-circle">
@@ -198,6 +222,15 @@ const toggleTextApplication = () => {
                             </div>
                         </div>
                     </div>
+
+                    <!--FOR MOBILE-->                   
+                    <div v-if="activeIcon === 2 && isMobile" class="d-flex justify-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="multi-cluster-image-outer-border">
+                            <img :src="imagePath" alt="multi-cluster-management"
+                                class="multi-cluster-image-inner-border" />
+                        </div>
+                    </div>
+
                     <div class="feature-container" @click="updateImage('/images/application-management.png', 3)">
                         <div class="d-flex justify-center align-start ga-5">
                             <div class="outer-circle">
@@ -254,8 +287,17 @@ const toggleTextApplication = () => {
                             </div>
                         </div>
                     </div>
+
+                    <!--FOR MOBILE-->                   
+                    <div v-if="activeIcon === 3 && isMobile" class="d-flex justify-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="multi-cluster-image-outer-border">
+                            <img :src="imagePath" alt="multi-cluster-management"
+                                class="multi-cluster-image-inner-border" />
+                        </div>
+                    </div>
+
                 </div>
-                <div class="d-flex justify-center" data-aos="fade-up" data-aos-delay="400">
+                <div v-if="!isMobile" class="d-flex justify-center" data-aos="fade-up" data-aos-delay="400">
                     <div class="multi-cluster-image-outer-border">
                         <img :src="imagePath" alt="multi-cluster-management" class="multi-cluster-image-inner-border" />
                     </div>
@@ -442,7 +484,7 @@ span.more:visited {
     background: #FFF;
 }
 
-.work-environment span {   
+.work-environment span {
     font-size: 24px;
     color: #000;
 }

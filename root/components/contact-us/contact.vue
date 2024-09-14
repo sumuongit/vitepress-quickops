@@ -34,6 +34,7 @@ import ContactInformation from '../contact-us/contact-information.vue'
 @media screen and (max-width: 768px) {
     .content-body {
        width: 90%;
+       margin-top: 50px;
     }
 }
 

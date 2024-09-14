@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 const features = ref([
     { title: 'Cost Optimization', imgSrc: '/images/cost-optimization.png', content: 'Cut your cloud spending by up to 30% with QuickOps intelligent resource management and usage insights.' },
@@ -14,9 +14,25 @@ const expandedIndex = ref(0);
 const imagePath = ref('/images/cost-optimization.png');
 
 const toggleExpand = (index, newPath) => {
-    imagePath.value = newPath 
+    imagePath.value = newPath
     expandedIndex.value = expandedIndex.value === index ? null : index;
 };
+
+const windowWidth = ref(window.innerWidth);
+const isMobile = computed(() => windowWidth.value < 768);
+
+// Watch for window resize using a reactive windowWidth
+const handleResize = () => {
+    windowWidth.value = window.innerWidth;
+};
+
+onMounted(() => {
+    window.addEventListener('resize', handleResize);
+});
+
+onUnmounted(() => {
+    window.removeEventListener('resize', handleResize);
+});
 </script>
 
 <template>
@@ -43,10 +59,17 @@ const toggleExpand = (index, newPath) => {
                                 </p>
                                 <div v-if="expandedIndex === index" class="feature-content">
                                     <p class="pb-7">{{ feature.content }}</p>
+
+                                    <!--FOR MOBILE-->
+                                    <div v-if="isMobile" class="d-flex justify-end align-center"
+                                        style="width: auto;">
+                                        <img :src="imagePath" alt="" />
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex justify-end align-center feature-specific-img" style="width: 50%;">
+                        <div v-if="!isMobile" class="d-flex justify-end align-center"
+                            style="width: 50%;">
                             <img :src="imagePath" alt="" />
                         </div>
                     </div>
@@ -226,7 +249,7 @@ const toggleExpand = (index, newPath) => {
     -webkit-text-fill-color: transparent;
 }
 
-.feature-content {
+.feature-content {   
     color: var(--Black, #000);
     font-family: "General Sans";
     font-size: 22px;
@@ -252,7 +275,7 @@ const toggleExpand = (index, newPath) => {
 .cloud-icon-bg {
     background: url('/images/feature-inner-bg.png');
     background-size: auto;
-    background-position: -20% 50%;
+    background-position: -30% 50%;
     background-repeat: no-repeat;
     /* box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25); */
     padding: 5rem 5rem 5rem 5rem;
@@ -339,7 +362,7 @@ const toggleExpand = (index, newPath) => {
 
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
-    .content-body {      
+    .content-body {
         padding: 0 0 100px 0;
     }
 
@@ -415,10 +438,6 @@ const toggleExpand = (index, newPath) => {
         width: 100% !important;
     }
 
-    .feature-specific-img {
-        display: none !important;
-    }
-
     .simplified-developer {
         width: 100% !important;
     }
@@ -429,6 +448,12 @@ const toggleExpand = (index, newPath) => {
 
     .cloud-icon-bg {
         background-position: 50% -100% !important
+    }
+
+    .feature-content {
+        display: flex;
+        flex-direction: column;       
+        align-items: center;
     }
 }
 

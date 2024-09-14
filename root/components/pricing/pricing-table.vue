@@ -1,5 +1,5 @@
 <script setup>
-import { watch, ref, computed } from 'vue';
+import { computed } from 'vue';
 import ReusableTable from '../reusable-component/reusable-table.vue'
 
 //FOR ANNUALLY
