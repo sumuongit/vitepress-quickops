@@ -129,7 +129,7 @@ const isMdAndUp = computed(() => mdAndUp.value);
             <ReusableNavbar :class="navBarMenuClass" :menuItems="menuItems" :currentPath="currentPath" />
             <v-divider></v-divider>
             <!-- <v-btn flat class="login-btn">Login</v-btn> -->
-            <v-btn flat class="sign-up-btn">
+            <v-btn flat href="/book-a-demo" class="sign-up-btn">
                 <span style="margin-right: 5px;">Book a Demo</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path
@@ -193,6 +193,12 @@ const isMdAndUp = computed(() => mdAndUp.value);
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
+    /* .v-navigation-drawer {
+        background: url('/images/contact-us/contact-info-bg.png') no-repeat;
+        background-size: cover;
+        background-position: 100% 0%;
+    } */
+
     /* .logo {
         width: 120px;
     } */

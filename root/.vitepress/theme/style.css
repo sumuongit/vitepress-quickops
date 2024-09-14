@@ -227,6 +227,26 @@ img {
   background-color: unset;
 }
 
+/* CUSTOM STYLE FOR INPUT FIELDS */
+
+.v-text-field .v-input__control input {
+  color: #011C2A;
+  font-family: "General Sans Medium";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.v-textarea .v-input__control textarea {
+  color: #011C2A;
+  font-family: "General Sans Medium";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+}
+
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {}
 

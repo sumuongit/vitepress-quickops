@@ -122,7 +122,8 @@ const submitForm = async () => {
                             @input="errors.message = rules.message(formData.message)" required />
                     </div>
                     <div class="d-flex justify-end">
-                        <v-btn @click="submitForm" :loading="isSubmitting" :disabled="isSubmitting" class="elevation-0 message-btn">
+                        <v-btn @click="submitForm" :loading="isSubmitting" :disabled="isSubmitting"
+                            class="elevation-0 message-btn">
                             <span v-if="!isSubmitting" style="margin-right: 5px;">Send Message</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none">
@@ -156,6 +157,7 @@ const submitForm = async () => {
 .wrapper {
     width: 100%;
     padding: 50px;
+    color: #000;
 }
 
 .w-45 {

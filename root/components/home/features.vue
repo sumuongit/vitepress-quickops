@@ -93,7 +93,7 @@ const toggleExpand = (index, newPath) => {
                         </div>
                         <div class="d-flex ga-5 demo-talk-btn">
                             <div>
-                                <v-btn density="default" class="elevation-0 demo-btn">
+                                <v-btn density="default" href="/book-a-demo" class="elevation-0 demo-btn">
                                     <span style="margin-right: 5px;">Book a Demo</span>
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"
                                         fill="none">

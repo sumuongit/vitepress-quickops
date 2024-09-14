@@ -4,13 +4,19 @@ import HeroCotactUs from './hero-contact-us.vue';
 </script>
 
 <template>
-    <div class="banner">
-        <NavBar></NavBar>
-        <HeroCotactUs></HeroCotactUs>
+    <div class="wrapper">
+        <div class="banner">
+            <NavBar></NavBar>
+            <HeroCotactUs></HeroCotactUs>
+        </div>
     </div>
 </template>
 
 <style scoped>
+.wrapper {
+    background-color: #FFF;
+}
+
 .banner {
     /* display: flex;
     flex-direction: column;

@@ -4,13 +4,19 @@ import HeroBookDemo from './hero-book-demo.vue';
 </script>
 
 <template>
-    <div class="banner">
-        <NavBar></NavBar>
-        <HeroBookDemo></HeroBookDemo>
+    <div class="wrapper">
+        <div class="banner">
+            <NavBar></NavBar>
+            <HeroBookDemo></HeroBookDemo>
+        </div>
     </div>
 </template>
 
 <style scoped>
+.wrapper {
+    background-color: #FFF;
+}
+
 .banner {
     background: url('/images/hero-contact-us.png') no-repeat;
     background-size: cover;

@@ -30,7 +30,7 @@
     min-height: 350px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: center;    
 }
 
 .hero-featured {
