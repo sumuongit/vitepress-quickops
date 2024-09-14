@@ -1,41 +1,41 @@
 const express = require('express');
-const nodemailer = require('nodemailer');
 const cors = require('cors');
+require('dotenv').config();
+const sendEmail = require("../server/utils/send-email");
 
 const app = express();
-const PORT = process.env.PORT || 5002;
+const PORT = process.env.PORT;
+
+// const corsOptions = {
+//     origin: "*",
+//     credentials: true,
+//     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+//     allowedHeaders: [
+//         "Content-Type",
+//         "Authorization",
+//         "Access-Control-Allow-Credentials",
+//     ],
+// };
 
 // Middleware
 app.use(express.json());
 //app.use(cors());
-app.use(cors({ origin: 'http://localhost:4201' }));
-
-const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-        user: 'your-email@gmail.com',
-        pass: 'your-email-password',
-    },
-});
+app.use(cors({ origin: 'http://192.168.0.102:4201' }));
 
 // Call API
-app.post('/api/send-email', (req, res) => {
+app.post('/api/send-email', async (req, res) => {
     const { firstName, lastName, email, phoneNumber, message } = req.body;
+    try {
+        const sent = await sendEmail({ firstName, lastName, email, phoneNumber, message });
 
-    const mailOptions = {
-        from: 'your-email@gmail.com',
-        to: email,
-        subject,
-        text: message,
-    };
-
-    transporter.sendMail(mailOptions, (error, info) => {
-        if (error) {
+        if (sent.error) {
             return res.status(500).json({ error: 'Error sending email' });
-        } else {
-            return res.status(200).json({ message: 'Email sent successfully!' });
         }
-    });
+        return res.status(200).json({ message: 'Email sent successfully' });
+    } catch (error) {
+        console.error('Error sending email:', error);
+        return res.status(500).json({ error: 'Internal server error' });
+    }
 });
 
 // Start Server

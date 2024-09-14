@@ -17,11 +17,11 @@ import {
   useLocale,
   useRtl,
   useTheme
-} from "./chunk-DNPPMJN2.js";
+} from "./chunk-N7XM4F2R.js";
 import {
   IconSymbol,
   createIcons
-} from "./chunk-CYLCZIKZ.js";
+} from "./chunk-BKZXCYDF.js";
 import {
   DefaultsSymbol,
   IN_BROWSER,
@@ -30,12 +30,12 @@ import {
   getUid,
   mergeDeep,
   useDefaults
-} from "./chunk-CPMM2OUN.js";
+} from "./chunk-YY2BHY7G.js";
 import {
   nextTick,
   reactive
 } from "./chunk-NYO4ELWQ.js";
-import "./chunk-Y2F7D3TJ.js";
+import "./chunk-P2LSHJDD.js";
 
 // node_modules/vuetify/lib/framework.mjs
 function createVuetify() {

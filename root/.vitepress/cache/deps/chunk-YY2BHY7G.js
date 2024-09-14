@@ -1438,6 +1438,8 @@ function useDefaults() {
 }
 
 export {
+  propsFactory,
+  makeComponentProps,
   IN_BROWSER,
   SUPPORTS_INTERSECTION,
   SUPPORTS_TOUCH,
@@ -1519,8 +1521,6 @@ export {
   getLuma,
   getContrast,
   getForeground,
-  propsFactory,
-  makeComponentProps,
   DefaultsSymbol,
   createDefaults,
   provideDefaults,
@@ -1543,4 +1543,4 @@ export {
   isFixedPosition,
   useRender
 };
-//# sourceMappingURL=chunk-CPMM2OUN.js.map
+//# sourceMappingURL=chunk-YY2BHY7G.js.map

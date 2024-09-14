@@ -24,4 +24,18 @@ import ContactInformation from '../contact-us/contact-information.vue'
     gap: 100px;
     padding: 0 0 100px 0;
 }
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+   
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+    .content-body {
+       width: 90%;
+    }
+}
+
+@media screen and (max-width: 480px) {}
 </style>

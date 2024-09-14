@@ -25,4 +25,20 @@ import BookDemoInformation from '../book-demo/book-demo-information.vue'
     padding: 0 0 100px 0;
     margin-top: -50px;
 }
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+   
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+   .content-body {
+    margin-top: 50px;
+   }
+}
+
+@media screen and (max-width: 480px) {
+    
+}
 </style>

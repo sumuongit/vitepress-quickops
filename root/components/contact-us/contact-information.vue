@@ -85,4 +85,18 @@ import ContactForm from '../contact-us/contact-form.vue'
     font-weight: 400;
     line-height: normal;
 }
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+   
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+    .outer-container {
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 480px) {}
 </style>

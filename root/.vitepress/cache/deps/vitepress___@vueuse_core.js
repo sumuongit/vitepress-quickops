@@ -34,7 +34,7 @@ import {
   watch,
   watchEffect
 } from "./chunk-NYO4ELWQ.js";
-import "./chunk-Y2F7D3TJ.js";
+import "./chunk-P2LSHJDD.js";
 
 // node_modules/vitepress/lib/vue-demi.mjs
 var isVue2 = false;

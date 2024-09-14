@@ -2,6 +2,17 @@
 import { ref } from 'vue';
 import axios from 'axios';
 
+// Environment variable for base URL
+const baseUrl = import.meta.env.VITE_BASE_URL;
+
+// Snackbar state
+const snackbar = ref(false);
+const snackbarMessage = ref('');
+const snackbarColor = ref('');
+
+// Button loading state
+const isSubmitting = ref(false);
+
 const formData = ref({
     firstName: '',
     lastName: '',
@@ -43,28 +54,41 @@ const validateForm = () => {
 
 const submitForm = async () => {
     if (validateForm()) {
+        isSubmitting.value = true;
         try {
-            const response = await axios.post('http://localhost:5002/api/send-email', {
-                firstName: formData.firstName,
-                lastName: formData.lastName,
-                email: formData.email,
-                phoneNumber: formData.phoneNumber,
-                message: formData.message,
+            const response = await axios.post(`${baseUrl}/api/send-email`, {
+                firstName: formData.value.firstName,
+                lastName: formData.value.lastName,
+                email: formData.value.email,
+                phoneNumber: formData.value.phoneNumber,
+                message: formData.value.message,
             });
             //console.log(response.data.message);
+            snackbarMessage.value = 'Your message has been sent successfully!';
+            snackbarColor.value = 'success';
+            snackbar.value = true;
         } catch (error) {
             //console.error('Error sending email:', error);
+            snackbarMessage.value = 'An error occurred while sending the email. Please try again later.';
+            snackbarColor.value = 'error';
+            snackbar.value = true;
+        } finally {
+            isSubmitting.value = false;
         }
 
         Object.keys(formData.value).forEach(key => {
             formData.value[key] = '';
         });
+    } else {
+        snackbarMessage.value = 'Please fill in all required fields correctly.';
+        snackbarColor.value = 'error';
+        snackbar.value = true;
     }
 };
 </script>
 
 <template>
-    <div class="d-flex flex-column ga-16" style="width: 100%; padding: 50px;">
+    <div class="d-flex flex-column ga-16 wrapper">
         <div>
             <v-form>
                 <div class="d-flex flex-column gap-4">
@@ -98,8 +122,8 @@ const submitForm = async () => {
                             @input="errors.message = rules.message(formData.message)" required />
                     </div>
                     <div class="d-flex justify-end">
-                        <v-btn @click="submitForm" class="elevation-0 message-btn">
-                            <span style="margin-right: 5px;">Send Message</span>
+                        <v-btn @click="submitForm" :loading="isSubmitting" :disabled="isSubmitting" class="elevation-0 message-btn">
+                            <span v-if="!isSubmitting" style="margin-right: 5px;">Send Message</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none">
                                 <path
@@ -116,6 +140,10 @@ const submitForm = async () => {
                         </v-btn>
                     </div>
                 </div>
+                <!-- Vuetify Snackbar for feedback -->
+                <v-snackbar v-model="snackbar" :color="snackbarColor" timeout="3000">
+                    {{ snackbarMessage }}
+                </v-snackbar>
             </v-form>
         </div>
         <div class="d-flex justify-center">
@@ -125,6 +153,11 @@ const submitForm = async () => {
 </template>
 
 <style scoped>
+.wrapper {
+    width: 100%;
+    padding: 50px;
+}
+
 .w-45 {
     width: 45%;
 }
@@ -142,8 +175,21 @@ const submitForm = async () => {
     line-height: 24px;
     letter-spacing: -0.16px;
     text-transform: unset;
+    min-width: 177px;
     height: 52px;
     border-radius: 6px;
     background: var(--Color-3, #FC6200);
 }
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+    .wrapper {
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {}
 </style>

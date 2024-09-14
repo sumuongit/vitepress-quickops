@@ -3,7 +3,7 @@ import {
   genericComponent,
   mergeDeep,
   propsFactory
-} from "./chunk-CPMM2OUN.js";
+} from "./chunk-YY2BHY7G.js";
 import {
   computed,
   createVNode,
@@ -232,4 +232,4 @@ export {
   createIcons,
   useIcon
 };
-//# sourceMappingURL=chunk-CYLCZIKZ.js.map
+//# sourceMappingURL=chunk-BKZXCYDF.js.map
