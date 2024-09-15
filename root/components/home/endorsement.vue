@@ -36,7 +36,7 @@ const toggleTextApplication = () => {
     isExpandedApplication.value = !isExpandedApplication.value;
 };
 
-const windowWidth = ref(window.innerWidth);
+const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 0);
 const isMobile = computed(() => windowWidth.value < 768);
 
 // Watch for window resize using a reactive windowWidth
@@ -45,11 +45,16 @@ const handleResize = () => {
 };
 
 onMounted(() => {
-    window.addEventListener('resize', handleResize);
+    if (typeof window !== 'undefined') {
+        windowWidth.value = window.innerWidth;
+        window.addEventListener('resize', handleResize);
+    }
 });
 
 onUnmounted(() => {
-    window.removeEventListener('resize', handleResize);
+    if (typeof window !== 'undefined') {
+        window.removeEventListener('resize', handleResize);
+    }
 });
 </script>
 
@@ -160,8 +165,9 @@ onUnmounted(() => {
                         </div>
                     </div>
 
-                    <!--FOR MOBILE-->                   
-                    <div v-if="activeIcon === 1 && isMobile" class="d-flex justify-center" data-aos="fade-up" data-aos-delay="400">
+                    <!--FOR MOBILE-->
+                    <div v-if="activeIcon === 1 && isMobile" class="d-flex justify-center" data-aos="fade-up"
+                        data-aos-delay="400">
                         <div class="multi-cluster-image-outer-border">
                             <img :src="imagePath" alt="multi-cluster-management"
                                 class="multi-cluster-image-inner-border" />
@@ -223,8 +229,9 @@ onUnmounted(() => {
                         </div>
                     </div>
 
-                    <!--FOR MOBILE-->                   
-                    <div v-if="activeIcon === 2 && isMobile" class="d-flex justify-center" data-aos="fade-up" data-aos-delay="400">
+                    <!--FOR MOBILE-->
+                    <div v-if="activeIcon === 2 && isMobile" class="d-flex justify-center" data-aos="fade-up"
+                        data-aos-delay="400">
                         <div class="multi-cluster-image-outer-border">
                             <img :src="imagePath" alt="multi-cluster-management"
                                 class="multi-cluster-image-inner-border" />
@@ -288,8 +295,9 @@ onUnmounted(() => {
                         </div>
                     </div>
 
-                    <!--FOR MOBILE-->                   
-                    <div v-if="activeIcon === 3 && isMobile" class="d-flex justify-center" data-aos="fade-up" data-aos-delay="400">
+                    <!--FOR MOBILE-->
+                    <div v-if="activeIcon === 3 && isMobile" class="d-flex justify-center" data-aos="fade-up"
+                        data-aos-delay="400">
                         <div class="multi-cluster-image-outer-border">
                             <img :src="imagePath" alt="multi-cluster-management"
                                 class="multi-cluster-image-inner-border" />

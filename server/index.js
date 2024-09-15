@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 require('dotenv').config();
 const sendEmail = require("../server/utils/send-email");
 
@@ -15,21 +16,24 @@ if (process.env.NODE_ENV === 'development') {
     console.log('Running server in unknown or development mode');
 }
 
-// const corsOptions = {
-//     origin: "*",
-//     credentials: true,
-//     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-//     allowedHeaders: [
-//         "Content-Type",
-//         "Authorization",
-//         "Access-Control-Allow-Credentials",
-//     ],
-// };
+const corsOptions = {
+    origin: "*",
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: [
+        "Content-Type",
+        "Authorization",
+        "Access-Control-Allow-Credentials",
+    ],
+};
 
 // Middleware
 app.use(express.json());
-//app.use(cors());
-app.use(cors({ origin: ORIGIN }));
+//app.use(cors({ origin: ORIGIN }));
+app.use(cors(corsOptions));
+
+// Serve static files from the VitePress `dist` directory
+app.use(express.static(path.join(__dirname, '..', 'root', '.vitepress', 'dist')));
 
 // Call API
 app.post('/api/send-email', async (req, res) => {
@@ -45,6 +49,11 @@ app.post('/api/send-email', async (req, res) => {
         console.error('Error sending email:', error);
         return res.status(500).json({ error: 'Internal server error' });
     }
+});
+
+// Catch-all route to serve the index.html for any undefined routes (single-page app fallback)
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '..', 'root', '.vitepress', 'dist', 'index.html'));
 });
 
 // Start Server

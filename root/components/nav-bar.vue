@@ -22,7 +22,7 @@ const menuItems = ref([
 const navBarMenuClass = ref('navbar-menu-home');
 
 // Define a reactive variable to track the current route
-const currentPath = ref(window.location.pathname);
+const currentPath = ref('');
 
 // Click handler to close the drawer
 const handleOutsideClick = (event) => {
@@ -44,6 +44,9 @@ const handleOutsideClick = (event) => {
 };
 
 onMounted(() => {
+    if (typeof window !== 'undefined') {
+        currentPath.value = window.location.pathname;
+    }
     // Attach the click event listener when the component is mounted
     document.addEventListener('click', handleOutsideClick);
 });

@@ -10,22 +10,22 @@ import ContactForm from '../contact-us/contact-form.vue'
                 <span class="contact-info-subtitle">Say something to start a live chat!</span>
             </div>
             <div class="d-flex flex-column align-start ga-12 contact-info-text">
-                <div class="d-flex ga-6 align-center">
+                <div class="d-flex ga-6 align-first">
                     <v-img src="/images/contact-us/phone-call.png" width="24px" height="24px"></v-img>
                     <span>+1012 3456 789</span>
                 </div>
 
-                <div class="d-flex ga-6 align-center">
+                <div class="d-flex ga-6 align-start">
                     <v-img src="/images/contact-us/whatsapp.png" width="24px" height="24px"></v-img>
                     <span>+1012 3456 789</span>
                 </div>
 
-                <div class="d-flex ga-6 align-center">
+                <div class="d-flex ga-6 align-start">
                     <v-img src="/images/contact-us/envelope.png" width="24px" height="24px"></v-img>
                     <span>demo@gmail.com</span>
                 </div>
 
-                <div class="d-flex ga-6 align-center">
+                <div class="d-flex ga-6 align-start">
                     <v-img src="/images/contact-us/location-pin.png" width="24px" height="24px"></v-img>
                     <span>Anwar Group of Industries, Baitul Hossain Building, 27 Dilkusha, Dhaka 1000</span>
                 </div>

@@ -16,14 +16,14 @@ const props = defineProps({
     }
 });
 
-const windowWidth = ref(window.innerWidth);
+const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 0);
 const isMobile = computed(() => windowWidth.value < 768);
 
 const displayTexts = ref([]);
 const displayHeads = ref([]);
 
 const updateText = () => {
-    displayTexts.value = props.rows.map(row => {        
+    displayTexts.value = props.rows.map(row => {
         ['freeRun', 'team', 'enterprise'].forEach(field => {
             if (row[field] === 'Unlimited') {
                 row[field] = isMobile.value ? '∞' : 'Unlimited';
@@ -54,11 +54,16 @@ const handleResize = () => {
 
 onMounted(() => {
     updateText();
-    window.addEventListener('resize', handleResize);
+    if (typeof window !== 'undefined') {
+        windowWidth.value = window.innerWidth;
+        window.addEventListener('resize', handleResize);
+    }
 });
 
 onUnmounted(() => {
-    window.removeEventListener('resize', handleResize);
+    if (typeof window !== 'undefined') {
+        window.removeEventListener('resize', handleResize);
+    }
 });
 
 // Automatically update text when window size changes or on initial mount

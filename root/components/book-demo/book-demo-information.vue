@@ -4,7 +4,9 @@ import { ref, onMounted } from 'vue';
 const calendlyIframe = ref(null);
 
 onMounted(() => {
-    calendlyIframe.value.src += `&embed_domain=${window.location.hostname}`;
+    if (typeof window !== 'undefined') {
+        calendlyIframe.value.src += `&embed_domain=${window.location.hostname}`;
+    }
 });
 </script>
 
@@ -19,18 +21,14 @@ onMounted(() => {
 
 <style scoped>
 /* Adjust size for a 1280px screen */
-@media screen and (max-width: 1280px) {
-   
-}
+@media screen and (max-width: 1280px) {}
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
-   .iframe-height {
-    height: 100vh !important;
-   }
+    .iframe-height {
+        height: 100vh !important;
+    }
 }
 
-@media screen and (max-width: 480px) {
-    
-}
+@media screen and (max-width: 480px) {}
 </style>

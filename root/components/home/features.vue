@@ -18,7 +18,7 @@ const toggleExpand = (index, newPath) => {
     expandedIndex.value = expandedIndex.value === index ? null : index;
 };
 
-const windowWidth = ref(window.innerWidth);
+const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 0);
 const isMobile = computed(() => windowWidth.value < 768);
 
 // Watch for window resize using a reactive windowWidth
@@ -27,11 +27,16 @@ const handleResize = () => {
 };
 
 onMounted(() => {
-    window.addEventListener('resize', handleResize);
+    if (typeof window !== 'undefined') {
+        windowWidth.value = window.innerWidth;
+        window.addEventListener('resize', handleResize);
+    }
 });
 
 onUnmounted(() => {
-    window.removeEventListener('resize', handleResize);
+    if (typeof window !== 'undefined') {
+        window.removeEventListener('resize', handleResize);
+    }
 });
 </script>
 
@@ -61,15 +66,13 @@ onUnmounted(() => {
                                     <p class="pb-7">{{ feature.content }}</p>
 
                                     <!--FOR MOBILE-->
-                                    <div v-if="isMobile" class="d-flex justify-end align-center"
-                                        style="width: auto;">
+                                    <div v-if="isMobile" class="d-flex justify-end align-center" style="width: auto;">
                                         <img :src="imagePath" alt="" />
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div v-if="!isMobile" class="d-flex justify-end align-center"
-                            style="width: 50%;">
+                        <div v-if="!isMobile" class="d-flex justify-end align-center" style="width: 50%;">
                             <img :src="imagePath" alt="" />
                         </div>
                     </div>
@@ -249,7 +252,7 @@ onUnmounted(() => {
     -webkit-text-fill-color: transparent;
 }
 
-.feature-content {   
+.feature-content {
     color: var(--Black, #000);
     font-family: "General Sans";
     font-size: 22px;
@@ -452,7 +455,7 @@ onUnmounted(() => {
 
     .feature-content {
         display: flex;
-        flex-direction: column;       
+        flex-direction: column;
         align-items: center;
     }
 }
