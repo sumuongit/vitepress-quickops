@@ -2,8 +2,14 @@
 import { ref } from 'vue';
 import axios from 'axios';
 
-// Environment variable for base URL
-const baseUrl = import.meta.env.VITE_BASE_URL;
+let baseUrl = '';
+if (import.meta.env.MODE === 'development') {
+    baseUrl = import.meta.env.VITE_DEV_BASE_URL
+} else if (import.meta.env.MODE === 'production') {
+    baseUrl = import.meta.env.VITE_PRO_BASE_URL
+} else {
+    console.log('Running client in unknown or development mode');
+}
 
 // Snackbar state
 const snackbar = ref(false);
@@ -53,6 +59,7 @@ const validateForm = () => {
 };
 
 const submitForm = async () => {
+    console.log(`${baseUrl}/api/send-email`)
     if (validateForm()) {
         isSubmitting.value = true;
         try {

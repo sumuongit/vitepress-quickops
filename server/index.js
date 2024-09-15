@@ -6,6 +6,15 @@ const sendEmail = require("../server/utils/send-email");
 const app = express();
 const PORT = process.env.PORT;
 
+let ORIGIN = '';
+if (process.env.NODE_ENV === 'development') {
+    ORIGIN = process.env.DEV_ORIGIN;
+} else if (process.env.NODE_ENV === 'production') {
+    ORIGIN = process.env.PRO_ORIGIN;
+} else {
+    console.log('Running server in unknown or development mode');
+}
+
 // const corsOptions = {
 //     origin: "*",
 //     credentials: true,
@@ -20,7 +29,7 @@ const PORT = process.env.PORT;
 // Middleware
 app.use(express.json());
 //app.use(cors());
-app.use(cors({ origin: 'http://192.168.0.102:4201' }));
+app.use(cors({ origin: ORIGIN }));
 
 // Call API
 app.post('/api/send-email', async (req, res) => {
