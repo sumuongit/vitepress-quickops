@@ -1,22 +1,22 @@
 <script setup>
 const navigateToGetADemo = () => {
-    //window.location.href = '/';
+    window.location.href = '/book-a-demo';
 };
 
 const navigateToSolutions = () => {
-    //window.location.href = '/';
+    window.location.href = '/';
 };
 
 const navigateToPricing = () => {
-    //window.location.href = '/pricing';
+    window.location.href = '/pricing';
 };
 
 const navigateToBlog = () => {
-    //window.location.href = '/'
+    window.location.href = '/'
 }
 
 const navigateToContactUs = () => {
-    //window.location.href = '/';
+    window.location.href = '/contact-us';
 };
 </script>
 
