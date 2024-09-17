@@ -391,16 +391,17 @@ onUnmounted(() => {
     border-radius: 100%;
     background-color: #F3F8FC;
     padding: 10px;
+    cursor: pointer;
 }
 
 .inner-circle {
     border-radius: 100%;
     background-color: white;
-    padding: 25px;
+    padding: 25px;   
 }
 
 .inner-circle:hover svg path {
-    cursor: pointer;
+    /* cursor: pointer; */
     fill: #FC6200;
     stroke: #FFF;
     transition: all 0.5s ease;

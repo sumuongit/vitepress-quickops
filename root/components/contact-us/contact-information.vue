@@ -6,28 +6,28 @@ import ContactForm from '../contact-us/contact-form.vue'
     <div class="outer-container">
         <div class="inner-container">
             <div class="d-flex flex-column ga-2">
-                <span class="contact-info-title">Contact Information</span>
-                <span class="contact-info-subtitle">Say something to start a live chat!</span>
+                <span class="contact-info-title">Have questions or need support?</span>
+                <span class="contact-info-subtitle">Whether you're looking for more information about our services or need technical assistance, we're just a message away.</span>
             </div>
             <div class="d-flex flex-column align-start ga-12 contact-info-text">
                 <div class="d-flex ga-6 align-first">
                     <v-img src="/images/contact-us/phone-call.png" width="24px" height="24px"></v-img>
-                    <span>+1012 3456 789</span>
+                    <span>+880 1332 554 344</span>
                 </div>
 
                 <div class="d-flex ga-6 align-start">
                     <v-img src="/images/contact-us/whatsapp.png" width="24px" height="24px"></v-img>
-                    <span>+1012 3456 789</span>
+                    <span>+880 1332 554 344</span>
                 </div>
 
                 <div class="d-flex ga-6 align-start">
                     <v-img src="/images/contact-us/envelope.png" width="24px" height="24px"></v-img>
-                    <span>demo@gmail.com</span>
+                    <span>connect@quickops.io</span>
                 </div>
 
                 <div class="d-flex ga-6 align-start">
                     <v-img src="/images/contact-us/location-pin.png" width="24px" height="24px"></v-img>
-                    <span>Anwar Group of Industries, Baitul Hossain Building, 27 Dilkusha, Dhaka 1000</span>
+                    <span>4300 Arlington, VA, U.S.A</span>
                 </div>
             </div>
         </div>

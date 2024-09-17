@@ -17,7 +17,7 @@ import {
   unref,
   warn,
   watchEffect
-} from "./chunk-NYO4ELWQ.js";
+} from "./chunk-6RQJXX2W.js";
 
 // node_modules/vuetify/lib/util/globals.mjs
 var IN_BROWSER = typeof window !== "undefined";
@@ -1438,8 +1438,6 @@ function useDefaults() {
 }
 
 export {
-  propsFactory,
-  makeComponentProps,
   IN_BROWSER,
   SUPPORTS_INTERSECTION,
   SUPPORTS_TOUCH,
@@ -1521,6 +1519,8 @@ export {
   getLuma,
   getContrast,
   getForeground,
+  propsFactory,
+  makeComponentProps,
   DefaultsSymbol,
   createDefaults,
   provideDefaults,
@@ -1543,4 +1543,4 @@ export {
   isFixedPosition,
   useRender
 };
-//# sourceMappingURL=chunk-YY2BHY7G.js.map
+//# sourceMappingURL=chunk-6F23EN6M.js.map

@@ -11,11 +11,11 @@
             </div>
             <div class="d-flex flex-column" data-aos="fade-up" data-aos-delay="200">
                 <div class="hero-title">
-                    Reach Out for Solutions
+                    Get in Touch with QuickOps
                 </div>
             </div>
             <div class="hero-sub-title" data-aos="fade-up" data-aos-delay="300">
-                Discover our useful resources and read articles on different categories.
+                Reach out to us and experience the QuickOps difference in customer service.
             </div>
             <div class="d-flex" style="margin-top: -100px;">
 

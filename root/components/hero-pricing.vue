@@ -35,14 +35,14 @@ const selected = ref('annually');
                     </v-btn-toggle>
                 </div>
             </div>
-            <div class="d-flex" style="margin-top: -100px;">
+            <!-- <div class="d-flex" style="margin-top: -100px;">
 
-            </div>
+            </div> -->
         </div>
     </div>
 
     <v-img class="overlap-popular" height="25" width="auto" src="/images/pricing/popular.png" alt=""></v-img>
-    <PricingCard :package="selected"></PricingCard>
+    <PricingCard :package="selected" class="mt-n14"></PricingCard>
     <PricingTable :package="selected"></PricingTable>
 </template>
 
@@ -120,14 +120,14 @@ const selected = ref('annually');
 
 .overlap-save {
     position: absolute;
-    top: 270px;
+    top: 230px;
     left: 785px;
     z-index: 1;
 }
 
 .overlap-popular {
     position: absolute;
-    top: 400px;
+    top: 340px;
     left: 920px;
     z-index: 1;
 }
@@ -135,12 +135,12 @@ const selected = ref('annually');
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {
     .overlap-save {
-        top: 270px;
+        top: 230px;
         left: 465px;
     }
 
     .overlap-popular {
-        top: 400px;
+        top: 340px;
         left: 600px;
     }
 }
@@ -156,7 +156,7 @@ const selected = ref('annually');
     }
 
     .overlap-save {
-        top: 330px;
+        top: 315px;
         left: 20px;
     }
 

@@ -2,7 +2,7 @@
 import BaseLayout from '../layout/base-layout.vue'
 import Header from '../header-pricing.vue'
 import Faq from '../pricing/faq.vue'
-import Footer from '../footer/footer-pricing.vue'
+import Footer from '../footer/footer-other.vue'
 </script>
 
 <template>
