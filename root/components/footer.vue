@@ -4,7 +4,7 @@ const navigateToGetADemo = () => {
 };
 
 const navigateToSolutions = () => {
-    window.location.href = '/';
+    window.location.href = '/solutions';
 };
 
 const navigateToPricing = () => {

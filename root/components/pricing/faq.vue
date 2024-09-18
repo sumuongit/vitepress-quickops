@@ -24,7 +24,7 @@ const faqList = [
 <template>
     <v-container class="container">
         <div class="content-body">
-            <div class="d-flex flex-direction" data-aos="fade-up" data-aos-delay="100">
+            <div class="d-flex ga-16 flex-direction-column" data-aos="fade-up" data-aos-delay="100">
                 <div class="d-flex flex-1-1 flex-column ga-5">
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
@@ -53,7 +53,7 @@ const faqList = [
                     <FAQComponent :faqs="faqList" />
                 </div>
             </div>
-            <div class="d-flex flex-direction">
+            <div class="d-flex flex-direction-column">
                 <ReviewerComponent></ReviewerComponent>
             </div>
         </div>
@@ -135,7 +135,7 @@ const faqList = [
         padding: 25px 0 100px 0;
     }
 
-    .flex-direction {
+    .flex-direction-column {
         flex-direction: column;       
     }
 

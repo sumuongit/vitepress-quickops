@@ -23,7 +23,7 @@ const faqList = [
 <template>
     <v-container class="container">
         <div class="content-body">
-            <div class="d-flex flex-direction" data-aos="fade-up" data-aos-delay="100">
+            <div class="d-flex ga-16 flex-direction-column" data-aos="fade-up" data-aos-delay="100">
                 <div class="d-flex flex-1-1 flex-column ga-5">
                     <div class="d-flex ga-1 align-center">
                         <div class="little-bar"></div>
@@ -67,7 +67,7 @@ const faqList = [
     flex-direction: column;
     width: 80%;
     gap: 100px;
-    padding: 80px 0 100px 0;
+    padding: 50px 0 100px 0;
 }
 
 .little-bar {
@@ -130,7 +130,7 @@ const faqList = [
         padding: 25px 0 100px 0;
     }
 
-    .flex-direction {
+    .flex-direction-column {
         flex-direction: column;
     }
 

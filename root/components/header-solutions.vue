@@ -17,6 +17,7 @@ import HeroSolutions from './hero-solutions.vue';
     gap: 30px;
     background: url('/images/hero-pricing-bg.png') no-repeat;
     background-size: cover;
+    background-position: 50% 50%;
 }
 
 /* Adjust size for a 1280px screen */
