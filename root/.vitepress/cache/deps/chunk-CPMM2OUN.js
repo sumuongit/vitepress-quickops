@@ -17,7 +17,7 @@ import {
   unref,
   warn,
   watchEffect
-} from "./chunk-6RQJXX2W.js";
+} from "./chunk-NYO4ELWQ.js";
 
 // node_modules/vuetify/lib/util/globals.mjs
 var IN_BROWSER = typeof window !== "undefined";
@@ -1543,4 +1543,4 @@ export {
   isFixedPosition,
   useRender
 };
-//# sourceMappingURL=chunk-6F23EN6M.js.map
+//# sourceMappingURL=chunk-CPMM2OUN.js.map

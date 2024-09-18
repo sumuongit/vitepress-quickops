@@ -147,8 +147,7 @@ const submitForm = async () => {
                             </svg>
                         </v-btn>
                     </div>
-                </div>
-                <!-- Vuetify Snackbar for feedback -->
+                </div>              
                 <v-snackbar v-model="snackbar" :color="snackbarColor" timeout="3000">
                     {{ snackbarMessage }}
                 </v-snackbar>

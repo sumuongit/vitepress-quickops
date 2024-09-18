@@ -13,10 +13,10 @@ const drawer = ref(false);
 
 const menuItems = ref([
     // { title: 'Home', link: '/' },
-    { title: 'Solutions', link: '/solutions' },
-    { title: 'Pricing', link: '/pricing' },
+    { title: 'Solutions', link: '/#' },
+    { title: 'Pricing', link: '/#' },
     { title: 'Blog', link: '/#' },
-    { title: 'Contact Us', link: '/contact-us' }
+    { title: 'Contact Us', link: '/#' }
 ]);
 
 const navBarMenuClass = ref('navbar-menu-home');
