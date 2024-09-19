@@ -143,7 +143,7 @@ onUnmounted(() => {
                         </div>
                     </div>
 
-                    <div class="feature-container" @click="updateImage('/images/solutions/add-infrastructure2.png', 2)">
+                    <div class="feature-container" @click="updateImage('/images/solutions/link-application.png', 2)">
                         <div class="d-flex justify-center align-start ga-5">
                             <div class="outer-circle">
                                 <div class="inner-circle" :class="{ 'active-icon': activeIcon === 2 }">
@@ -199,7 +199,7 @@ onUnmounted(() => {
                         </div>
                     </div>
 
-                    <div class="feature-container" @click="updateImage('/images/solutions/add-infrastructure3.png', 3)">
+                    <div class="feature-container" @click="updateImage('/images/solutions/deploy-monitor.png', 3)">
                         <div class="d-flex justify-center align-start ga-5">
                             <div class="outer-circle">
                                 <div class="inner-circle" :class="{ 'active-icon': activeIcon === 3 }">

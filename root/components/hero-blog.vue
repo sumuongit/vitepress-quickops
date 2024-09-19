@@ -21,11 +21,11 @@ const selected = ref('all');
             </div>
             <div>
                 <div class="d-flex justify-space-around pa-0 switch-btn"
-                    style="background: #EBF5F7; border-radius: 50px; padding: 5px !important">
-                    <v-btn-toggle v-model="selected" rounded="xl">
+                    style="background: #EBF5F7; border-radius: 50px; margin:1px !important; padding: 5px !important">
+                    <v-btn-toggle v-model="selected" rounded="xl" class="responsive-toggle">
                         <v-btn value="all" :class="selected === 'all' ? 'active' : ''" class="switch-btn-inner"
                             style="width: auto; padding: 10px; background-color: #EBF5F7;">All</v-btn>
-                        <v-btn value="opinions" :class="selected === 'opinions' ? 'active' : ''"
+                        <v-btn value="insights" :class="selected === 'opinions' ? 'active' : ''"
                             class="switch-btn-inner"
                             style="width: auto; padding: 10px; background-color: #EBF5F7;">Opinions & Insights</v-btn>
                         <v-btn value="platform" :class="selected === 'platform' ? 'active' : ''"
@@ -38,9 +38,6 @@ const selected = ref('all');
                     </v-btn-toggle>
                 </div>
             </div>
-            <!-- <div class="d-flex" style="margin-top: -100px;">
-
-            </div> -->
         </div>
     </div>
 </template>
@@ -91,6 +88,12 @@ const selected = ref('all');
 
 .v-btn-group .v-btn {
     border-radius: 50px;
+    margin: 2px;
+}
+
+.responsive-toggle {
+    display: flex;
+    justify-content: center;
 }
 
 .switch-btn-inner {
@@ -124,6 +127,22 @@ const selected = ref('all');
 @media screen and (max-width: 768px) {
     .hero {
         padding: 20px;
+    }
+
+    .responsive-toggle {
+        flex-wrap: wrap;
+    }
+
+    .switch-btn {
+        background: transparent !important;
+    }
+
+    .v-btn-group--density-default.v-btn-group {
+        height: unset;
+    }
+
+    .v-btn-group .v-btn {
+        margin: 2px;
     }
 }
 

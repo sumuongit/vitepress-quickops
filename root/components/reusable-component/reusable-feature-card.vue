@@ -62,31 +62,6 @@ onUnmounted(() => {
   </v-col>
 </template>
 
-<!-- <template>
-  <v-col :cols="isExpanded ? 12 : 4"  :xs="12" class="d-flex">
-    <div class="d-flex flex-grow-1 card">
-      <v-card class="d-flex flex-column gap-4 flex-grow-1 elevation-0">
-        <v-card-title class="d-flex flex-column gap-5">
-          <div class="d-flex justify-center align-center icon">
-            <div>
-              <v-img width="auto" :src="icon"></v-img>
-            </div>
-          </div>
-          <span class="feature-title">{{ title }}</span>
-        </v-card-title>
-        <v-card-text class="d-flex">
-          <div class="feature-description">
-            {{ isExpanded ? description : shortDescription }}
-            <span class="toggle-link" @click="toggleText">
-              {{ isExpanded ? 'less' : 'more' }}
-            </span>
-          </div>
-        </v-card-text>
-      </v-card>
-    </div>
-  </v-col>
-</template> -->
-
 <style scoped>
 .card {
   padding: 20px;

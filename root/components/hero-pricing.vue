@@ -34,10 +34,7 @@ const selected = ref('annually');
                             style="width: auto; padding: 10px; background-color: #EBF5F7;">Monthly</v-btn>
                     </v-btn-toggle>
                 </div>
-            </div>
-            <!-- <div class="d-flex" style="margin-top: -100px;">
-
-            </div> -->
+            </div>            
         </div>
     </div>
 
