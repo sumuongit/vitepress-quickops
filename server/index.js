@@ -33,7 +33,8 @@ app.use(express.json());
 app.use(cors(corsOptions));
 
 // Serve static files from the VitePress `dist` directory
-app.use(express.static(path.join(__dirname, '..', 'root', '.vitepress', 'dist')));
+//app.use(express.static(path.join(__dirname, '..', 'root', '.vitepress', 'dist')));
+app.use(express.static(path.join(__dirname, 'public/dist')));
 
 // Call API
 app.post('/api/send-email', async (req, res) => {
@@ -53,7 +54,8 @@ app.post('/api/send-email', async (req, res) => {
 
 // Catch-all route to serve the index.html for any undefined routes (single-page app fallback)
 app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'root', '.vitepress', 'dist', 'index.html'));
+    //res.sendFile(path.join(__dirname, '..', 'root', '.vitepress', 'dist', 'index.html'));
+    res.sendFile(path.join(__dirname, 'public/dist/index.html'));
 });
 
 // Start Server

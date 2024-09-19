@@ -12,7 +12,7 @@ const navigateToPricing = () => {
 };
 
 const navigateToBlog = () => {
-    window.location.href = '/'
+    window.location.href = '/blog'
 }
 
 const navigateToContactUs = () => {

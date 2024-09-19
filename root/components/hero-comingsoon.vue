@@ -11,7 +11,7 @@ import ContactUsForm from '../components/contact-us/contact-form-comingoon.vue'
             </div>
             <div class="d-flex flex-column" data-aos="fade-up" data-aos-delay="200">
                 <div class="hero-title">
-                    Get Notified When we Launch
+                    Get Notified When We Launch
                 </div>
             </div>
             <ContactUsForm></ContactUsForm>

@@ -82,7 +82,7 @@ const submitForm = async () => {
     <v-form class="d-flex align-center justify-space-between email-notify">
         <v-text-field rounded variant="solo" v-model="formData.email" label="Email"
             :error-messages="errors.email ? [errors.email] : []" @input="errors.email = rules.email(formData.email)"
-            required placeholder="Enter your email address" hide-details />
+            required placeholder="Enter your email address" density="compact" hide-details flat/>
         <v-btn density="default" @click="submitForm" :loading="isSubmitting" :disabled="isSubmitting"
             class="elevation-0 message-btn">
             <span v-if="!isSubmitting">Notify Me</span>
