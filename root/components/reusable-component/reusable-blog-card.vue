@@ -33,7 +33,7 @@ onUnmounted(() => {
 
 <template>
   <v-col :cols="isMobile ? 12 : 4" class="d-flex justify-center align-center">
-    <div class="d-flex flex-grow-1 card">
+    <div class="d-flex flex-grow-1">
       <v-card class="d-flex flex-column flex-grow-1 elevation-0">
         <v-card-title class="d-flex flex-column ga-5">
           <div class="d-flex justify-center align-center">
@@ -56,9 +56,8 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.card {
-  border-radius: 6px;
-  background: #FFF;
+.v-card {
+  background: transparent;
 }
 
 .v-img {
@@ -88,10 +87,10 @@ onUnmounted(() => {
 @media screen and (max-width: 1280px) {}
 
 /* Further adjustments for smaller screens */
-@media screen and (max-width: 768px) {  
-    .v-col {
-        padding: unset;
-    }   
+@media screen and (max-width: 768px) {
+  .v-col {
+    padding: unset;
+  }
 }
 
 @media screen and (max-width: 480px) {}

@@ -1,19 +1,10 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted, watchEffect, defineProps } from 'vue';
+import { ref, computed, onMounted, onUnmounted, watchEffect } from 'vue';
 
 const props = defineProps({
-    columns: {
-        type: Array,
-        required: true,
-    },
-    rows: {
-        type: Array,
-        required: true,
-    },
-    infoIcon: {
-        type: String,
-        required: true
-    }
+    columns: Array,
+    rows: Array,
+    infoIcon: String
 });
 
 const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 0);

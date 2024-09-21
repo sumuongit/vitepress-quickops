@@ -21,6 +21,7 @@ import HeroCotactUs from './hero-contact-us.vue';
     /* display: flex;
     flex-direction: column;
     gap: 30px; */
+    /* gap: 30px; */
     background: url('/images/hero-contact-us.png') no-repeat;
     background-size: cover;
     background-position: 50% 50%;

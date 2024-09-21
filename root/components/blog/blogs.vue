@@ -156,7 +156,7 @@ const isListExhausted = computed(() => {
     align-items: center;
     width: 80%;
     gap: 50px;
-    padding: 50px 0 100px 0;
+    padding: 0 0 100px 0;
 }
 
 .meet-quickOps-btn {

@@ -2,10 +2,7 @@
 import { ref } from 'vue';
 
 const props = defineProps({
-    faqs: {
-        type: Array,
-        required: true,
-    }
+    faqs: Array
 });
 
 const expandedIndex = ref(0);

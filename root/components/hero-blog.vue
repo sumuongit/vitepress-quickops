@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import Blogs from './blog/blogs.vue'
 
 const selected = ref('all');
 </script>
@@ -40,6 +41,7 @@ const selected = ref('all');
             </div>
         </div>
     </div>
+    <Blogs></Blogs>
 </template>
 
 <style scoped>
@@ -49,6 +51,10 @@ const selected = ref('all');
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.hero-container {
+    margin-top: 100px;
 }
 
 .hero-featured {

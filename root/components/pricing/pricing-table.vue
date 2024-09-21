@@ -71,10 +71,7 @@ const rowsSupportMonthly = [
 const infoIcon = '/images/pricing/info-circle.png'
 
 const props = defineProps({
-    package: {
-        type: String,
-        required: true
-    }
+    package: String
 })
 
 const selectedTables = computed(() => {

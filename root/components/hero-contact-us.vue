@@ -4,7 +4,7 @@
 
 <template>
     <div class="hero">
-        <div class="d-flex flex-column justify-center align-center ga-5 hero-container">
+        <div class="d-flex flex-column justify-center align-center ga-5">
             <div class="d-flex justify-center align-center ga-1 pa-2" data-aos="fade-up" data-aos-delay="100">
                 <v-btn density="default" class="elevation-0 hero-featured">Contact Us
                 </v-btn>

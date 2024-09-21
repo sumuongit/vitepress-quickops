@@ -87,10 +87,7 @@ const cardsMonthly = [
 ];
 
 const props = defineProps({
-    package: {
-        type: String,
-        required: true
-    }
+    package: String
 })
 
 const selectedCards = computed(() => {

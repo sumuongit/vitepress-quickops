@@ -18,15 +18,7 @@ import {
   useRtl,
   useTheme,
   useToggleScope
-} from "./chunk-DNPPMJN2.js";
-import {
-  IconValue,
-  VClassIcon,
-  VComponentIcon,
-  VLigatureIcon,
-  VSvgIcon,
-  useIcon
-} from "./chunk-CYLCZIKZ.js";
+} from "./chunk-UXHQ74KA.js";
 import {
   ClickOutside,
   Ripple,
@@ -34,7 +26,15 @@ import {
   intersect_default,
   ripple_default,
   touch_default
-} from "./chunk-XUVZIW6L.js";
+} from "./chunk-HYD4ZOUV.js";
+import {
+  IconValue,
+  VClassIcon,
+  VComponentIcon,
+  VLigatureIcon,
+  VSvgIcon,
+  useIcon
+} from "./chunk-RPCAV4V6.js";
 import {
   Box,
   CircularBuffer,
@@ -126,7 +126,7 @@ import {
   unbindProps,
   useRender,
   wrapInArray
-} from "./chunk-CPMM2OUN.js";
+} from "./chunk-6F23EN6M.js";
 import {
   Fragment,
   Teleport,
@@ -170,7 +170,7 @@ import {
   watchEffect,
   withDirectives,
   withModifiers
-} from "./chunk-NYO4ELWQ.js";
+} from "./chunk-6RQJXX2W.js";
 import "./chunk-P2LSHJDD.js";
 
 // node_modules/vuetify/lib/components/VApp/VApp.mjs
