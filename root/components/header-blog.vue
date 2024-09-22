@@ -16,8 +16,8 @@ import HeroBlog from './hero-blog.vue';
     flex-direction: column;
     gap: 30px;
     background: url('/images/hero-pricing-bg.png') no-repeat;
-    background-size: cover;
-    background-position: 50% 50%;
+    background-size: contain;
+    background-position: 50% 0%;
 }
 
 /* Adjust size for a 1280px screen */

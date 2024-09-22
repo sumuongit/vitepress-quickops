@@ -24,20 +24,29 @@ const selectedCategory = ref('all');
                 <div class="d-flex justify-space-around pa-0 switch-btn"
                     style="background: #EBF5F7; border-radius: 50px; margin:1px !important; padding: 5px !important">
                     <v-btn-toggle v-model="selectedCategory" rounded="xl" class="responsive-toggle">
-                        <v-btn value="all" :class="selectedCategory === 'all' ? 'active' : ''" class="switch-btn-inner"
-                            style="width: auto; padding: 10px; background-color: #EBF5F7;">All</v-btn>
-                        <v-btn value="insights" :class="selectedCategory === 'insights' ? 'active' : ''"
-                            class="switch-btn-inner"
-                            style="width: auto; padding: 10px; background-color: #EBF5F7;">Opinions & Insights</v-btn>
-                        <v-btn value="platform" :class="selectedCategory === 'platform' ? 'active' : ''"
-                            class="switch-btn-inner" style="width: auto; padding: 10px; background-color: #EBF5F7;">The
-                            Platform</v-btn>
-                        <v-btn value="culture" :class="selectedCategory === 'culture' ? 'active' : ''"
-                            class="switch-btn-inner"
-                            style="width: auto; padding: 10px; background-color: #EBF5F7;">Company Culture</v-btn>
-                        <v-btn value="news" :class="selectedCategory === 'news' ? 'active' : ''"
-                            class="switch-btn-inner"
-                            style="width: auto; padding: 10px; background-color: #EBF5F7;">Highnote News</v-btn>
+                        <span class="d-flex align-center" :class="selectedCategory === 'all' ? 'active' : ''"><v-btn
+                                value="all" :class="selectedCategory === 'all' ? 'active' : ''" class="switch-btn-inner"
+                                style="width: auto; padding: 10px; background-color: #EBF5F7;">All</v-btn></span>
+                        <span class="d-flex align-center"
+                            :class="selectedCategory === 'insights' ? 'active' : ''"><v-btn value="insights"
+                                :class="selectedCategory === 'insights' ? 'active' : ''" class="switch-btn-inner"
+                                style="width: auto; padding: 10px; background-color: #EBF5F7;">Opinions &
+                                Insights</v-btn></span>
+                        <span class="d-flex align-center"
+                            :class="selectedCategory === 'platform' ? 'active' : ''"><v-btn value="platform"
+                                :class="selectedCategory === 'platform' ? 'active' : ''" class="switch-btn-inner"
+                                style="width: auto; padding: 10px; background-color: #EBF5F7;">The
+                                Platform</v-btn></span>
+                        <span class="d-flex align-center" :class="selectedCategory === 'culture' ? 'active' : ''"><v-btn
+                                value="culture" :class="selectedCategory === 'culture' ? 'active' : ''"
+                                class="switch-btn-inner"
+                                style="width: auto; padding: 10px; background-color: #EBF5F7;">Company
+                                Culture</v-btn></span>
+                        <span class="d-flex align-center" :class="selectedCategory === 'news' ? 'active' : ''"><v-btn
+                                value="news" :class="selectedCategory === 'news' ? 'active' : ''"
+                                class="switch-btn-inner"
+                                style="width: auto; padding: 10px; background-color: #EBF5F7;">Highnote
+                                News</v-btn></span>
                     </v-btn-toggle>
                 </div>
             </div>
@@ -94,9 +103,9 @@ const selectedCategory = ref('all');
     line-height: 30px;
 }
 
-.v-btn-group .v-btn {
-    border-radius: 50px;
-    margin: 2px;
+.v-btn-group .v-btn,
+.v-btn-group span {
+    border-radius: 50px;   
 }
 
 .responsive-toggle {
@@ -126,6 +135,10 @@ const selectedCategory = ref('all');
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+.active {
+    background-color: #FFF;
 }
 
 /* Adjust size for a 1280px screen */

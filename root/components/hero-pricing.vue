@@ -27,14 +27,18 @@ const selectedPackage = ref('annually');
                     <v-img v-if="selectedPackage === 'annually'" class="overlap-save" height="25" width="auto"
                         src="/images/pricing/save.png" alt=""></v-img>
                     <v-btn-toggle v-model="selectedPackage" rounded="xl">
-                        <v-btn value="annually" :class="selectedPackage === 'annually' ? 'active' : ''"
-                            class="switch-btn-inner"
-                            style="width: auto; padding: 10px; background-color: #EBF5F7;">Annually (15%)</v-btn>
-                        <v-btn value="monthly" :class="selectedPackage === 'monthly' ? 'active' : ''" class="switch-btn-inner"
-                            style="width: auto; padding: 10px; background-color: #EBF5F7;">Monthly</v-btn>
+                        <span class="d-flex align-center"
+                            :class="selectedPackage === 'annually' ? 'active' : ''"><v-btn value="annually"
+                                :class="selectedPackage === 'annually' ? 'active' : ''" class="switch-btn-inner"
+                                style="width: auto; padding: 10px; background-color: #EBF5F7;">Annually
+                                (15%)</v-btn></span>
+                        <span class="d-flex align-center" :class="selectedPackage === 'monthly' ? 'active' : ''"><v-btn
+                                value="monthly" :class="selectedPackage === 'monthly' ? 'active' : ''"
+                                class="switch-btn-inner"
+                                style="width: auto; padding: 10px; background-color: #EBF5F7;">Monthly</v-btn></span>
                     </v-btn-toggle>
                 </div>
-            </div>            
+            </div>
         </div>
     </div>
 
@@ -60,7 +64,7 @@ const selectedPackage = ref('annually');
     font-style: normal;
     font-weight: 500;
     line-height: normal;
-    letter-spacing: -0.13px;   
+    letter-spacing: -0.13px;
     height: 21px;
     border-radius: 4px;
     background: var(--gradiant, linear-gradient(180deg, #FC6200 0%, #D24121 100%));
@@ -87,7 +91,7 @@ const selectedPackage = ref('annually');
     line-height: 30px;
 }
 
-.v-btn-group .v-btn {
+.v-btn-group .v-btn, .v-btn-group span {
     border-radius: 50px;
 }
 
@@ -113,6 +117,10 @@ const selectedPackage = ref('annually');
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+.active {
+    background-color: #FFF;
 }
 
 .overlap-save {

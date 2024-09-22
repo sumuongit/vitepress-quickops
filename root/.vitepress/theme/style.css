@@ -247,6 +247,18 @@ img {
   line-height: 20px;
 }
 
+.v-btn--active:hover > .v-btn__overlay {
+  opacity: 0;
+}
+
+.v-btn:hover > .v-btn__overlay {
+  opacity: 0;
+}
+
+.v-btn--active > .v-btn__overlay {
+  opacity: 0;
+}
+
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {}
 
