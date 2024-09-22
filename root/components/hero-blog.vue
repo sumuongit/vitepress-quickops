@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import Blogs from './blog/blogs.vue'
 
-const selected = ref('all');
+const selectedCategory = ref('all');
 </script>
 
 <template>
@@ -23,25 +23,27 @@ const selected = ref('all');
             <div>
                 <div class="d-flex justify-space-around pa-0 switch-btn"
                     style="background: #EBF5F7; border-radius: 50px; margin:1px !important; padding: 5px !important">
-                    <v-btn-toggle v-model="selected" rounded="xl" class="responsive-toggle">
-                        <v-btn value="all" :class="selected === 'all' ? 'active' : ''" class="switch-btn-inner"
+                    <v-btn-toggle v-model="selectedCategory" rounded="xl" class="responsive-toggle">
+                        <v-btn value="all" :class="selectedCategory === 'all' ? 'active' : ''" class="switch-btn-inner"
                             style="width: auto; padding: 10px; background-color: #EBF5F7;">All</v-btn>
-                        <v-btn value="insights" :class="selected === 'opinions' ? 'active' : ''"
+                        <v-btn value="insights" :class="selectedCategory === 'insights' ? 'active' : ''"
                             class="switch-btn-inner"
                             style="width: auto; padding: 10px; background-color: #EBF5F7;">Opinions & Insights</v-btn>
-                        <v-btn value="platform" :class="selected === 'platform' ? 'active' : ''"
+                        <v-btn value="platform" :class="selectedCategory === 'platform' ? 'active' : ''"
                             class="switch-btn-inner" style="width: auto; padding: 10px; background-color: #EBF5F7;">The
                             Platform</v-btn>
-                        <v-btn value="culture" :class="selected === 'culture' ? 'active' : ''" class="switch-btn-inner"
+                        <v-btn value="culture" :class="selectedCategory === 'culture' ? 'active' : ''"
+                            class="switch-btn-inner"
                             style="width: auto; padding: 10px; background-color: #EBF5F7;">Company Culture</v-btn>
-                        <v-btn value="news" :class="selected === 'news' ? 'active' : ''" class="switch-btn-inner"
+                        <v-btn value="news" :class="selectedCategory === 'news' ? 'active' : ''"
+                            class="switch-btn-inner"
                             style="width: auto; padding: 10px; background-color: #EBF5F7;">Highnote News</v-btn>
                     </v-btn-toggle>
                 </div>
             </div>
         </div>
     </div>
-    <Blogs></Blogs>
+    <Blogs :category="selectedCategory"></Blogs>
 </template>
 
 <style scoped>

@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import PricingCard from '../components/pricing/pricing-card.vue'
 import PricingTable from '../components/pricing/pricing-table.vue'
 
-const selected = ref('annually');
+const selectedPackage = ref('annually');
 </script>
 
 <template>
@@ -24,13 +24,13 @@ const selected = ref('annually');
             <div>
                 <div class="d-flex justify-space-around pa-0 switch-btn"
                     style="background: #EBF5F7; border-radius: 50px; padding: 5px !important">
-                    <v-img v-if="selected === 'annually'" class="overlap-save" height="25" width="auto"
+                    <v-img v-if="selectedPackage === 'annually'" class="overlap-save" height="25" width="auto"
                         src="/images/pricing/save.png" alt=""></v-img>
-                    <v-btn-toggle v-model="selected" rounded="xl">
-                        <v-btn value="annually" :class="selected === 'annually' ? 'active' : ''"
+                    <v-btn-toggle v-model="selectedPackage" rounded="xl">
+                        <v-btn value="annually" :class="selectedPackage === 'annually' ? 'active' : ''"
                             class="switch-btn-inner"
                             style="width: auto; padding: 10px; background-color: #EBF5F7;">Annually (15%)</v-btn>
-                        <v-btn value="monthly" :class="selected === 'monthly' ? 'active' : ''" class="switch-btn-inner"
+                        <v-btn value="monthly" :class="selectedPackage === 'monthly' ? 'active' : ''" class="switch-btn-inner"
                             style="width: auto; padding: 10px; background-color: #EBF5F7;">Monthly</v-btn>
                     </v-btn-toggle>
                 </div>
@@ -39,8 +39,8 @@ const selected = ref('annually');
     </div>
 
     <v-img class="overlap-popular" height="25" width="auto" src="/images/pricing/popular.png" alt=""></v-img>
-    <PricingCard :package="selected" class="mt-n14"></PricingCard>
-    <PricingTable :package="selected"></PricingTable>
+    <PricingCard :package="selectedPackage" class="mt-n14"></PricingCard>
+    <PricingTable :package="selectedPackage"></PricingTable>
 </template>
 
 <style scoped>

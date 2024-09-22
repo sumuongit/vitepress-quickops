@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue';
 import ReusableBlogCard from '../../components/reusable-component/reusable-blog-card.vue'
 
-const blogs = ref([
+const blogItems = ref([
     {
         banner: '/images/blog/blog-1.png',
         date: 'June 14, 2024',
@@ -86,25 +86,39 @@ const blogs = ref([
         date: 'June 14, 2024',
         author: 'Asim Ibne Ilyus',
         title: 'The Impact of Technology on the Workplace: How Technology is Changing',
-        category: 'insights'
+        category: 'platform'
     }
 ]);
+
+const props = defineProps({
+    category: String
+})
 
 const itemsPerPage = 9;
 const currentPage = ref(1);
 
-const displayedBlogs = computed(() => {
-    return blogs.value.slice(0, currentPage.value * itemsPerPage);
-});
+const filteredItems = computed(() => {
+    currentPage.value = 1
+    if (props.category === 'all') {
+        return blogItems.value
+    }
+    return blogItems.value.filter(item => item.category === props.category)
+})
 
-const showMore = () => {
-    if (currentPage.value * itemsPerPage < blogs.value.length) {
+const paginatedItems = computed(() => {
+    const start = 0; // (currentPage.value - 1) * itemsPerPage
+    const end = currentPage.value * itemsPerPage
+    return filteredItems.value.slice(start, end)
+})
+
+const loadMore = () => {
+    if (currentPage.value * itemsPerPage < filteredItems.value.length) {
         currentPage.value++;
     }
 };
 
 const isListExhausted = computed(() => {
-    return currentPage.value * itemsPerPage >= blogs.value.length;
+    return currentPage.value * itemsPerPage >= filteredItems.value.length;
 });
 </script>
 
@@ -126,11 +140,11 @@ const isListExhausted = computed(() => {
                 </div>
                 <v-container fluid>
                     <v-row>
-                        <ReusableBlogCard v-for="(card, index) in displayedBlogs" :key="index" :banner="card.banner"
-                            :date="card.date" :author="card.author" :title="card.title" :category="card.category"></ReusableBlogCard>
+                        <ReusableBlogCard v-for="(card, index) in paginatedItems" :key="index" :banner="card.banner"
+                            :date="card.date" :author="card.author" :title="card.title"></ReusableBlogCard>
                     </v-row>
                 </v-container>
-                <v-btn v-if="!isListExhausted" @click="showMore" flat class="load-more">
+                <v-btn v-if="!isListExhausted" @click="loadMore" flat class="load-more">
                     <span style="margin-right: 5px;">Load More</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="14" viewBox="0 0 15 14" fill="none">
                         <path
