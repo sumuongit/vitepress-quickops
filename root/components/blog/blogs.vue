@@ -1,6 +1,12 @@
 <script setup>
 import { ref, computed } from 'vue';
+import { useRouter } from 'vue-router';
 import ReusableBlogCard from '../../components/reusable-component/reusable-blog-card.vue'
+
+const navigateToBlogDetail = (itemIndex) => {
+  const router = useRouter(); 
+  router.push(`/blog-detail-page?itemIndex=${itemIndex}`);
+};
 
 const blogItems = ref([
     {
@@ -141,7 +147,7 @@ const isListExhausted = computed(() => {
                 <v-container fluid>
                     <v-row>
                         <ReusableBlogCard v-for="(card, index) in paginatedItems" :key="index" :banner="card.banner"
-                            :date="card.date" :author="card.author" :title="card.title"></ReusableBlogCard>
+                            :date="card.date" :author="card.author" :title="card.title" @click="navigateToBlogDetail(index)"></ReusableBlogCard>
                     </v-row>
                 </v-container>
                 <v-btn v-if="!isListExhausted" @click="loadMore" flat class="load-more">
@@ -223,6 +229,10 @@ const isListExhausted = computed(() => {
     letter-spacing: -0.18px;
     text-transform: unset !important;
     text-decoration: none;
+}
+
+.ReusableBlogCard:hover {
+    cursor: pointer;
 }
 
 /* Adjust size for a 1280px screen */

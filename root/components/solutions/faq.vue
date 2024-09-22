@@ -6,6 +6,10 @@ const faqList = [
         answer: 'To get started, you can follow our setup guide which includes creating an account, setting up your organization, and configuring your initial environments. Our documentation and support team are available to assist you through the onboarding process.',
     },
     {
+        question: 'What frameworks does QuickOps support?',
+        answer: 'We support all backend and frontend frameworks, as well as multiple databases.',
+    },
+    {
         question: 'How does QuickOps help with access control and security management?',
         answer: 'QuickOps includes robust access control features that allow you to manage user permissions easily. It simplifies secure access management by providing role-based access controls and ensuring that security configurations are straightforward and compliant with best practices.',
     },

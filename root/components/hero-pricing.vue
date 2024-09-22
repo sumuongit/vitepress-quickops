@@ -166,7 +166,7 @@ const selectedPackage = ref('annually');
     }
 
     .overlap-popular {
-        top: 840px;
+        top: 970px;
         left: 170px;
     }
 }

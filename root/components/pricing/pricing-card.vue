@@ -5,9 +5,9 @@ import ReusableCard from '../reusable-component/reusable-card.vue'
 const cardsAnnually = [
     {
         title: 'Dev Run',
-        subtitle: 'A place for small group to plan  & get organized.',
-        content1: '$0',
-        content2: 'per user / month billed annually',
+        subtitle: 'Experience QuickOps firsthand—designed to give you a seamless, hands-on feel of the platform.',
+        content1: 'Get Started',
+        content2: '',
         content1Color: '#000000',
         color: '#000000',
         btnText: 'Get Started',
@@ -18,9 +18,9 @@ const cardsAnnually = [
     },
     {
         title: 'Team Plan',
-        subtitle: 'This package includes 6 users at $10 per user.',
-        content1: '$10',
-        content2: 'per user / month billed annually',
+        subtitle: 'A dedicated option for a small group (up to 6 users) to experience QuickOps.',
+        content1: 'Get Started',
+        content2: '',
         content1Color: '#FFFFFF',
         color: '#FFFFFF',
         btnText: 'Get Started',
@@ -31,7 +31,7 @@ const cardsAnnually = [
     },
     {
         title: 'Enterprise Plan',
-        subtitle: 'Advanced controls & support to run your entire organization.',
+        subtitle: 'Full-stack solution for all your DevOps automation needs.',
         content1: 'Let\'s\n Talk',
         content2: '',
         content1Color: '#FC6200',
@@ -47,9 +47,9 @@ const cardsAnnually = [
 const cardsMonthly = [
     {
         title: 'Dev Run',
-        subtitle: 'A place for small group to plan  & get organized.',
-        content1: '$10',
-        content2: 'per user / month billed annually',
+        subtitle: 'Experience QuickOps firsthand—designed to give you a seamless, hands-on feel of the platform.',
+        content1: 'Get Started',
+        content2: '',
         content1Color: '#000000',
         color: '#000000',
         btnText: 'Get Started',
@@ -60,9 +60,9 @@ const cardsMonthly = [
     },
     {
         title: 'Team Plan',
-        subtitle: 'This package includes 6 users at $30 per user.',
-        content1: '$30',
-        content2: 'per user / month billed annually',
+        subtitle: 'A dedicated option for a small group (up to 6 users) to experience QuickOps.',
+        content1: 'Get Started',
+        content2: '',
         content1Color: '#FFFFFF',
         color: '#FFFFFF',
         btnText: 'Get Started',
@@ -73,7 +73,7 @@ const cardsMonthly = [
     },
     {
         title: 'Enterprise Plan',
-        subtitle: 'Advanced controls & support to run your entire organization.',
+        subtitle: 'Full-stack solution for all your DevOps automation needs.',
         content1: 'Let\'s\n Talk',
         content2: '',
         content1Color: '#FC6200',
@@ -132,7 +132,7 @@ const selectedCards = computed(() => {
 @media screen and (max-width: 768px) {
     .content-body {
         flex-direction: column;
-        align-items: center;
+        align-items: center;        
     }
 }
 

@@ -15,12 +15,12 @@ const props = defineProps({
 </script>
 
 <template>
-    <v-card :style="{ backgroundColor: bgColor }" class="pa-5 elevation-0">
-        <v-card-title :style="{ color: color }">{{ title }}</v-card-title>
-        <v-card-subtitle class="text-wrap" :style="{ color: color }">{{ subtitle }}</v-card-subtitle>
-        <div class="d-flex flex-column align-end h-75 align-center-height-auto">
+    <v-card :style="{ backgroundColor: bgColor }" class="d-flex flex-column pa-5 elevation-0">
+        <v-card-title :style="{ color: color }" class="flex-grow-1">{{ title }}</v-card-title>
+        <v-card-subtitle class="text-wrap flex-grow-1" :style="{ color: color }">{{ subtitle }}</v-card-subtitle>
+        <div class="d-flex flex-column flex-grow-1 align-end align-center-height-auto">
             <v-card-text class="d-flex align-end">
-                <div class="d-flex align-center ga-5">
+                <div class="d-flex align-center ga-5 gap-80">
                     <span class="content1" :style="{ color: content1Color }">{{ content1 }}</span>
                     <span class="content2" :style="{ color: color }">{{ content2 }}</span>
                 </div>
@@ -38,10 +38,9 @@ const props = defineProps({
 .v-card {
     /* height: 370px; */
     width: 320px;
-    height: 100%;
+    /* height: 100%; */
     border-radius: 30px;
     border: 1px solid #D0D0D0;
-
 }
 
 .v-card-title {
@@ -107,11 +106,16 @@ text-edge: cap; */
 @media screen and (max-width: 768px) {  
     .v-card {
         width: 90%;
+        min-height: 450px;
     }
 
     .align-center-height-auto {
         align-items: center !important;
         height: auto !important;
+    }
+
+    .gap-80 {
+        gap: 80px !important;
     }
 }
 

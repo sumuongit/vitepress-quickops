@@ -26,7 +26,7 @@
                 </div>
             </div>
             <div class="hero-sub-title" data-aos="fade-up" data-aos-delay="300">
-                QuickOps is an all-in-one DevOps solution that streamlines your development lifecycle.
+                QuickOps: Your all-in-one solution for reducing software development timelines.
             </div>
             <div>
                 <v-btn density="default" href="/book-a-demo" class="elevation-0 hero-btn">
