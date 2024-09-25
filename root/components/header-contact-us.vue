@@ -1,23 +1,23 @@
 <script setup>
-import NavBar from './nav-bar.vue'
-import HeroCotactUs from './hero-contact-us.vue';
+  import NavBar from './nav-bar.vue';
+  import HeroCotactUs from './hero-contact-us.vue';
 </script>
 
 <template>
-    <div class="wrapper">
-        <div class="banner">
-            <NavBar></NavBar>
-            <HeroCotactUs></HeroCotactUs>
-        </div>
+  <div class="wrapper">
+    <div class="banner">
+      <NavBar></NavBar>
+      <HeroCotactUs></HeroCotactUs>
     </div>
+  </div>
 </template>
 
 <style scoped>
-.wrapper {
-    background-color: #FFF;
-}
+  .wrapper {
+    background-color: #fff;
+  }
 
-.banner {
+  .banner {
     /* display: flex;
     flex-direction: column;
     gap: 30px; */
@@ -25,17 +25,19 @@ import HeroCotactUs from './hero-contact-us.vue';
     background: url('/images/hero-contact-us.png') no-repeat;
     background-size: cover;
     background-position: 50% 50%;
-}
+  }
 
-/* Adjust size for a 1280px screen */
-@media screen and (max-width: 1280px) {}
+  /* Adjust size for a 1280px screen */
+  @media screen and (max-width: 1280px) {
+  }
 
-/* Further adjustments for smaller screens */
-@media screen and (max-width: 768px) {
+  /* Further adjustments for smaller screens */
+  @media screen and (max-width: 768px) {
     .container {
-        gap: 80px;
+      gap: 80px;
     }
-}
+  }
 
-@media screen and (max-width: 480px) {}
+  @media screen and (max-width: 480px) {
+  }
 </style>

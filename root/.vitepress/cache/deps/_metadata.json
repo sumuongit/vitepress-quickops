@@ -1,67 +1,67 @@
 {
-  "hash": "7e7fa2f3",
+  "hash": "74718c59",
   "configHash": "f7c0f3f9",
-  "lockfileHash": "7b1ed61f",
-  "browserHash": "9d940f65",
+  "lockfileHash": "ee431398",
+  "browserHash": "7b61afed",
   "optimized": {
     "vue": {
       "src": "../../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "44f4900f",
+      "fileHash": "4b887ed1",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
       "src": "../../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "96aefbd4",
+      "fileHash": "a07612b2",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
       "src": "../../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "4d3fc2a4",
-      "needsInterop": false
-    },
-    "vue-demi": {
-      "src": "C:/Users/salahuddin/AppData/Roaming/npm/node_modules/vitepress/lib/vue-demi.mjs",
-      "file": "vue-demi.js",
-      "fileHash": "30d2be55",
+      "fileHash": "7e8365e3",
       "needsInterop": false
     },
     "vuetify": {
       "src": "../../../../node_modules/vuetify/lib/framework.mjs",
       "file": "vuetify.js",
-      "fileHash": "e0e0ccb2",
+      "fileHash": "fd65b35a",
       "needsInterop": false
     },
     "vuetify/iconsets/mdi": {
       "src": "../../../../node_modules/vuetify/lib/iconsets/mdi.mjs",
       "file": "vuetify_iconsets_mdi.js",
-      "fileHash": "27a635d2",
+      "fileHash": "70aed9d1",
       "needsInterop": false
     },
     "vuetify/components": {
       "src": "../../../../node_modules/vuetify/lib/components/index.mjs",
       "file": "vuetify_components.js",
-      "fileHash": "c0de8859",
+      "fileHash": "472a9e25",
       "needsInterop": false
     },
     "vuetify/directives": {
       "src": "../../../../node_modules/vuetify/lib/directives/index.mjs",
       "file": "vuetify_directives.js",
-      "fileHash": "b6c14656",
+      "fileHash": "66041c22",
+      "needsInterop": false
+    },
+    "vue-demi": {
+      "src": "C:/Users/salahuddin/AppData/Roaming/npm/node_modules/vitepress/lib/vue-demi.mjs",
+      "file": "vue-demi.js",
+      "fileHash": "c5789a56",
       "needsInterop": false
     },
     "aos": {
       "src": "../../../../node_modules/aos/dist/aos.js",
       "file": "aos.js",
-      "fileHash": "37e82796",
+      "fileHash": "8e4702d9",
       "needsInterop": true
     },
     "axios": {
       "src": "../../../../node_modules/axios/index.js",
       "file": "axios.js",
-      "fileHash": "d7c26446",
+      "fileHash": "3a0062b0",
       "needsInterop": false
     }
   },
@@ -72,11 +72,11 @@
     "chunk-UXHQ74KA": {
       "file": "chunk-UXHQ74KA.js"
     },
-    "chunk-HYD4ZOUV": {
-      "file": "chunk-HYD4ZOUV.js"
-    },
     "chunk-RPCAV4V6": {
       "file": "chunk-RPCAV4V6.js"
+    },
+    "chunk-HYD4ZOUV": {
+      "file": "chunk-HYD4ZOUV.js"
     },
     "chunk-6F23EN6M": {
       "file": "chunk-6F23EN6M.js"

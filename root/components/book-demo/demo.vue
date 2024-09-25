@@ -1,44 +1,42 @@
 <script setup>
-import BookDemoInformation from '../book-demo/book-demo-information.vue'
+  import BookDemoInformation from '../book-demo/book-demo-information.vue';
 </script>
 
 <template>
-    <v-container class="container">
-        <div class="content-body">
-            <BookDemoInformation></BookDemoInformation>
-        </div>
-    </v-container>
+  <v-container class="container">
+    <div class="content-body">
+      <BookDemoInformation></BookDemoInformation>
+    </div>
+  </v-container>
 </template>
 
 <style scoped>
-.container {
+  .container {
     display: flex;
     justify-content: center;
-    background: #FFF;
-}
+    background: #fff;
+  }
 
-.content-body {
+  .content-body {
     display: flex;
     flex-direction: column;
     width: 80%;
     gap: 100px;
     padding: 0 0 100px 0;
     margin-top: -50px;
-}
+  }
 
-/* Adjust size for a 1280px screen */
-@media screen and (max-width: 1280px) {
-   
-}
+  /* Adjust size for a 1280px screen */
+  @media screen and (max-width: 1280px) {
+  }
 
-/* Further adjustments for smaller screens */
-@media screen and (max-width: 768px) {
-   .content-body {
-    margin-top: 50px;
-   }
-}
+  /* Further adjustments for smaller screens */
+  @media screen and (max-width: 768px) {
+    .content-body {
+      margin-top: 50px;
+    }
+  }
 
-@media screen and (max-width: 480px) {
-    
-}
+  @media screen and (max-width: 480px) {
+  }
 </style>

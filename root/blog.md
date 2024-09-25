@@ -4,7 +4,7 @@ navbar: false
 ---
 
 <script setup>
-import Blog from './components/blog/blog.vue';
+import Blog from './components/blog/blog-main.vue';
 </script>
 
 <Blog></Blog>

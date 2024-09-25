@@ -4,7 +4,7 @@ navbar: false
 ---
 
 <script setup>
-import Pricing from './components/pricing/pricing.vue';
+import Pricing from './components/pricing/pricing-main.vue';
 </script>
 
 <Pricing></Pricing>

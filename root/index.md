@@ -4,7 +4,7 @@ navbar: false
 ---
 
 <script setup>
-import Home from './components/home.vue';
+import Home from './components/home-main.vue';
 </script>
 
 <Home></Home>

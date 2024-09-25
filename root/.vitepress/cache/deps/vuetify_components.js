@@ -20,14 +20,6 @@ import {
   useToggleScope
 } from "./chunk-UXHQ74KA.js";
 import {
-  ClickOutside,
-  Ripple,
-  Touch,
-  intersect_default,
-  ripple_default,
-  touch_default
-} from "./chunk-HYD4ZOUV.js";
-import {
   IconValue,
   VClassIcon,
   VComponentIcon,
@@ -35,6 +27,14 @@ import {
   VSvgIcon,
   useIcon
 } from "./chunk-RPCAV4V6.js";
+import {
+  ClickOutside,
+  Ripple,
+  Touch,
+  intersect_default,
+  ripple_default,
+  touch_default
+} from "./chunk-HYD4ZOUV.js";
 import {
   Box,
   CircularBuffer,

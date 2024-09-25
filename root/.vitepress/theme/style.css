@@ -270,3 +270,21 @@ img {
 }
 
 @media screen and (max-width: 480px) {}
+
+/* STYLE FOR BLOG DETAIL */
+
+.blogBannerImage {
+  width: 100%;
+  height: auto;
+}
+
+/* Remove horizontal lines (if using <hr> in markdown) */
+hr {
+  display: none;
+}
+
+/* If it's an underline effect under paragraphs */
+p {
+  border-bottom: none;
+  box-shadow: none;
+}

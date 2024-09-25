@@ -4,7 +4,7 @@ navbar: false
 ---
 
 <script setup>
-import Solutions from './components/solutions/solutions.vue';
+import Solutions from './components/solutions/solutions-main.vue';
 </script>
 
 <Solutions></Solutions>

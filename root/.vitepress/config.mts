@@ -20,5 +20,9 @@ export default defineConfig({
     //   host: '0.0.0.0',
     //   port: 4201
     // }
+  },
+  markdown: {
+    // Ensure HTML is enabled in markdown-it
+    html: true
   }
 })
