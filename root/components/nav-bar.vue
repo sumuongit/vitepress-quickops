@@ -13,10 +13,10 @@
 
   const menuItems = ref([
     // { title: 'Home', link: '/' },
-    { title: 'Solutions', link: '/solutions' },
-    { title: 'Pricing', link: '/pricing' },
-    { title: 'Blog', link: '/blog' },
-    { title: 'Contact Us', link: '/contact-us' }
+    { title: 'Solutions', link: '/#' },
+    { title: 'Pricing', link: '/#' },
+    { title: 'Blog', link: '/#' },
+    { title: 'Contact Us', link: '/#' }
   ]);
 
   const navBarMenuClass = ref('navbar-menu-home');
@@ -144,7 +144,7 @@
         v-if="isMdAndUp"
       >
         <!-- <v-btn flat class="login-btn">Login</v-btn> -->
-        <v-btn flat href="/book-a-demo" class="elevation-0 sign-up-btn">
+        <v-btn flat href="/#" class="elevation-0 sign-up-btn">
           <span style="margin-right: 5px">Book a Demo</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -175,7 +175,7 @@
       />
       <v-divider></v-divider>
       <!-- <v-btn flat class="login-btn">Login</v-btn> -->
-      <v-btn flat href="/book-a-demo" class="sign-up-btn">
+      <v-btn flat href="/#" class="sign-up-btn">
         <span style="margin-right: 5px">Book a Demo</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"

@@ -17,7 +17,7 @@
         </v-btn>
       </div>
       <div class="d-flex flex-column" data-aos="fade-up" data-aos-delay="200">
-        <div class="hero-title">Get Notified When We Launch</div>
+        <div class="hero-title">Join Our Waiting List</div>
       </div>
       <ContactUsForm></ContactUsForm>
       <div class="hero-sub-title" data-aos="fade-up" data-aos-delay="300">
