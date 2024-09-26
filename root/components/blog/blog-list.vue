@@ -130,9 +130,12 @@
   const itemsPerPage = 9;
   const currentPage = ref(1);
 
-  watch(() => props.category, () => {
-    currentPage.value = 1;
-  });
+  watch(
+    () => props.category,
+    () => {
+      currentPage.value = 1;
+    }
+  );
 
   const filteredItems = computed(() => {
     //currentPage.value = 1;

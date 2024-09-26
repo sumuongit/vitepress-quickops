@@ -21,4 +21,5 @@
   .wrapper {
     background-color: #fff;
   }
-</style>./faq-section.vue
+</style>
+./faq-section.vue

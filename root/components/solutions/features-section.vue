@@ -77,10 +77,10 @@
     }
   ]);
 
-  const expandedCard = ref(null);
+  const expandedCardIndex = ref(null);
 
   const toggleExpand = index => {
-    expandedCard.value = expandedCard.value === index ? null : index;
+    expandedCardIndex.value = expandedCardIndex.value === index ? null : index;
   };
 </script>
 
@@ -116,8 +116,9 @@
             <ReusableFeatureCard
               v-for="(card, index) in cards"
               :key="index"
-              :isExpanded="expandedCard === index"
-              @toggleExpand="toggleExpand(index)"
+              :isExpanded="expandedCardIndex === index"
+              @expand="toggleExpand(index)"
+              @collapse="toggleExpand(index)"
               :icon="card.icon"
               :title="card.title"
               :description="card.description"

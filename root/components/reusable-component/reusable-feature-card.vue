@@ -12,7 +12,11 @@
   const emit = defineEmits(['expand', 'collapse']);
 
   const toggleText = () => {
-    emit('toggleExpand');
+    if (props.isExpanded) {
+      emit('collapse');
+    } else {
+      emit('expand');
+    }
   };
 
   const windowWidth = ref(
@@ -66,7 +70,7 @@
 
 <style scoped>
   .card {
-    padding: 20px;
+    padding: 20px 0 0 20px;
     border-radius: 8px;
     background: #fff;
     box-shadow: 0px 23.58px 100px 0px rgba(0, 0, 0, 0.06);

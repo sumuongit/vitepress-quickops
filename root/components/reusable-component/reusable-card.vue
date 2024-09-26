@@ -22,9 +22,11 @@
     <v-card-title :style="{ color: props.color }" class="flex-grow-1">{{
       title
     }}</v-card-title>
-    <v-card-subtitle class="text-wrap flex-grow-1" :style="{ color: props.color }">{{
-      subtitle
-    }}</v-card-subtitle>
+    <v-card-subtitle
+      class="text-wrap flex-grow-1"
+      :style="{ color: props.color }"
+      >{{ subtitle }}</v-card-subtitle
+    >
     <div
       class="d-flex flex-column flex-grow-1 align-end align-center-height-auto"
     >
@@ -33,11 +35,15 @@
           <span class="content1" :style="{ color: props.content1Color }">{{
             content1
           }}</span>
-          <span class="content2" :style="{ color: props.color }">{{ props.content2 }}</span>
+          <span class="content2" :style="{ color: props.color }">{{
+            props.content2
+          }}</span>
         </div>
       </v-card-text>
       <v-card-actions class="justify-end align-end">
-        <v-btn :color="btnTextColor" :style="{ backgroundColor: props.btnBgColor }"
+        <v-btn
+          :color="btnTextColor"
+          :style="{ backgroundColor: props.btnBgColor }"
           ><span style="margin-right: 5px">{{ props.btnText }}</span
           ><img :src="props.btnIcon" alt=""
         /></v-btn>

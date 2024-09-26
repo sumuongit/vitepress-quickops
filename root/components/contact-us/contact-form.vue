@@ -63,7 +63,7 @@
     if (validateForm()) {
       isSubmitting.value = true;
       try {
-         await axios.post(`${baseUrl}/api/send-email`, {
+        await axios.post(`${baseUrl}/api/send-email`, {
           firstName: formData.value.firstName,
           lastName: formData.value.lastName,
           email: formData.value.email,

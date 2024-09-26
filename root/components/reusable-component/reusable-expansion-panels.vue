@@ -10,7 +10,11 @@
 
 <template>
   <v-expansion-panels v-model="expandedIndex">
-    <v-expansion-panel v-for="(faq, index) in props.faqs" :key="index" elevation="0">
+    <v-expansion-panel
+      v-for="(faq, index) in props.faqs"
+      :key="index"
+      elevation="0"
+    >
       <v-expansion-panel-title
         collapse-icon="mdi-minus"
         expand-icon="mdi-plus"
