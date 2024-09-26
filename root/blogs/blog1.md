@@ -20,11 +20,11 @@
 </p>
 
 <p class="para-text">Vitae sapien pellentesque habitant morbi tristique. Luctus venenatis lectus magna fringilla. Nec ullamcorper sit amet risus nullam eget felis. Tincidunt arcu non sodales neque sodales ut etiam sit amet.
-<p>
+</p>
 
 <img src="/images/blog/blog-detail/banner-2.png" class="no-banner">
 
-<p class="para-title">Pack Lightly and Smartly</P>
+<p class="para-title">Pack Lightly and Smartly</p>
 
 <p class="para-text">Packing can be a daunting task, but with some careful planning and smart choices, you can pack light and efficiently. Start by making a packing list and sticking to it, focusing on versatile and comfortable clothing that can be mixed and matched. Invest in quality luggage and packing organizers to maximize space and minimize wrinkles.
 </p>
