@@ -1,5 +1,5 @@
 <script setup>
-  import ContactUsForm from '../components/contact-us/contact-form-comingoon.vue';
+  import ContactUsForm from '../components/contact-us/contact-form-comingsoon.vue';
 </script>
 
 <template>

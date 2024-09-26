@@ -2,7 +2,7 @@
   import BaseLayout from '../layout/base-layout.vue';
   import Header from '../header-book-demo.vue';
   import Footer from '../footer-main.vue';
-  import Demo from '../book-demo/demo.vue';
+  import Demo from '../book-demo/book-demo-information-wrapper.vue';
 </script>
 
 <template>

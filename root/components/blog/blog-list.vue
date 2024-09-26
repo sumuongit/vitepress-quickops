@@ -1,5 +1,5 @@
 <script setup>
-  import { ref, computed } from 'vue';
+  import { ref, watch, computed } from 'vue';
   import ReusableBlogCard from '../../components/reusable-component/reusable-blog-card.vue';
 
   const blogItems = ref([
@@ -130,8 +130,12 @@
   const itemsPerPage = 9;
   const currentPage = ref(1);
 
-  const filteredItems = computed(() => {
+  watch(() => props.category, () => {
     currentPage.value = 1;
+  });
+
+  const filteredItems = computed(() => {
+    //currentPage.value = 1;
     if (props.category === 'all') {
       return blogItems.value;
     }

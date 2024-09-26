@@ -46,16 +46,16 @@
         <v-card-title class="d-flex flex-column ga-5">
           <div class="d-flex justify-center align-center icon">
             <div>
-              <v-img width="auto" :src="icon"></v-img>
+              <v-img width="auto" :src="props.icon"></v-img>
             </div>
           </div>
-          <span class="feature-title">{{ title }}</span>
+          <span class="feature-title">{{ props.title }}</span>
         </v-card-title>
         <v-card-text class="d-flex">
           <div class="feature-description">
-            {{ isExpanded ? description : shortDescription }}
+            {{ props.isExpanded ? props.description : props.shortDescription }}
             <span class="toggle-link" @click="toggleText">
-              {{ isExpanded ? 'less' : 'more' }}
+              {{ props.isExpanded ? 'less' : 'more' }}
             </span>
           </div>
         </v-card-text>

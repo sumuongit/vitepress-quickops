@@ -16,13 +16,13 @@
 
 <template>
   <v-card
-    :style="{ backgroundColor: bgColor }"
+    :style="{ backgroundColor: props.bgColor }"
     class="d-flex flex-column pa-5 elevation-0"
   >
-    <v-card-title :style="{ color: color }" class="flex-grow-1">{{
+    <v-card-title :style="{ color: props.color }" class="flex-grow-1">{{
       title
     }}</v-card-title>
-    <v-card-subtitle class="text-wrap flex-grow-1" :style="{ color: color }">{{
+    <v-card-subtitle class="text-wrap flex-grow-1" :style="{ color: props.color }">{{
       subtitle
     }}</v-card-subtitle>
     <div
@@ -30,16 +30,16 @@
     >
       <v-card-text class="d-flex align-end">
         <div class="d-flex align-center ga-5 gap-80">
-          <span class="content1" :style="{ color: content1Color }">{{
+          <span class="content1" :style="{ color: props.content1Color }">{{
             content1
           }}</span>
-          <span class="content2" :style="{ color: color }">{{ content2 }}</span>
+          <span class="content2" :style="{ color: props.color }">{{ props.content2 }}</span>
         </div>
       </v-card-text>
       <v-card-actions class="justify-end align-end">
-        <v-btn :color="btnTextColor" :style="{ backgroundColor: btnBgColor }"
-          ><span style="margin-right: 5px">{{ btnText }}</span
-          ><img :src="btnIcon" alt=""
+        <v-btn :color="btnTextColor" :style="{ backgroundColor: props.btnBgColor }"
+          ><span style="margin-right: 5px">{{ props.btnText }}</span
+          ><img :src="props.btnIcon" alt=""
         /></v-btn>
       </v-card-actions>
     </div>

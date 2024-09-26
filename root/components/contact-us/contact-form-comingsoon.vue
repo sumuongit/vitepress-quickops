@@ -51,7 +51,7 @@
     if (validateForm()) {
       isSubmitting.value = true;
       try {
-        const response = await axios.post(`${baseUrl}/api/send-email`, {
+        await axios.post(`${baseUrl}/api/send-email`, {
           email: formData.value.email
         });
         //console.log(response.data.message);
@@ -60,7 +60,7 @@
         snackbarColor.value = 'success';
         snackbar.value = true;
       } catch (error) {
-        //console.error('Error sending email:', error);
+        console.error('Error sending email:', error);
         snackbarMessage.value =
           'An error occurred while sending the email. Please try again later.';
         snackbarColor.value = 'error';

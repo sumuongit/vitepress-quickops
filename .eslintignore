@@ -1,3 +1,0 @@
-# Ignore the vitepress cache and build files
-.vitepress/cache/deps/*.js
-server/.vitepress/cache/deps/*.js

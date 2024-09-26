@@ -96,7 +96,7 @@
           <span>{{ row.name }}</span>
           <v-tooltip location="top">
             <template #activator="{ props }">
-              <img v-bind="props" :src="infoIcon" class="info-icon" />
+              <img v-bind="props" :src="props.infoIcon" class="info-icon" />
             </template>
             <span>{{ row.tooltip }}</span>
           </v-tooltip>

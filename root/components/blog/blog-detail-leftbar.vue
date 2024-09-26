@@ -26,11 +26,11 @@
   <div class="d-flex flex-column ga-10">
     <div class="d-flex flex-column ga-1">
       <div class="textHead">Date</div>
-      <div class="text">{{ date }}</div>
+      <div class="text">{{ props.date }}</div>
     </div>
     <div class="d-flex flex-column ga-1">
       <div class="textHead">Author</div>
-      <div class="text">{{ author }}</div>
+      <div class="text">{{ props.author }}</div>
     </div>
     <div class="d-flex flex-column ga-1">
       <div class="textHead">Share</div>

@@ -15,7 +15,7 @@
       :class="{
         isActive:
           (item.link === '/blog' && props.currentPath.includes('blog-detail')) ||
-          item.link === currentPath.split('.')[0]
+          item.link === props.currentPath.split('.')[0]
       }"
       flat
       >{{ item.title }}</v-btn

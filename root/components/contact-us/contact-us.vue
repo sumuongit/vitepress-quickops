@@ -2,7 +2,7 @@
   import BaseLayout from '../layout/base-layout.vue';
   import Header from '../header-contact-us.vue';
   import Footer from '../footer-main.vue';
-  import Contact from '../contact-us/contact.vue';
+  import Contact from '../contact-us/contact-information-wrapper.vue';
 </script>
 
 <template>

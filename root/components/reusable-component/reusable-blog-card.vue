@@ -38,28 +38,28 @@
   <v-col :cols="isMobile ? 12 : 4" class="d-flex justify-center align-center">
     <div class="d-flex">
       <a
-        :href="`/blog-detail?title=${title}&date=${date}&author=${author}&category=${category}&slug=${slug}`"
+        :href="`/blog-detail?title=${props.title}&date=${props.date}&author=${props.author}&category=${props.category}&slug=${props.slug}`"
       >
         <v-card class="d-flex flex-column elevation-0">
           <v-card-title class="d-flex flex-column ga-5">
             <div class="d-flex justify-center align-center">
               <v-img
                 width="100%"
-                :src="banner"
+                :src="props.banner"
                 aspect-ratio="16/9"
                 cover
               ></v-img>
             </div>
             <div class="d-flex ga-1 date-author">
-              <span>{{ date }}</span>
+              <span>{{ props.date }}</span>
               <span>-</span>
               <span>
-                {{ author }}
+                {{ props.author }}
               </span>
             </div>
           </v-card-title>
           <v-card-text class="d-flex">
-            <span class="blog-title">{{ title }}</span>
+            <span class="blog-title">{{ props.title }}</span>
           </v-card-text>
         </v-card>
       </a>
