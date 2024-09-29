@@ -14,8 +14,7 @@
       :href="item.link"
       :class="{
         isActive:
-          (item.link === '/blog' &&
-            props.currentPath.includes('blog-detail')) ||
+          (item.link === '/blog' && props.currentPath.includes('blogs')) ||
           item.link === props.currentPath.split('.')[0]
       }"
       flat

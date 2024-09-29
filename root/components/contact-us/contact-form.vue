@@ -11,12 +11,10 @@
     console.log('Running client in unknown or development mode');
   }
 
-  // Snackbar state
   const snackbar = ref(false);
   const snackbarMessage = ref('');
   const snackbarColor = ref('');
 
-  // Button loading state
   const isSubmitting = ref(false);
 
   const formData = ref({

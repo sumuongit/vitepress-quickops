@@ -1,14 +1,22 @@
 <script setup>
   import { computed } from 'vue';
 
+  let baseUrl = '';
+  if (import.meta.env.MODE === 'development') {
+    baseUrl = import.meta.env.VITE_DEV_BASE_URL;
+  } else if (import.meta.env.MODE === 'production') {
+    baseUrl = import.meta.env.VITE_PRO_BASE_URL;
+  } else {
+    console.log('Running client in unknown or development mode');
+  }
+
   const props = defineProps({
     title: String,
-    url: String
+    slug: String
   });
 
   const linkedinShareUrl = computed(
-    () =>
-      `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`http://172.17.18.74:4201/blog-detail.html?title=The%20Impact%20of%20Technology%20on%20the%20Workplace:%20How%20Technology%20is%20Changing&date=June%2014,%202024&author=Asim%20Ibne%20Ilyus&category=Opinions%20and%20Insights&slug=blog1`)}`
+    () => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
   );
   const twitterShareUrl = computed(
     () =>

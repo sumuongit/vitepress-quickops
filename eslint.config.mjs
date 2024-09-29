@@ -8,7 +8,7 @@ export default [
     ignores: [
       "**/.vitepress/cache/deps/*.js",    // Ignore .js files in .vitepress/cache/deps
       "**/server/.vitepress/cache/deps/*.js" // Ignore .js files in server/.vitepress/cache/deps
-    ]
+    ]    
   },
   {
     languageOptions: { 

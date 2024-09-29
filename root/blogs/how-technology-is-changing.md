@@ -1,4 +1,48 @@
-<img src="/images/blog/blog-detail/banner.png" class=banner>
+---
+layout: home
+navbar: false
+---
+
+<script setup>
+import { ref } from 'vue';    
+import BlogDetailLayout from '../components/blog/blog-detail-layout.vue';
+import BlogDetailTopBar from '../components/blog/blog-detail-topbar.vue';
+import BlogDetailLeftBar from '../components/blog/blog-detail-leftbar.vue';
+import BlogDetailBottomBar from '../components/blog/blog-detail-bottombar.vue';
+import blogData from '../data/blog-data.json';
+
+const blogItems = ref(blogData);
+
+function findBlogBySlug(slug) {
+  return blogItems.value.find(blog => blog.slug === slug);
+}
+
+const slugToFind = 'how-technology-is-changing';
+const foundBlog = findBlogBySlug(slugToFind);
+
+if (foundBlog) {
+  console.log('Blog found:', foundBlog);
+} else {
+  console.log('Blog not found');
+}
+</script>
+
+<BlogDetailLayout class="wrapper">
+  <template v-slot:topBar>
+    <BlogDetailTopBar :title="foundBlog.title" :categoryFull="foundBlog.categoryFull"></BlogDetailTopBar>
+  </template>
+  <template v-slot:leftBar>
+    <BlogDetailLeftBar
+      :date="foundBlog.date"
+      :author="foundBlog.author"
+      :title="foundBlog.title"
+      :url="foundBlog.url"
+    ></BlogDetailLeftBar>
+  </template>
+
+<template v-slot:bodyContent>
+<div class="d-flex flex-column">
+<img :src="foundBlog.banner" class=banner>
 
 <p class="para-text" style="padding-top:20px">Traveling is an enriching experience that opens up new horizons, exposes us to different cultures, and creates memories that last a lifetime. However, traveling can also be stressful and overwhelming, especially if you don't plan and prepare adequately. In this blog article, we'll explore tips and tricks for a memorable journey and how to make the most of your travels.
 </p>
@@ -48,13 +92,20 @@
 
 <p class="para-text">Traveling is an art form that requires a blend of planning, preparation, and spontaneity. By following these tips and tricks, you can make the most of your journey and create memories that last a lifetime. So pack your bags, embrace the adventure, and enjoy the ride.
 </p>
+</div>
+ </template>
+  <template v-slot:bottomBar>
+    <BlogDetailBottomBar :title="foundBlog.title" :slug="foundBlog.slug"></BlogDetailBottomBar>
+  </template>
+</BlogDetailLayout>
 
-<style module>
+<style scoped>
 .banner {
     width: 100%;
 }
 
 .no-banner {
+    width: 50%;
     padding-top: 20px;
 }
 
@@ -68,12 +119,12 @@
     line-height: normal;
 }
 
-.para-text {    
+.para-text {
     color: #1F2937;
     font-family: "General Sans";
     font-size: 20px;
     font-style: normal;
     font-weight: 400;
-    line-height: 36px; 
+    line-height: 36px;
 }
 </style>

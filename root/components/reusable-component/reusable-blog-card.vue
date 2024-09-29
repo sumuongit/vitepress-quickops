@@ -1,6 +1,15 @@
 <script setup>
   import { ref, computed, onMounted, onUnmounted } from 'vue';
 
+  let baseUrl = '';
+  if (import.meta.env.MODE === 'development') {
+    baseUrl = import.meta.env.VITE_DEV_BASE_URL;
+  } else if (import.meta.env.MODE === 'production') {
+    baseUrl = import.meta.env.VITE_PRO_BASE_URL;
+  } else {
+    console.log('Running client in unknown or development mode');
+  }
+
   const props = defineProps({
     banner: String,
     date: String,
@@ -37,9 +46,7 @@
 <template>
   <v-col :cols="isMobile ? 12 : 4" class="d-flex justify-center align-center">
     <div class="d-flex">
-      <a
-        :href="`/blog-detail?title=${props.title}&date=${props.date}&author=${props.author}&category=${props.category}&slug=${props.slug}`"
-      >
+      <a :href="`${baseUrl}/blogs/${props.slug}`">
         <v-card class="d-flex flex-column elevation-0">
           <v-card-title class="d-flex flex-column ga-5">
             <div class="d-flex justify-center align-center">
