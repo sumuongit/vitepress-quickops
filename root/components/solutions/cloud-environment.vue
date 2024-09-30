@@ -1,13 +1,9 @@
 <script setup>
   import { ref, computed, onMounted, onUnmounted } from 'vue';
 
-  // Default to the first icon being active
   const activeIcon = ref(1);
-
-  // Reactive property to hold the image path
   const imagePath = ref('/images/solutions/add-infrastructure.png');
 
-  // Function to update the image based on the clicked icon
   const updateImage = (newPath, iconNumber) => {
     activeIcon.value = iconNumber;
     imagePath.value = newPath;
@@ -46,7 +42,6 @@
   );
   const isMobile = computed(() => windowWidth.value < 768);
 
-  // Watch for window resize using a reactive windowWidth
   const handleResize = () => {
     windowWidth.value = window.innerWidth;
   };

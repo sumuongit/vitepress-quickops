@@ -1,6 +1,6 @@
 <script setup>
   import NavBar from './nav-bar.vue';
-  import HeroBookDemo from './hero-book-demo.vue';
+  import HeroBookDemo from './hero-book-a-demo.vue';
 </script>
 
 <template>

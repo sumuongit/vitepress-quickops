@@ -26,7 +26,9 @@
       <span class="details">Details</span>
     </div>
   </div>
-  <span class="blog-title">{{ props.title }}</span>
+  <span class="blog-title" data-aos="fade-up" data-aos-delay="100">{{
+    props.title
+  }}</span>
 </template>
 
 <style scoped>

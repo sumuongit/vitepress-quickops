@@ -1,4 +1,15 @@
 <script setup>
+  import { computed } from 'vue';
+
+  let baseUrl = '';
+  if (import.meta.env.MODE === 'development') {
+    baseUrl = import.meta.env.VITE_DEV_BASE_URL;
+  } else if (import.meta.env.MODE === 'production') {
+    baseUrl = import.meta.env.VITE_PRO_BASE_URL;
+  } else {
+    console.log('Running client in unknown or development mode');
+  }
+
   const props = defineProps({
     date: String,
     author: String,
@@ -6,19 +17,17 @@
     url: String
   });
 
-  import { computed } from 'vue';
-
   const linkedinShareUrl = computed(
     () =>
-      `https://www.linkedin.com/sharing/share-offsite/?text=${encodeURIComponent(props.title)}`
+      `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
   );
   const twitterShareUrl = computed(
     () =>
-      `https://twitter.com/intent/tweet?text=${encodeURIComponent(props.title)}`
+      `https://twitter.com/intent/tweet?url=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
   );
   const facebookShareUrl = computed(
     () =>
-      `https://www.facebook.com/sharer/sharer.php?text=${encodeURIComponent(props.title)}`
+      `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
   );
 </script>
 

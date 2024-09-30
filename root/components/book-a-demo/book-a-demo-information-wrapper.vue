@@ -1,5 +1,5 @@
 <script setup>
-  import BookDemoInformation from '../book-demo/book-demo-information.vue';
+  import BookDemoInformation from '../book-a-demo/book-a-demo-information.vue';
 </script>
 
 <template>

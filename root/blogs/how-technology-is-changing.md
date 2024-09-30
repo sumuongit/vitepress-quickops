@@ -4,7 +4,7 @@ navbar: false
 ---
 
 <script setup>
-import { ref } from 'vue';    
+import { ref, onMounted } from 'vue';    
 import BlogDetailLayout from '../components/blog/blog-detail-layout.vue';
 import BlogDetailTopBar from '../components/blog/blog-detail-topbar.vue';
 import BlogDetailLeftBar from '../components/blog/blog-detail-leftbar.vue';
@@ -12,21 +12,23 @@ import BlogDetailBottomBar from '../components/blog/blog-detail-bottombar.vue';
 import blogData from '../data/blog-data.json';
 
 const blogItems = ref(blogData);
+const currentSlug = ref('');
+const foundBlog = ref(null);
 
 function findBlogBySlug(slug) {
   return blogItems.value.find(blog => blog.slug === slug);
 }
 
-const slugToFind = 'how-technology-is-changing';
-const foundBlog = findBlogBySlug(slugToFind);
-
-if (foundBlog) {
-  console.log('Blog found:', foundBlog);
-} else {
-  console.log('Blog not found');
-}
+onMounted(() => {
+  if (typeof window !== 'undefined') {    
+    const pathArray = window.location.pathname.split('/');
+    currentSlug.value = pathArray[pathArray.length - 1].replace('.html', ''); 
+    foundBlog.value = findBlogBySlug(currentSlug.value);   
+  }
+});
 </script>
 
+<div v-if="foundBlog">
 <BlogDetailLayout class="wrapper">
   <template v-slot:topBar>
     <BlogDetailTopBar :title="foundBlog.title" :categoryFull="foundBlog.categoryFull"></BlogDetailTopBar>
@@ -98,6 +100,10 @@ if (foundBlog) {
     <BlogDetailBottomBar :title="foundBlog.title" :slug="foundBlog.slug"></BlogDetailBottomBar>
   </template>
 </BlogDetailLayout>
+ </div>
+  <div v-else>
+    <p>No blog found!!</p>
+  </div>
 
 <style scoped>
 .banner {
@@ -127,4 +133,18 @@ if (foundBlog) {
     font-weight: 400;
     line-height: 36px;
 }
+
+/* Adjust size for a 1280px screen */
+  @media screen and (max-width: 1280px) {
+  }
+
+  /* Further adjustments for smaller screens */
+  @media screen and (max-width: 768px) {
+    .no-banner {
+       width: 100%;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+  }
 </style>

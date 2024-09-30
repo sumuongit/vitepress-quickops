@@ -1,5 +1,5 @@
 <script setup>
-  import { ref, computed, onMounted } from 'vue';
+  import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 
   const reviews = ref([
     {
@@ -28,6 +28,7 @@
   const currentSlide = ref(0);
   const totalSlides = computed(() => reviews.value.length);
   const transitionDuration = 300;
+  const slideInterval = ref(null);
 
   const nextSlide = () => {
     currentSlide.value = (currentSlide.value + 1) % totalSlides.value;
@@ -43,9 +44,20 @@
     transition: `transform ${transitionDuration}ms ease`
   }));
 
+  const startAutoSlide = () => {
+    slideInterval.value = setInterval(nextSlide, 10000);
+  };
+
+  const stopAutoSlide = () => {
+    clearInterval(slideInterval.value);
+  };
+
   onMounted(() => {
-    const interval = setInterval(nextSlide, 10000);
-    return () => clearInterval(interval);
+    startAutoSlide();
+  });
+
+  onBeforeUnmount(() => {
+    stopAutoSlide();
   });
 </script>
 

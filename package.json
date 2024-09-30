@@ -8,6 +8,7 @@
     "globals": "^15.9.0",
     "nodemon": "^3.1.4",
     "prettier": "^3.3.3",
+    "prettier-plugin-vue": "^1.1.6",
     "vitepress": "^1.0.1"
   },
   "scripts": {
@@ -23,7 +24,6 @@
     "aos": "^2.3.4",
     "axios": "^1.7.7",
     "concurrently": "^9.0.1",
-    "markdown-it": "^14.1.0",
     "vuetify": "^3.5.11"
   }
 }

@@ -16,15 +16,16 @@
   });
 
   const linkedinShareUrl = computed(
-    () => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
+    () =>
+      `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
   );
   const twitterShareUrl = computed(
     () =>
-      `https://twitter.com/intent/tweet?text=${encodeURIComponent(props.title)}`
+      `https://twitter.com/intent/tweet?url=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
   );
   const facebookShareUrl = computed(
     () =>
-      `https://www.facebook.com/sharer/sharer.php?text=${encodeURIComponent(props.title)}`
+      `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
   );
 </script>
 

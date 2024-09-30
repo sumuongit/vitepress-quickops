@@ -1,8 +1,8 @@
 <script setup>
   import BaseLayout from '../layout/base-layout.vue';
-  import Header from '../header-book-demo.vue';
+  import Header from '../header-book-a-demo.vue';
   import Footer from '../footer-main.vue';
-  import Demo from '../book-demo/book-demo-information-wrapper.vue';
+  import Demo from '../book-a-demo/book-a-demo-information-wrapper.vue';
 </script>
 
 <template>
