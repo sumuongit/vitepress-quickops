@@ -44,11 +44,11 @@
 </script>
 
 <template>
-  <v-col :cols="isMobile ? 12 : 4" class="d-flex justify-center align-center" style="width: 200px; height: 400px; font:15px" >
+  <v-col :cols="isMobile ? 12 : 4" class="d-flex justify-center align-center" style="width: 200px; font:15px" >
     <div class="d-flex">
       <a :href="`${baseUrl}/blogs/${props.slug}`">
-          <v-card class="d-flex flex-column elevation-0" style="height: 400px;">
-            <v-card-title class="d-flex flex-column ga-5">
+          <v-card :height="470" class="d-flex flex-column elevation-0" >
+            <v-card-title class="d-flex flex-column ga-2">
               <div class="d-flex justify-center align-center">
                 <v-img
                   width="100%"
@@ -65,7 +65,7 @@
                 </span>
               </div>
             </v-card-title>
-            <v-card-text class="d-flex">
+            <v-card-text class="d-flex pb-0">
               <span class="blog-title">{{ props.title }}</span>
             </v-card-text>
           </v-card>
