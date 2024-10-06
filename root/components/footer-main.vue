@@ -268,8 +268,11 @@
   .social-network {
     display: flex;
     gap: 20px;
-    align-items: center;
-  
+    align-items: center;  
+  }
+
+  .social-network a:hover{
+    color: #FFF;
   }
 
   .footer-bottom {
