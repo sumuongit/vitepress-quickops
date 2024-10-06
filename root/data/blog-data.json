@@ -1,9 +1,10 @@
-    [
+
+[
         {
-            "banner": "/images/blog/blog-1.png",
+            "banner": "/images/blog/quickOpsTest.jpg",
             "date": "June 14, 2024",
             "author": "Asim Ibne Ilyus",
-            "title": "The Impact of Technology on the Workplace: How Technology is Changing",
+            "title": "Modernizing Your Application Architecture:A Guide to Cloud-Native Principles ",
             "category": "insights",
             "categoryFull": "Opinions and Insights",
             "slug": "the-impact-of-technology-on-the-workplace"
@@ -12,7 +13,7 @@
             "banner": "/images/blog/blog-2.png",
             "date": "June 24, 2024",
             "author": "Salahuddin Ahmed",
-            "title": "How Technology is Changing",
+            "title": "The Impact of Technology on the Workplace: How Technology is Changing",
             "category": "platform",
             "categoryFull": "The Platform",
             "slug": "how-technology-is-changing"
@@ -33,7 +34,7 @@
             "title": "The Impact of Technology on the Workplace: How Technology is Changing",
             "category": "news",
             "categoryFull": "Highnote News",
-            "slug": "the-impact-of-technology-on-the-workplace"
+            "slug": "how-technology-is-changing"
         },
         {
             "banner": "/images/blog/blog-5.png",

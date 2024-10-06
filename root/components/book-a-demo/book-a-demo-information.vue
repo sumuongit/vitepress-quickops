@@ -14,7 +14,7 @@
   <div class="calendly-inline-widget">
     <iframe
       ref="calendlyIframe"
-      src="https://calendly.com/ideazsabbir/30min?embed_domain=yourdomain.com&embed_type=Inline"
+      src="https://calendly.com/connect-quickops/quickops-book-a-demo?month=2024-10"
       width="100%"
       height="700"
       frameborder="0"
@@ -40,4 +40,5 @@
 
   @media screen and (max-width: 480px) {
   }
+  
 </style>

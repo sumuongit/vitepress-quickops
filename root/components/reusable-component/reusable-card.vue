@@ -10,7 +10,8 @@
     btnTextColor: String,
     btnBgColor: String,
     btnIcon: String,
-    bgColor: String
+    bgColor: String,
+    buttonUrl:String
   });
 </script>
 
@@ -41,7 +42,7 @@
         </div>
       </v-card-text>
       <v-card-actions class="justify-end align-end">
-        <v-btn
+        <v-btn :href="props.buttonUrl"
           :color="btnTextColor"
           :style="{ backgroundColor: props.btnBgColor }"
           ><span style="margin-right: 5px">{{ props.btnText }}</span

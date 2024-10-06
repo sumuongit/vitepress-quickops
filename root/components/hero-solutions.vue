@@ -20,7 +20,7 @@
         </div>
       </div>
       <div class="hero-sub-title" data-aos="fade-up" data-aos-delay="300">
-        Find new efficiencies and cut your cloud bill with all QuickOps plans.
+        Discover how QuickOps can transform your cloud operations with powerful, easy-to-use features.
       </div>
       <div></div>
       <!-- <div class="d-flex" style="margin-top: -100px;">

@@ -12,7 +12,7 @@
     "vitepress": "^1.0.1"
   },
   "scripts": {
-    "root:dev": "vitepress dev root  --host=0.0.0.0 --port=4201",
+    "root:dev": "vitepress dev root  --host=0.0.0.0 --port=4202",
     "root:build": "vitepress build root",
     "root:preview": "vitepress preview root",
     "dev-server": "nodemon server/index.js",

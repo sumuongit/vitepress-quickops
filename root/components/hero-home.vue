@@ -35,7 +35,7 @@
         </div>
       </div>
       <div class="hero-sub-title" data-aos="fade-up" data-aos-delay="300">
-        QuickOps: Your all-in-one solution for reducing software development
+        Your all-in-one solution for reducing software development
         timelines.
       </div>
       <div>

@@ -5,7 +5,7 @@
   //FOR ANNUALLY
   const columnsApplicationAnnually = [
     'Application Infrastructure',
-    'Free Run',
+    'Dev Run',
     'Team',
     'Enterprise'
   ];
@@ -84,7 +84,7 @@
 
   const columnsSecurityAnnually = [
     'Security',
-    'Free Run',
+    'Dev Run',
     'Team',
     'Enterprise'
   ];
@@ -147,7 +147,7 @@
     }
   ];
 
-  const columnsSupportAnnually = ['Support', 'Free Run', 'Team', 'Enterprise'];
+  const columnsSupportAnnually = ['Support', 'Dev Run', 'Team', 'Enterprise'];
   const rowsSupportAnnually = [
     {
       name: 'Service Level Agreement',
@@ -168,7 +168,7 @@
   //FOR MONTHLY
   const columnsApplicationMonthly = [
     'Application Infrastructure',
-    'Free Run',
+    'Dev Run',
     'Team',
     'Enterprise'
   ];
@@ -245,7 +245,7 @@
     }
   ];
 
-  const columnsSecurityMonthly = ['Security', 'Free Run', 'Team', 'Enterprise'];
+  const columnsSecurityMonthly = ['Security', 'Dev Run', 'Team', 'Enterprise'];
   const rowsSecurityMonthly = [
     {
       name: 'Network Policy',
@@ -305,7 +305,7 @@
     }
   ];
 
-  const columnsSupportMonthly = ['Support', 'Free Run', 'Team', 'Enterprise'];
+  const columnsSupportMonthly = ['Support', 'Dev Run', 'Team', 'Enterprise'];
   const rowsSupportMonthly = [
     {
       name: 'Service Level Agreement',

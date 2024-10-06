@@ -88,38 +88,46 @@
           </div>
           <div class="d-flex flex-column ga-2">
             <div class="footer-head-top">Want to talk to us?</div>
-            <div class="footer-head-bottom">connect@quickops.com</div>
+            <div class="footer-head-bottom">connect@quickops.io</div>
           </div>
         </div>
         <div class="footer-body-right">
           <div class="fbr-left">
             <div class="first-column">
-              <div class="social-network">
-                <span>Linkedin</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="10"
-                  height="10"
-                  viewBox="0 0 10 10"
-                  fill="none"
-                >
-                  <path d="M1 9L9 1" stroke="#ECECEC" stroke-width="2" />
-                  <path d="M1 1L9 1L9 9" stroke="#ECECEC" stroke-width="2" />
-                </svg>
-              </div>
-              <div class="social-network">
-                <span>Facebook</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="10"
-                  height="10"
-                  viewBox="0 0 10 10"
-                  fill="none"
-                >
-                  <path d="M1 9L9 1" stroke="#ECECEC" stroke-width="2" />
-                  <path d="M1 1L9 1L9 9" stroke="#ECECEC" stroke-width="2" />
-                </svg>
-              </div>
+
+<div class="social-network">
+<a href="https://www.linkedin.com/company/quickops-cloud" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-flex; align-items: center;">
+  <span>LinkedIn</span>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="10"
+    height="10"
+    viewBox="0 0 10 10"
+    fill="none"
+    style="margin-left: 5px;" 
+  >
+    <path d="M1 9L9 1" stroke="#ECECEC" stroke-width="2" />
+    <path d="M1 1L9 1L9 9" stroke="#ECECEC" stroke-width="2" />
+  </svg>
+</a>
+</div>
+
+<div class="social-network">
+<a href="https://x.com/quickops_io" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-flex; align-items: center;">
+  <span>X</span>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="10"
+    height="10"
+    viewBox="0 0 10 10"
+    fill="none"
+    style="margin-left: 5px;" 
+  >
+    <path d="M1 9L9 1" stroke="#ECECEC" stroke-width="2" />
+    <path d="M1 1L9 1L9 9" stroke="#ECECEC" stroke-width="2" />
+  </svg>
+</a>
+</div>
               <div class="social-network">
                 <span>Instagram</span>
                 <svg
@@ -261,6 +269,7 @@
     display: flex;
     gap: 20px;
     align-items: center;
+  
   }
 
   .footer-bottom {
