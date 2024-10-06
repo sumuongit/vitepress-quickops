@@ -9,6 +9,7 @@
     imagePath.value = newPath;
   };
 
+ 
   const fullTextMulticluster =
     'Effortlessly integrate and set up your cluster with just a few clicks, streamlining your infrastructure onboarding process.';
   const shortTextMulticluster =
@@ -27,6 +28,7 @@
   const isExpandedOneclick = ref(false);
   const isExpandedApplication = ref(false);
 
+
   const toggleTextMulticluster = () => {
     isExpandedMulticluster.value = !isExpandedMulticluster.value;
   };
@@ -36,7 +38,8 @@
   const toggleTextApplication = () => {
     isExpandedApplication.value = !isExpandedApplication.value;
   };
-
+ 
+ 
   const windowWidth = ref(
     typeof window !== 'undefined' ? window.innerWidth : 0
   );
@@ -45,6 +48,7 @@
   const handleResize = () => {
     windowWidth.value = window.innerWidth;
   };
+
 
   onMounted(() => {
     if (typeof window !== 'undefined') {

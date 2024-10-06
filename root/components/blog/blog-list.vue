@@ -48,7 +48,7 @@
   <div class="d-flex flex-column">
     <div class="container">
       <div class="content-body">
-        <div
+        <!-- <div
           class="d-flex flex-column justify-center align-center ga-5"
           data-aos="fade-up"
           data-aos-delay="100"
@@ -69,7 +69,7 @@
             QuickOps offers a comprehensive suite of tools designed to
             streamline your cloud operations.
           </div>
-        </div>
+        </div> -->
         <v-container fluid>
           <v-row>
             <ReusableBlogCard
@@ -92,7 +92,7 @@
             width="15"
             height="14"
             viewBox="0 0 15 14"
-            fill="none"
+            fill="none "
           >
             <path
               d="M7.33273 12.6536C7.27906 12.6314 7.23071 12.5994 7.19046 12.5592L3.10712 8.47585C3.02196 8.39068 2.97881 8.27867 2.97881 8.16667C2.97881 8.05467 3.02137 7.94265 3.10712 7.85748C3.27804 7.68657 3.55514 7.68657 3.72606 7.85748L7.06271 11.1941L7.06271 1.75C7.06271 1.5085 7.25871 1.3125 7.50021 1.3125C7.74171 1.3125 7.93771 1.5085 7.93771 1.75L7.93771 11.1936L11.2744 7.85691C11.4453 7.686 11.7224 7.686 11.8933 7.85691C12.0642 8.02783 12.0642 8.30493 11.8933 8.47585L7.80996 12.5592C7.76971 12.5994 7.72136 12.6314 7.66769 12.6536C7.56036 12.6979 7.44006 12.6979 7.33273 12.6536Z"

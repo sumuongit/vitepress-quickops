@@ -1,28 +1,59 @@
 <script setup>
   import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 
-  const reviews = ref([
-    {
-      companyLogo: '/images/pricing/reviewers/avenue.png',
-      text: '"Our DevOps team productivity skyrocketed after adopting QuickOps. What used to take days now happens in minutes. It\'s like having an extra team without the extra headcount."',
-      photo: '/images/pricing/reviewers/mark-johnson.png',
-      name: 'Mark Johnson',
-      designation: 'Lead DevOps Engineer at DataFlow Systems'
-    },
-    {
-      companyLogo: '/images/pricing/reviewers/avenue.png',
-      text: '"Our Cloud team productivity skyrocketed after adopting QuickOps. What used to take days now happens in minutes. It\'s like having an extra team without the extra headcount."',
-      photo: '/images/pricing/reviewers/mark-johnson.png',
-      name: 'Mark Johnson',
-      designation: 'Lead DevOps Engineer at DataFlow Systems'
-    },
-    {
-      companyLogo: '/images/pricing/reviewers/avenue.png',
-      text: '"Our QuickOps team productivity skyrocketed after adopting QuickOps. What used to take days now happens in minutes. It\'s like having an extra team without the extra headcount."',
-      photo: '/images/pricing/reviewers/mark-johnson.png',
-      name: 'Mark Johnson',
-      designation: 'Lead DevOps Engineer at DataFlow Systems'
-    }
+   const reviews = ref([
+
+  {
+    
+      companyLogo: '/images/pricing/reviewers/pricingreviewlogo.png',
+      text: " QuickOps enabled Ahsan Technologies to reduce cloud costs by 30% in the first quarter, while freeing our team from manual tasks to focus on innovation.",
+      photo: '/images/pricing/reviewers/pricereview.png',
+      name: 'Adel Wahid',
+      designation: 'Director at Ahsan Technologies'
+    
+
+  },
+  {
+    
+    companyLogo: '/images/pricing/reviewers/pricingreviewlogo.png',
+    text: " QuickOps enabled Ahsan Technologies to reduce cloud costs by 30% in the first quarter, while freeing our team from manual tasks to focus on innovation.",
+    photo: '/images/pricing/reviewers/pricereview.png',
+    name: 'Adel Wahid',
+    designation: 'Director at Ahsan Technologies'
+  
+
+},
+{
+    
+    companyLogo: '/images/pricing/reviewers/pricingreviewlogo.png',
+    text: " QuickOps enabled Ahsan Technologies to reduce cloud costs by 30% in the first quarter, while freeing our team from manual tasks to focus on innovation.",
+    photo: '/images/pricing/reviewers/pricereview.png',
+    name: 'Adel Wahid',
+    designation: 'Director at Ahsan Technologies'
+  
+
+}
+    // {
+    //   companyLogo: '/images/pricing/reviewers/avenue.png',
+    //   text: '"Our DevOps team productivity skyrocketed after adopting QuickOps. What used to take days now happens in minutes. It\'s like having an extra team without the extra headcount."',
+    //   photo: '/images/pricing/reviewers/mark-johnson.png',
+    //   name: 'Mark Johnson',
+    //   designation: 'Lead DevOps Engineer at DataFlow Systems'
+    // },
+    // {
+    //   companyLogo: '/images/pricing/reviewers/avenue.png',
+    //   text: '"Our Cloud team productivity skyrocketed after adopting QuickOps. What used to take days now happens in minutes. It\'s like having an extra team without the extra headcount."',
+    //   photo: '/images/pricing/reviewers/mark-johnson.png',
+    //   name: 'Mark Johnson',
+    //   designation: 'Lead DevOps Engineer at DataFlow Systems'
+    // },
+    // {
+    //   companyLogo: '/images/pricing/reviewers/avenue.png',
+    //   text: '"Our QuickOps team productivity skyrocketed after adopting QuickOps. What used to take days now happens in minutes. It\'s like having an extra team without the extra headcount."',
+    //   photo: '/images/pricing/reviewers/mark-johnson.png',
+    //   name: 'Mark Johnson',
+    //   designation: 'Lead DevOps Engineer at DataFlow Systems'
+    // }
   ]);
 
   const currentSlide = ref(0);

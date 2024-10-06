@@ -44,31 +44,31 @@
 </script>
 
 <template>
-  <v-col :cols="isMobile ? 12 : 4" class="d-flex justify-center align-center">
+  <v-col :cols="isMobile ? 12 : 4" class="d-flex justify-center align-center" style="width: 200px; height: 400px; font:15px" >
     <div class="d-flex">
       <a :href="`${baseUrl}/blogs/${props.slug}`">
-        <v-card class="d-flex flex-column elevation-0">
-          <v-card-title class="d-flex flex-column ga-5">
-            <div class="d-flex justify-center align-center">
-              <v-img
-                width="100%"
-                :src="props.banner"
-                aspect-ratio="16/9"
-                cover
-              ></v-img>
-            </div>
-            <div class="d-flex ga-1 date-author">
-              <span>{{ props.date }}</span>
-              <span>-</span>
-              <span>
-                {{ props.author }}
-              </span>
-            </div>
-          </v-card-title>
-          <v-card-text class="d-flex">
-            <span class="blog-title">{{ props.title }}</span>
-          </v-card-text>
-        </v-card>
+          <v-card class="d-flex flex-column elevation-0" style="height: 400px;">
+            <v-card-title class="d-flex flex-column ga-5">
+              <div class="d-flex justify-center align-center">
+                <v-img
+                  width="100%"
+                  :src="props.banner"
+                  aspect-ratio="16/9"
+                  cover
+                ></v-img>
+              </div>
+              <div class="d-flex ga-1 date-author">
+                <span>{{ props.date }}</span>
+                <span>-</span>
+                <span>
+                  {{ props.author }}
+                </span>
+              </div>
+            </v-card-title>
+            <v-card-text class="d-flex">
+              <span class="blog-title">{{ props.title }}</span>
+            </v-card-text>
+          </v-card>
       </a>
     </div>
   </v-col>
