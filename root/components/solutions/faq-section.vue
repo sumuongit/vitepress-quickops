@@ -49,9 +49,17 @@
             What would you like to know about QuickOps?
           </div>
           <div>
-
+                  
+            <v-btn density="default" href ="/contact-us" class="elevation-0 talk-to-expert-btn">
+              <span style="margin-right: 5px">Talk to an Expert</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="14" viewBox="0 0 15 14" fill="none">
+                <path
+                  d="M13.1536 7.16751C13.1314 7.22118 13.0994 7.26954 13.0592 7.30979L8.97585 11.3931C8.89068 11.4783 8.77867 11.5214 8.66667 11.5214C8.55467 11.5214 8.44265 11.4789 8.35748 11.3931C8.18657 11.2222 8.18657 10.9451 8.35748 10.7742L11.6941 7.43753H2.25C2.0085 7.43753 1.8125 7.24153 1.8125 7.00003C1.8125 6.75853 2.0085 6.56253 2.25 6.56253H11.6936L8.35691 3.22588C8.186 3.05497 8.186 2.77786 8.35691 2.60695C8.52783 2.43603 8.80493 2.43603 8.97585 2.60695L13.0592 6.69028C13.0994 6.73053 13.1314 6.77889 13.1536 6.83255C13.1979 6.93989 13.1979 7.06018 13.1536 7.16751Z"
+                  fill="black" />
+              </svg>
+            </v-btn>
         
-                <v-btn
+                <!-- <v-btn
                  density="default"
                   href="http://172.17.18.33:4202/contact-us.html"
                  class="elevation-0 talk-to-expert-btn"
@@ -69,7 +77,7 @@
                   fill="black"
                 />
                   </svg>
-                </v-btn>
+                </v-btn> -->
              
             <!-- <v-btn density="default" class="elevation-0 talk-to-expert-btn">
               <span style="margin-right: 5px">Talk to an Expert</span>
@@ -156,7 +164,12 @@
     font-weight: 500;
     line-height: 24px;
     letter-spacing: -0.16px;
+    text-decoration: none;
   }
+
+  .talk-to-expert-btn:hover {
+  color: #000;
+}
 
   .flex-1-1 {
     flex: 1 1 !important;

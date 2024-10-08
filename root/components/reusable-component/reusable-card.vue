@@ -116,6 +116,7 @@ text-edge: cap; */
     letter-spacing: -0.72px;
     border: 1px solid var(--Black, #000);
     text-transform: unset;
+    text-decoration: none;
   }
 
   /* Adjust size for a 1280px screen */

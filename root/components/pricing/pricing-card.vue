@@ -74,20 +74,7 @@ const cardsMonthly = [
       window.location.href = '../book-a-demo/book-a-demo-information-wrapper.vue';  // Redirect to the "Book a Demo" page
     }
   },
-  // {
-  //   title: 'Dev Run',
-  //   subtitle:
-  //     'Experience QuickOps firsthand—designed to give you a seamless, hands-on feel of the platform.',
-  //   content1: 'Get Started',
-  //   content2: '',
-  //   content1Color: '#000000',
-  //   color: '#000000',
-  //   btnText: 'Get Started',
-  //   btnTextColor: '#000000',
-  //   btnBgColor: '#FFFFFF',
-  //   btnIcon: '../images/pricing/arrow-up-right-black.png',
-  //   bgColor: '#FFFFFF'
-  // },
+  
 
   {
     title: 'Team Plan',
@@ -104,20 +91,7 @@ const cardsMonthly = [
     btnIcon: '../images/pricing/arrow-up-right-white.png',
     bgColor: '#111A4A'
   },
-  // {
-  //   title: 'Team Plan',
-  //   subtitle:
-  //     'A dedicated option for a small group (up to 6 users) to experience QuickOps.',
-  //   content1: 'Get Started',
-  //   content2: '',
-  //   content1Color: '#FFFFFF',
-  //   color: '#FFFFFF',
-  //   btnText: 'Get Started',
-  //   btnTextColor: '#FFFFFF',
-  //   btnBgColor: '#FC6200',
-  //   btnIcon: '../images/pricing/arrow-up-right-white.png',
-  //   bgColor: '#111A4A'
-  // },
+
 
   {
     title: 'Enterprise Plan',
@@ -133,19 +107,7 @@ const cardsMonthly = [
     btnIcon: '../images/pricing/arrow-up-right-black.png',
     bgColor: '#FFFFFF'
   }
-  // {
-  //   title: 'Enterprise Plan',
-  //   subtitle: 'Full-stack solution for all your DevOps automation needs.',
-  //   content1: "Let's\n Talk",
-  //   content2: '',
-  //   content1Color: '#FC6200',
-  //   color: '#000000',
-  //   btnText: 'Talk to Sales',
-  //   btnTextColor: '#000000',
-  //   btnBgColor: '#FFFFFF',
-  //   btnIcon: '../images/pricing/arrow-up-right-black.png',
-  //   bgColor: '#FFFFFF'
-  // }
+  
 ];
 
 const props = defineProps({
@@ -170,10 +132,12 @@ const selectedCards = computed(() => {
 </template>
 
 <style scoped>
+
 .container {
   display: flex;
   justify-content: center;
   /* background: linear-gradient(180deg, #FFF 0%, #EDF2F6 100%); */
+ 
 }
 
 .content-body {
@@ -181,6 +145,7 @@ const selectedCards = computed(() => {
   /* width: 80%; */
   /* padding: 0 0 50px 0; */
   gap: 70px;
+
 }
 
 /* Adjust size for a 1280px screen */

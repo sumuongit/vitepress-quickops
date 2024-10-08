@@ -29,6 +29,7 @@
     windowWidth.value = window.innerWidth;
   };
 
+
   onMounted(() => {
     if (typeof window !== 'undefined') {
       windowWidth.value = window.innerWidth;
@@ -41,15 +42,27 @@
       window.removeEventListener('resize', handleResize);
     }
   });
+
+  const minimizetitle=(title,maxlength) =>{
+              if (title.length>maxlength)  {
+                return title.slice(0,maxlength)+"...";
+              }
+              return title;
+
+  };
+
+
 </script>
 
 <template>
-  <v-col :cols="isMobile ? 12 : 4" class="d-flex justify-center align-center" style="width: 200px; font:15px" >
+   <v-col :cols="isMobile ? 12 : 4" class="d-flex justify-center align-center" style="width: 200px; font:15px" >
     <div class="d-flex">
       <a :href="`${baseUrl}/blogs/${props.slug}`">
-          <v-card :height="470" class="d-flex flex-column elevation-0" >
+          <v-card class="d-flex flex-column elevation-0" >
             <v-card-title class="d-flex flex-column ga-2">
               <div class="d-flex justify-center align-center">
+
+
                 <v-img
                   width="100%"
                   :src="props.banner"
@@ -66,14 +79,13 @@
               </div>
             </v-card-title>
             <v-card-text class="d-flex pb-0">
-              <span class="blog-title">{{ props.title }}</span>
+              <span class="blog-title">{{ minimizetitle(props.title,58)}}</span>
             </v-card-text>
           </v-card>
       </a>
     </div>
   </v-col>
 </template>
-
 <style scoped>
   .v-card {
     background: transparent;
