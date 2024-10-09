@@ -16,6 +16,11 @@
     <template v-slot:footer>
       <Footer></Footer>
     </template>
+
+<template>
+  
+</template>
+
   </BaseLayout>
 </template>
 
