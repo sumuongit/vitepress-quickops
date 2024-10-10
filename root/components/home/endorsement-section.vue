@@ -66,7 +66,7 @@
 </script>
 
 <template>
-  <div class="d-flex flex-column">
+  <div class="d-flex flex-column" style="background-color: #FFF;">
     <div class="d-flex justify-center" style="padding-top: 50px">
       <div class="d-flex wrapper" data-aos="fade-up" data-aos-delay="100">
         <div

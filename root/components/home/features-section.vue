@@ -1,75 +1,75 @@
 <script setup>
-  import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
-  const features = ref([
-    {
-      title: 'Cost Optimization',
-      imgSrc: '/images/cost-optimization.png',
-      content:
-        'Cut your cloud spending by up to 30% with QuickOps intelligent resource management and usage insights.'
-    },
-    {
-      title: 'End to end Monitoring',
-      imgSrc: '/images/end-to-end-monitoring.png',
-      content:
-        'Track your resource usage, network traffic, and system health—our monitoring got your back!'
-    },
-    {
-      title: 'Integrated CI/CD',
-      imgSrc: '/images/integrated-ci-cd.png',
-      content:
-        'Enhance efficiency and reduce downtime with CI/CD’s automated integration and deployment.'
-    },
-    {
-      title: 'Database Management',
-      imgSrc: '/images/database-management.png',
-      content:
-        'Take charge of your database with QuickOps powerful management tools— deploy, backup, and monitor your data like a pro!'
-    },
-    {
-      title: 'Dynamic Staging',
-      imgSrc: '/images/dynamic-staging.png',
-      content:
-        'Elevate your project management with QuickOps dynamic staging—create, organize, and monitor your stages with ease and flair!'
-    },
-    {
-      title: 'Integrated AI',
-      imgSrc: '/images/integrated-ai.png',
-      content:
-        'Dive into instant, friendly help right from the chat window, and get all your QuickOps questions answered with a smile!'
-    }
-  ]);
+const features = ref([
+  {
+    title: 'Cost Optimization',
+    imgSrc: '/images/cost-optimization.png',
+    content:
+      'Cut your cloud spending by up to 30% with QuickOps intelligent resource management and usage insights.'
+  },
+  {
+    title: 'End to end Monitoring',
+    imgSrc: '/images/end-to-end-monitoring.png',
+    content:
+      'Track your resource usage, network traffic, and system health—our monitoring got your back!'
+  },
+  {
+    title: 'Integrated CI/CD',
+    imgSrc: '/images/integrated-ci-cd.png',
+    content:
+      'Enhance efficiency and reduce downtime with CI/CD’s automated integration and deployment.'
+  },
+  {
+    title: 'Database Management',
+    imgSrc: '/images/database-management.png',
+    content:
+      'Take charge of your database with QuickOps powerful management tools— deploy, backup, and monitor your data like a pro!'
+  },
+  {
+    title: 'Dynamic Staging',
+    imgSrc: '/images/dynamic-staging.png',
+    content:
+      'Elevate your project management with QuickOps dynamic staging—create, organize, and monitor your stages with ease and flair!'
+  },
+  {
+    title: 'Integrated AI',
+    imgSrc: '/images/integrated-ai.png',
+    content:
+      'Dive into instant, friendly help right from the chat window, and get all your QuickOps questions answered with a smile!'
+  }
+]);
 
-  const expandedIndex = ref(0);
-  const imagePath = ref('/images/cost-optimization.png');
+const expandedIndex = ref(0);
+const imagePath = ref('/images/cost-optimization.png');
 
-  const toggleExpand = (index, newPath) => {
-    imagePath.value = newPath;
-    expandedIndex.value = expandedIndex.value === index ? null : index;
-  };
+const toggleExpand = (index, newPath) => {
+  imagePath.value = newPath;
+  expandedIndex.value = expandedIndex.value === index ? null : index;
+};
 
-  const windowWidth = ref(
-    typeof window !== 'undefined' ? window.innerWidth : 0
-  );
-  const isMobile = computed(() => windowWidth.value < 768);
+const windowWidth = ref(
+  typeof window !== 'undefined' ? window.innerWidth : 0
+);
+const isMobile = computed(() => windowWidth.value < 768);
 
-  // Watch for window resize using a reactive windowWidth
-  const handleResize = () => {
+// Watch for window resize using a reactive windowWidth
+const handleResize = () => {
+  windowWidth.value = window.innerWidth;
+};
+
+onMounted(() => {
+  if (typeof window !== 'undefined') {
     windowWidth.value = window.innerWidth;
-  };
+    window.addEventListener('resize', handleResize);
+  }
+});
 
-  onMounted(() => {
-    if (typeof window !== 'undefined') {
-      windowWidth.value = window.innerWidth;
-      window.addEventListener('resize', handleResize);
-    }
-  });
-
-  onUnmounted(() => {
-    if (typeof window !== 'undefined') {
-      window.removeEventListener('resize', handleResize);
-    }
-  });
+onUnmounted(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('resize', handleResize);
+  }
+});
 </script>
 
 <template>
@@ -90,9 +90,9 @@
               <div v-for="(feature, index) in features" :key="index" class="feature-item"
                 @click="toggleExpand(index, feature.imgSrc)">
                 <p :class="{
-                    'inactive-feature pb-7': expandedIndex != index,
-                    'active-feature pb-7': expandedIndex === index
-                  }">
+                  'inactive-feature pb-7': expandedIndex != index,
+                  'active-feature pb-7': expandedIndex === index
+                }">
                   {{ feature.title }}
                 </p>
                 <div v-if="expandedIndex === index" class="feature-content">
@@ -148,9 +148,7 @@
               environment, ensuring compatibility and flexibility.
             </div>
 
-
             <div class="d-flex ga-5 demo-talk-btn">
-            
               <v-btn density="default" href="/book-a-demo" class="elevation-0 demo-btn">
                 <span style="margin-right: 5px">Book a Demo</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="14" viewBox="0 0 15 14" fill="none">
@@ -159,8 +157,6 @@
                     fill="white" />
                 </svg>
               </v-btn>
-            
-              
 
               <div>
                 <v-btn density="default" href="/contact-us" class="elevation-0 talk-to-expert-btn">
@@ -172,15 +168,7 @@
                   </svg>
                 </v-btn>
               </div>
-
-
-</div>
-              
-
-
-
-
-         
+            </div>
           </div>
         </div>
       </div>
@@ -189,181 +177,179 @@
 </template>
 
 <style scoped>
-  .container {
-    display: flex;
-    justify-content: center;
-    background: linear-gradient(180deg, #fff 0%, #edf2f6 100%);
-  }
+.container {
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(180deg, #fff 0%, #edf2f6 100%);
+}
 
-  .content-body {
-    display: flex;
-    flex-direction: column;
-    /* align-items: center; */
-    width: 80%;
-    gap: 100px;
-    padding: 50px 0 100px 0;
-  }
+.content-body {
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  width: 80%;
+  gap: 100px;
+  padding: 50px 0 100px 0;
+}
 
-  .about-left-content {
-    color: #000;
-    font-family: Tobias;
-    font-size: 80px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: 100%;
+.about-left-content {
+  color: #000;
+  font-family: Tobias;
+  font-size: 80px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
 
-    /* flex-direction: column;
+  /* flex-direction: column;
     flex: 1; */
-  }
+}
 
-  .about-left-content-title {
-    color: #000;
-    font-family: Inter;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: normal;
-    text-transform: uppercase;
-  }
+.about-left-content-title {
+  color: #000;
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+}
 
-  .about-right-content {
-    color: #000;
-    font-family: Inter;
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 155%;
-    flex: 1;
-  }
+.about-right-content {
+  color: #000;
+  font-family: Inter;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%;
+  flex: 1;
+}
 
-  .little-bar {
-    width: 10px;
-    height: 16px;
-    border-radius: 1px;
-    background: var(
-      --gradiant,
-      linear-gradient(180deg, #fc6200 0%, #d24121 100%)
-    );
-  }
+.little-bar {
+  width: 10px;
+  height: 16px;
+  border-radius: 1px;
+  background: var(--gradiant,
+      linear-gradient(180deg, #fc6200 0%, #d24121 100%));
+}
 
-  .features {
-    color: var(--Black, #000);
-    font-family: 'General Sans';
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-  }
+.features {
+  color: var(--Black, #000);
+  font-family: 'General Sans';
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
 
-  .simplified-developer {
-    color: #000009;
-    font-family: 'General Sans';
-    font-size: 36px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-  }
+.simplified-developer {
+  color: #000009;
+  font-family: 'General Sans';
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
 
-  .feature-item {
-    color: var(--Black, #000);
-    font-family: 'General Sans';
-    font-size: 30px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 32px;
-    border-bottom: 1px solid #d0d0d0;
-    cursor: pointer;
-    flex: 1 1 auto;
-  }
+.feature-item {
+  color: var(--Black, #000);
+  font-family: 'General Sans';
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 32px;
+  border-bottom: 1px solid #d0d0d0;
+  cursor: pointer;
+  flex: 1 1 auto;
+}
 
-  .inactive-feature:hover {
-    background: linear-gradient(90deg, #000 0.75%, #fc6200 27.7%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+.inactive-feature:hover {
+  background: linear-gradient(90deg, #000 0.75%, #fc6200 27.7%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-  .active-feature {
-    font-family: 'General Sans';
-    font-size: 30px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 32px;
-    background: linear-gradient(90deg, #000 0.75%, #fc6200 27.7%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+.active-feature {
+  font-family: 'General Sans';
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 32px;
+  background: linear-gradient(90deg, #000 0.75%, #fc6200 27.7%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-  .feature-content {
-    color: var(--Black, #000);
-    font-family: 'General Sans';
-    font-size: 22px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 40px;
-    border-bottom: 1px solid #000;
-  }
+.feature-content {
+  color: var(--Black, #000);
+  font-family: 'General Sans';
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 40px;
+  border-bottom: 1px solid #000;
+}
 
-  .cloud-native-environment {
-    /* height: 550px; */
-    border-radius: 15px;
-    border: 2px solid #eaedf0;
-    background: #fff;
-  }
+.cloud-native-environment {
+  /* height: 550px; */
+  border-radius: 15px;
+  border: 2px solid #eaedf0;
+  background: #fff;
+}
 
-  .cloud-native-icon-container {
-    border-radius: 10px;
-    border: 1px solid #dfe3ee;
-    box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
-  }
+.cloud-native-icon-container {
+  border-radius: 10px;
+  border: 1px solid #dfe3ee;
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
+}
 
-  .cloud-icon-bg {
-    background: url('/images/feature-inner-bg.png');
-    background-size: auto;
-    background-position: -30% 50%;
-    background-repeat: no-repeat;
-    /* box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25); */
-    padding: 5rem 5rem 5rem 5rem;
-  }
+.cloud-icon-bg {
+  background: url('/images/feature-inner-bg.png');
+  background-size: auto;
+  background-position: -30% 50%;
+  background-repeat: no-repeat;
+  /* box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25); */
+  padding: 5rem 5rem 5rem 5rem;
+}
 
-  .cloud-native-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 105px;
-    height: 96px;
-    border-radius: 8px;
-    border: 1px solid #eceff3;
-    background: #fff;
-  }
+.cloud-native-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 105px;
+  height: 96px;
+  border-radius: 8px;
+  border: 1px solid #eceff3;
+  background: #fff;
+}
 
-  .cloud-native-env-title {
-    color: var(--Black, #000);
-    font-family: 'General Sans';
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-  }
+.cloud-native-env-title {
+  color: var(--Black, #000);
+  font-family: 'General Sans';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
 
-  .compatible-with {
-    color: #000009;
-    font-family: 'General Sans';
-    font-size: 36px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-  }
+.compatible-with {
+  color: #000009;
+  font-family: 'General Sans';
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
 
-  .quick-ops {
-    color: #3f3e3e;
-    font-family: Inter;
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 35px;
-  }
+.quick-ops {
+  color: #3f3e3e;
+  font-family: Inter;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 35px;
+}
 
 .demo-btn {
   width: 197px;
@@ -379,146 +365,145 @@
   background: #fc6200;
   text-transform: unset !important;
   text-decoration: none;
-  }
+}
 
-  .demo-btn:hover {
-    color: #fff;
-  }
+.demo-btn:hover {
+  color: #fff;
+}
 
-  .talk-to-expert-btn {
-    width: 197px;
-    height: 52px;
-    color: #000;
-    border-radius: 6px;
-    border: 1px solid #dce4ed;
-    background: #fff;
-    text-transform: unset !important;
-    font-family: 'General Sans';
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 24px;
-    letter-spacing: -0.16px;
-    text-decoration: none;
-   
-  }
-  .talk-to-expert-btn:hover {
+.talk-to-expert-btn {
+  width: 197px;
+  height: 52px;
+  color: #000;
+  border-radius: 6px;
+  border: 1px solid #dce4ed;
+  background: #fff;
+  text-transform: unset !important;
+  font-family: 'General Sans';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.16px;
+  text-decoration: none;
+
+}
+
+.talk-to-expert-btn:hover {
   color: #000;
 }
 
-  
- 
-  .cloud-native-environment-container {
-    background-color: #fff;
-    border-radius: 15px;
+.cloud-native-environment-container {
+  background-color: #fff;
+  border-radius: 15px;
+}
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+  .content-body {
+    padding: 0 0 100px 0;
   }
 
-  /* Adjust size for a 1280px screen */
-  @media screen and (max-width: 1280px) {
-    .content-body {
-      padding: 0 0 100px 0;
-    }
-
-    .cloud-native-icon-container .horizontal-gap {
-      gap: 30px !important;
-    }
-
-    .cloud-native-content {
-      gap: 15px !important;
-    }
-
-    .compatible-with {
-      font-size: 34px;
-    }
-
-    .cloud-icon-bg {
-      background-position: -200% 50%;
-    }
+  .cloud-native-icon-container .horizontal-gap {
+    gap: 30px !important;
   }
 
-  /* Further adjustments for smaller screens */
-  @media screen and (max-width: 768px) {
-    .content-body {
-      width: 90%;
-      padding: 0 0 100px 0;
-    }
-
-    .cloud-native-environment {
-      flex-direction: column;
-      height: 100%;
-      padding: 40px 0 40px 0 !important;
-      gap: 64px;
-    }
-
-    .demo-talk-btn {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .demo-talk-btn button {
-      width: 197px;
-    }
-
-    .cloud-native-content {
-      width: 90% !important;
-      gap: 35px !important;
-    }
-
-    .cloud-native-icon-container {
-      width: 90% !important;
-    }
-
-    .cloud-native-icon-container-parent {
-      width: 100%;
-      justify-content: center;
-    }
-
-    .cloud-native-icon-container svg {
-      width: 80px;
-      height: 80px;
-    }
-
-    .cloud-native-icon-container .cloud-native-icon {
-      width: 80px;
-      height: 80px;
-    }
-
-    .cloud-native-icon-container .horizontal-gap {
-      gap: 50px !important;
-    }
-
-    .feature-container {
-      width: 100% !important;
-    }
-
-    .simplified-developer {
-      width: 100% !important;
-    }
-
-    .feature-list {
-      width: 100% !important;
-    }
-
-    .cloud-icon-bg {
-      background-position: 50% -100% !important;
-    }
-
-    .feature-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+  .cloud-native-content {
+    gap: 15px !important;
   }
 
-  @media screen and (max-width: 480px) {
-    .cloud-native-environment {
-      flex-direction: column;
-      height: 100%;
-      /* padding: 0 32px 0 32px !important; */
-    }
+  .compatible-with {
+    font-size: 34px;
+  }
 
-    /* .cloud-native-icon-container {
+  .cloud-icon-bg {
+    background-position: -200% 50%;
+  }
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+  .content-body {
+    width: 90%;
+    padding: 0 0 100px 0;
+  }
+
+  .cloud-native-environment {
+    flex-direction: column;
+    height: 100%;
+    padding: 40px 0 40px 0 !important;
+    gap: 64px;
+  }
+
+  .demo-talk-btn {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .demo-talk-btn button {
+    width: 197px;
+  }
+
+  .cloud-native-content {
+    width: 90% !important;
+    gap: 35px !important;
+  }
+
+  .cloud-native-icon-container {
+    width: 90% !important;
+  }
+
+  .cloud-native-icon-container-parent {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cloud-native-icon-container svg {
+    width: 80px;
+    height: 80px;
+  }
+
+  .cloud-native-icon-container .cloud-native-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .cloud-native-icon-container .horizontal-gap {
+    gap: 50px !important;
+  }
+
+  .feature-container {
+    width: 100% !important;
+  }
+
+  .simplified-developer {
+    width: 100% !important;
+  }
+
+  .feature-list {
+    width: 100% !important;
+  }
+
+  .cloud-icon-bg {
+    background-position: 50% -100% !important;
+  }
+
+  .feature-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .cloud-native-environment {
+    flex-direction: column;
+    height: 100%;
+    /* padding: 0 32px 0 32px !important; */
+  }
+
+  /* .cloud-native-icon-container {
         width: 100% !important;
     } */
-  }
+}
 </style>

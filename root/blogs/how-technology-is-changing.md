@@ -29,7 +29,7 @@ onMounted(() => {
 </script>
 
 <div v-if="foundBlog">
-<BlogDetailLayout class="wrapper">
+<BlogDetailLayout>
   <template v-slot:topBar>
     <BlogDetailTopBar :title="foundBlog.title" :categoryFull="foundBlog.categoryFull"></BlogDetailTopBar>
   </template>

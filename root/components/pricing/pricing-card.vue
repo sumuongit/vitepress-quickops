@@ -12,7 +12,7 @@ const cardsAnnually = [
     color: '#000000',
     btnText: 'Get Started',
     btnTextColor: '#000000',
-    url:'/book-a-demo',
+    url: '/book-a-demo',
     btnBgColor: '#FFFFFF',
     btnIcon: '../images/pricing/arrow-up-right-black.png',
     bgColor: '#FFFFFF',
@@ -30,7 +30,7 @@ const cardsAnnually = [
     content2: '',
     content1Color: '#FFFFFF',
     color: '#FFFFFF',
-    url:'/book-a-demo',
+    url: '/book-a-demo',
     btnText: 'Get Started',
     btnTextColor: '#FFFFFF',
     btnBgColor: '#FC6200',
@@ -47,15 +47,14 @@ const cardsAnnually = [
     btnText: 'Talk to Sales',
     btnTextColor: '#000000',
     btnBgColor: '#FFFFFF',
-    url:'/book-a-demo',
+    url: '/book-a-demo',
     btnIcon: '../images/pricing/arrow-up-right-black.png',
     bgColor: '#FFFFFF'
   }
 ];
 
 const cardsMonthly = [
-
-{
+  {
     title: 'Dev Run',
     subtitle: 'Experience QuickOps firsthand—designed to give you a seamless, hands-on feel of the platform.',
     content1: 'Get Started',
@@ -64,7 +63,7 @@ const cardsMonthly = [
     color: '#000000',
     btnText: 'Get Started',
     btnTextColor: '#000000',
-    url:'/book-a-demo',
+    url: '/book-a-demo',
     btnBgColor: '#FFFFFF',
     btnIcon: '../images/pricing/arrow-up-right-black.png',
     bgColor: '#FFFFFF',
@@ -74,7 +73,6 @@ const cardsMonthly = [
       window.location.href = '../book-a-demo/book-a-demo-information-wrapper.vue';  // Redirect to the "Book a Demo" page
     }
   },
-  
 
   {
     title: 'Team Plan',
@@ -84,14 +82,13 @@ const cardsMonthly = [
     content2: '',
     content1Color: '#FFFFFF',
     color: '#FFFFFF',
-    url:'/book-a-demo',
+    url: '/book-a-demo',
     btnText: 'Get Started',
     btnTextColor: '#FFFFFF',
     btnBgColor: '#FC6200',
     btnIcon: '../images/pricing/arrow-up-right-white.png',
     bgColor: '#111A4A'
   },
-
 
   {
     title: 'Enterprise Plan',
@@ -103,11 +100,10 @@ const cardsMonthly = [
     btnText: 'Talk to Sales',
     btnTextColor: '#000000',
     btnBgColor: '#FFFFFF',
-    url:'/book-a-demo',
+    url: '/book-a-demo',
     btnIcon: '../images/pricing/arrow-up-right-black.png',
     bgColor: '#FFFFFF'
   }
-  
 ];
 
 const props = defineProps({
@@ -132,12 +128,11 @@ const selectedCards = computed(() => {
 </template>
 
 <style scoped>
-
 .container {
   display: flex;
   justify-content: center;
   /* background: linear-gradient(180deg, #FFF 0%, #EDF2F6 100%); */
- 
+
 }
 
 .content-body {

@@ -38,7 +38,7 @@ onMounted(() => {
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4C56NSB" height="0" width="0"
       style="display:none;visibility:hidden"></iframe></noscript>
 
-  <div class="layout">
+  <div class="layout" style="background-color: #FFF">
     <header>
       <slot name="header"></slot>
     </header>

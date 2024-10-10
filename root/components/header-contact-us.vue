@@ -4,19 +4,13 @@
 </script>
 
 <template>
-  <div class="wrapper">
     <div class="banner">
       <NavBar></NavBar>
       <HeroCotactUs></HeroCotactUs>
     </div>
-  </div>
 </template>
 
 <style scoped>
-  .wrapper {
-    background-color: #fff;
-  }
-
   .banner {
     /* display: flex;
     flex-direction: column;

@@ -5,7 +5,7 @@
 </script>
 
 <template>
-  <BaseLayout class="wrapper">
+  <BaseLayout>
     <template v-slot:header>
       <Header></Header>
     </template>
@@ -15,8 +15,5 @@
   </BaseLayout>
 </template>
 
-<style scoped>
-  .wrapper {
-    background-color: #fff;
-  }
+<style scoped>  
 </style>

@@ -55,7 +55,7 @@
 </script>
 
 <template>
-  <BlogDetailLayout class="wrapper">
+  <BlogDetailLayout>
     <template v-slot:topBar>
       <BlogDetailTopBar :title="title" :category="category"></BlogDetailTopBar>
     </template>
@@ -77,7 +77,5 @@
 </template>
 
 <style scoped>
-  .wrapper {
-    background-color: #fff;
-  }
+
 </style>
