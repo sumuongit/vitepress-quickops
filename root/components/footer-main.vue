@@ -239,7 +239,7 @@
     display: inline-flex;
     gap: 20px;
     align-items: center;
-    font:#FFF;
+    color:#FFF;
     
   }
 
