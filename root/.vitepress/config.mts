@@ -12,10 +12,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-P4C56NSB');`
     ],
+    
+    ['meta', { name: 'google-site-verification', content: 'ILZaMCb8F__zBjmw45-GHAGKPuUkeYKbHVOLmf-mQtM' }],
+
     ['link', { rel: 'icon', href: '/favicon.ico' }],
+    
     // For PNG favicon
     //['link', { rel: 'icon', type: 'image/png', href: '/images/favicon.png', sizes: '105x96' }]
   ],
+  
   themeConfig: {
    
   },

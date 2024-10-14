@@ -144,8 +144,9 @@
         v-if="isMdAndUp"
       >
         <!-- <v-btn flat class="login-btn">Login</v-btn> -->
-        <v-btn flat href="/book-a-demo" class="elevation-0 sign-up-btn">
-          <span style="margin-right: 5px">Book a Demo</span>
+        <v-btn flat href="/contact-us" class="elevation-0 sign-up-btn">
+          <!-- <span style="margin-right: 5px">Book a Demo</span> -->
+          <span style="margin-right: 5px">Get Started</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="14"
@@ -175,8 +176,8 @@
       />
       <v-divider></v-divider>
       <!-- <v-btn flat class="login-btn">Login</v-btn> -->
-      <v-btn flat href="/book-a-demo" class="sign-up-btn">
-        <span style="margin-right: 5px">Book a Demo</span>
+      <v-btn flat href="/contact-us" class="sign-up-btn">
+        <span style="margin-right: 5px">Get sssssssssStarted</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="14"

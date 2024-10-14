@@ -73,10 +73,10 @@
     <div class="d-flex">
       <v-btn
         density="default"
-        href="/book-a-demo"
+        href="/contact-us"
         class="elevation-0 book-a-demo-btn"
       >
-        <span style="margin-right: 5px">Book a Demo</span>
+        <span style="margin-right: 5px">Get Started</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="14"

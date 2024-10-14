@@ -114,7 +114,8 @@
           </div>
           <div class="fbr-right">
             <div class="second-column">
-              <div @click="navigateToGetADemo">Get a Demo</div>
+              <!-- <div @click="navigateToGetADemo">Get Started</div> -->
+              <div @click="navigateToContactUs">Get Started</div>
               <div @click="navigateToSolutions">Solutions</div>
               <div @click="navigateToPricing">Pricing</div>
             </div>
