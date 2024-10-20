@@ -177,7 +177,7 @@
       <v-divider></v-divider>
       <!-- <v-btn flat class="login-btn">Login</v-btn> -->
       <v-btn flat href="/contact-us" class="sign-up-btn">
-        <span style="margin-right: 5px">Get sssssssssStarted</span>
+        <span style="margin-right: 5px">Get Started</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="14"
