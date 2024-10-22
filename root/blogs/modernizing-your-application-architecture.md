@@ -2,11 +2,11 @@
 layout: home
 navbar: false
 
-title: "The Impact of Technology on the Workplace: How Technology is Changing"
+title: "Modernizing Your Application Architecture: A Guide to Cloud-Native Principles"
 description: ""
-ogTitle: "The Impact of Technology on the Workplace: How Technology is Changing "
+ogTitle: "Modernizing Your Application Architecture: A Guide to Cloud-Native Principles"
 ogDescription: ""
-ogImage: "http://172.17.18.5:4201/images/blog/blog-1.png"
+ogImage: "/images/blog/quickOpsTest.jpg"
 ---
 
 <script setup>
