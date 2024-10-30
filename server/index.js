@@ -38,9 +38,9 @@ app.use(express.static(path.join(__dirname, 'public/dist')));
 
 // Call API
 app.post('/api/send-email', async (req, res) => {
-    const { firstName, lastName, email, phoneNumber, message } = req.body;
+    const { name, designation, email, phoneNumber, message, companyName, industryName } = req.body;
     try {
-        const sent = await sendEmail({ firstName, lastName, email, phoneNumber, message });
+        const sent = await sendEmail({ name, designation, email, phoneNumber, message, companyName, industryName });
 
         if (sent.error) {
             return res.status(500).json({ error: 'Error sending email' });

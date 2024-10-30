@@ -20,11 +20,15 @@ module.exports = async (emailObj) => {
             from: process.env.EMAIL_FROM,
             to: process.env.EMAIL_TO,
             host: process.env.SMTP_HOST,
-            subject: `QuickOps Query: from ${emailObj.firstName} ${emailObj.lastName}`,
+            subject: `QuickOps Query: from ${emailObj.name}`,
             html: `
                 <div>
                     Name:
-                    <strong>${emailObj.firstName} ${emailObj.lastName}</strong>
+                    <strong>${emailObj.name}</strong>
+                </div>
+                 <div>
+                    Designation:
+                    <strong>${emailObj.designation}</strong>
                 </div>
                 <div>
                     email:
@@ -37,6 +41,14 @@ module.exports = async (emailObj) => {
                 <div>
                     Message:
                     <p>${emailObj.message}</p>
+                </div>
+                 <div>
+                    Company Name:
+                    <p>${emailObj.companyName}</p>
+                </div>
+                 <div>
+                    Industry Name:
+                    <p>${emailObj.industryName}</p>
                 </div>
             `,
         };
