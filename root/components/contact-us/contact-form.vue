@@ -99,7 +99,7 @@
       <v-form>
         <div class="d-flex flex-column gap-4">
           <div class="d-flex justify-space-between">
-            <div class="d-flex flex-column w-45">
+            <div class="d-flex flex-column w-45">{{ baseUrl }}
               <v-text-field
                 variant="underlined"
                 v-model="formData.firstName"
