@@ -46,7 +46,7 @@
           class="elevation-0 hero-btn"
         >
           <!-- <span style="margin-right: 5px">Book a Demo</span> -->
-          <span style="margin-right: 5px">Get Started</span>
+          <span style="margin-right: 5px">Early Access Pass</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
