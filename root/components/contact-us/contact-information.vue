@@ -13,23 +13,23 @@
         >
       </div>
       <div class="d-flex flex-column align-start ga-12 contact-info-text">
-        <div class="d-flex ga-6 align-first">
+        <!-- <div class="d-flex ga-6 align-first">
           <v-img
             src="/images/contact-us/phone-call.png"
             width="24px"
             height="24px"
           ></v-img>
           <span>+880 1332 554 344</span>
-        </div>
+        </div> -->
 
-        <div class="d-flex ga-6 align-start">
+        <!-- <div class="d-flex ga-6 align-start">
           <v-img
             src="/images/contact-us/whatsapp.png"
             width="24px"
             height="24px"
           ></v-img>
           <span>+880 1332 554 344</span>
-        </div>
+        </div> -->
 
         <div class="d-flex ga-6 align-start">
           <v-img

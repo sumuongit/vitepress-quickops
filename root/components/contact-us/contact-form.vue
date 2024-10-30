@@ -18,31 +18,48 @@
   const isSubmitting = ref(false);
 
   const formData = ref({
-    firstName: '',
-    lastName: '',
+    Name: '',
+    Designation: '',
     email: '',
     phoneNumber: '',
-    message: ''
+    message: '',
+    companyName: '',
+    industryName: null
   });
 
   const errors = ref({
-    firstName: null,
-    lastName: null,
+    Name: null,
+    Designation: null,
     email: null,
     phoneNumber: null,
-    message: null
+    message: null,
+    companyName: null,
+    industryName: null
   });
-
+  
+  const industryOptions = [
+  'Financial Services & Fintech',
+  'Healthcare & Healthtech',
+  'Retail, E-commerce & Digital Solutions',
+  'Manufacturing & Smart Industry',
+  'Telecommunications & Network Solutions',
+  'Government & Public Sector',
+  'Education, Edtech & E-learning',
+  'Technology, Software & SaaS Solutions',
+  'Others'
+];
   const rules = {
-    firstName: value => (value ? '' : 'First Name is required'),
-    lastName: value => (value ? '' : 'Last Name is required'),
+    Name: value => (value ? '' : 'Name is required'),
+    Designation: value => (value ? '' : 'Designation is required'),
     email: value => {
       if (!value) return 'Email is required';
       const emailPattern = /^\S+@\S+\.\S+$/;
       return emailPattern.test(value) ? '' : 'Email must be valid';
     },
     phoneNumber: value => (value ? '' : 'Phone Number is required'),
-    message: value => (value ? '' : 'Message is required')
+    message: value => (value ? '' : 'Message is required'),
+    companyName: value => (value ? '' : 'Company Name is required'),
+    industryName: value => (value ? '' : 'Industry Name is required')
   };
 
   const validateForm = () => {
@@ -62,11 +79,13 @@
       isSubmitting.value = true;
       try {
         await axios.post(`${baseUrl}/api/send-email`, {
-          firstName: formData.value.firstName,
-          lastName: formData.value.lastName,
+          Name: formData.value.Name,
+          Designation: formData.value.Designation,
           email: formData.value.email,
           phoneNumber: formData.value.phoneNumber,
-          message: formData.value.message
+          message: formData.value.message,
+          companyName: formData.value.companyName,
+          industryName: formData.value.industryName
         });
         //console.log(response.data.message);
         snackbarMessage.value = 'Your message has been sent successfully!';
@@ -102,24 +121,25 @@
             <div class="d-flex flex-column w-45">{{ baseUrl }}
               <v-text-field
                 variant="underlined"
-                v-model="formData.firstName"
-                label="First Name"
-                :error-messages="errors.firstName ? [errors.firstName] : []"
-                @input="errors.firstName = rules.firstName(formData.firstName)"
+                v-model="formData.Name"
+                label="Name"
+                :error-messages="errors.Name ? [errors.Name] : []"
+                @input="errors.Name = rules.Name(formData.Name)"
                 required
               />
             </div>
             <div class="d-flex flex-column w-45">
               <v-text-field
                 variant="underlined"
-                v-model="formData.lastName"
-                label="Last Name"
-                :error-messages="errors.lastName ? [errors.lastName] : []"
-                @input="errors.lastName = rules.lastName(formData.lastName)"
+                v-model="formData.Designation"
+                label="Designation"
+                :error-messages="errors.Designation ? [errors.Designation] : []"
+                @input="errors.Designation = rules.Designation(formData.Designation)"
                 required
               />
             </div>
           </div>
+
           <div class="d-flex justify-space-between">
             <div class="d-flex flex-column w-45">
               <v-text-field
@@ -137,13 +157,39 @@
                 v-model="formData.phoneNumber"
                 label="Phone Number"
                 :error-messages="errors.phoneNumber ? [errors.phoneNumber] : []"
-                @input="
-                  errors.phoneNumber = rules.phoneNumber(formData.phoneNumber)
-                "
+                @input="errors.phoneNumber = rules.phoneNumber(formData.phoneNumber)"
                 required
               />
             </div>
           </div>
+
+          <div class="d-flex justify-space-between">
+            <div class="d-flex flex-column w-45">
+              <v-text-field
+                variant="underlined"
+                v-model="formData.companyName"
+                label="Company"
+                :error-messages="errors.companyName ? [errors.companyName] : []"
+                @input="errors.companyName = rules.companyName(formData.companyName)"
+                required
+              />
+            </div>
+
+            <div class="d-flex flex-column w-45">
+              <v-select
+                variant="underlined"
+                v-model="formData.industryName"
+                :items="industryOptions" 
+                label="Select Industry"
+                :error-messages="errors.industryName ? [errors.industryName] : []"
+                @input="errors.industryName = rules.industryName(formData.industryName )"
+                required
+              />
+            </div>
+          </div>
+       
+
+        <div class="d-flex flex-column w-45">
           <div class="d-flex flex-column">
             <v-textarea
               variant="underlined"
@@ -195,6 +241,7 @@
         <v-snackbar v-model="snackbar" :color="snackbarColor" timeout="3000">
           {{ snackbarMessage }}
         </v-snackbar>
+        </div>
       </v-form>
     </div>
     <div class="d-flex justify-center">
