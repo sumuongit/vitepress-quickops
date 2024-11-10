@@ -13,11 +13,10 @@
         </v-btn>
       </div>
       <div class="d-flex flex-column" data-aos="fade-up" data-aos-delay="200">
-        <div class="hero-title">Get in Touch with QuickOps</div>
+        <div class="hero-title">Unlock Early Access to QuickOps</div>
       </div>
       <div class="hero-sub-title" data-aos="fade-up" data-aos-delay="300">
-        Reach out to us and experience the QuickOps difference in customer
-        service.
+        Get priority access to QuickOps' powerful infrastructure tools. Join our waiting list today, and be the first to know when space opens up!
       </div>
       <div class="d-flex" style="margin-top: -100px"></div>
     </div>
