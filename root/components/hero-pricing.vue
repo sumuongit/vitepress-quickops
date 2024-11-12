@@ -82,7 +82,7 @@
     alt=""
   ></v-img>
   <PricingCard :package="selectedPackage" class="mt-n14"></PricingCard>
-  <PricingTable :package="selectedPackage"></PricingTable>
+  <!-- <PricingTable :package="selectedPackage"></PricingTable> -->
 </template>
 
 <style scoped>
