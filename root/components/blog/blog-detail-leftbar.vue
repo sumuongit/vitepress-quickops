@@ -1,5 +1,5 @@
 <script setup>
-  import { computed } from 'vue';
+import { computed } from 'vue';
 
   let baseUrl = '';
   if (import.meta.env.MODE === 'development') {
@@ -14,7 +14,7 @@
     date: String,
     author: String,
     title: String,
-    url: String
+    slug: String    
   });
 
   const linkedinShareUrl = computed(

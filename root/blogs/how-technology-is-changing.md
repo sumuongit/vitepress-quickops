@@ -38,7 +38,7 @@ onMounted(() => {
       :date="foundBlog.date"
       :author="foundBlog.author"
       :title="foundBlog.title"
-      :url="foundBlog.url"
+      :slug="foundBlog.slug"
     ></BlogDetailLeftBar>
   </template>
 
