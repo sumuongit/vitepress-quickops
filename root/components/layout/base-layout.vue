@@ -4,24 +4,7 @@ import '../../.vitepress/theme/style.css';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
-// const frontmatter = import.meta.frontmatter;
-
 onMounted(() => {
-  //   // Set document head attributes dynamically
-  //   document.title = frontmatter?.title || 'Default Title';
-  //   document
-  //     .querySelector('meta[name="description"]')
-  //     ?.setAttribute('content', frontmatter?.description || '');
-  //   document
-  //     .querySelector('meta[property="og:title"]')
-  //     ?.setAttribute('content', frontmatter?.ogTitle || '');
-  //   document
-  //     .querySelector('meta[property="og:description"]')
-  //     ?.setAttribute('content', frontmatter?.ogDescription || '');
-  //   document
-  //     .querySelector('meta[property="og:image"]')
-  //     ?.setAttribute('content', frontmatter?.ogImage || '');
-
   // Initialize AOS
   if (typeof window !== 'undefined') {
     AOS.init({

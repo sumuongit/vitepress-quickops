@@ -3,10 +3,17 @@ layout: home
 navbar: false
 
 title: "Modernizing Your Application Architecture: A Guide to Cloud-Native Principles"
-description: ""
-ogTitle: "Modernizing Your Application Architecture: A Guide to Cloud-Native Principles"
-ogDescription: ""
-ogImage: "/images/blog/quickOpsTest.jpg"
+description: "Learn about cloud-native architecture to modernize applications."
+head:
+  - - meta
+    - property: og:title
+      content: "Modernizing Your Application Architecture"
+  - - meta
+    - property: og:description
+      content: "Explore cloud-native principles and modern application strategies."
+  - - meta
+    - property: og:image
+      content: "/images/blog/quickOpsTest.jpg"
 ---
 
 <script setup>
