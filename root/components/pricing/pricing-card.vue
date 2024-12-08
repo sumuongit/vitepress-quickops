@@ -127,7 +127,8 @@ const selectedCards = computed(() => {
       <ReusableCard v-for="(card, index) in selectedCards" :key="index" :title="card.title" :subtitle="card.subtitle"
         :content1="card.content1" :content2="card.content2" :content1Color="card.content1Color" :color="card.color"
         :btnText="card.btnText" :btnTextColor="card.btnTextColor" :btnBgColor="card.btnBgColor" :btnIcon="card.btnIcon"
-        :bgColor="card.bgColor" :button-url="card.url">
+        :bgColor="card.bgColor" :button-url="card.url" data-aos="fade-right" 
+        data-aos-delay="index * 100">
       </ReusableCard>
     </div>
   </v-container>
