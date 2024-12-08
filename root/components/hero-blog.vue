@@ -3,6 +3,10 @@
   import Blogs from './blog/blog-list.vue';
 
   const selectedCategory = ref('all');
+
+  const handleCategoryClick = (cat) => {
+    selectedCategory.value = cat;
+};
 </script>
 
 <template>
@@ -46,7 +50,7 @@
                 :class="selectedCategory === 'all' ? 'active' : ''"
                 class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                >All</v-btn
+                @click="handleCategoryClick('all')">All</v-btn
               ></span
             >
             <span
@@ -57,7 +61,7 @@
                 :class="selectedCategory === 'insights' ? 'active' : ''"
                 class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                >Opinions & Insights</v-btn
+                @click="handleCategoryClick('insights')">Opinions & Insights</v-btn
               ></span
             >
             <span
@@ -68,7 +72,7 @@
                 :class="selectedCategory === 'platform' ? 'active' : ''"
                 class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                >The Platform</v-btn
+                @click="handleCategoryClick('platform')">The Platform</v-btn
               ></span
             >
             <span
@@ -79,7 +83,7 @@
                 :class="selectedCategory === 'culture' ? 'active' : ''"
                 class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                >Company Culture</v-btn
+                @click="handleCategoryClick('culture')">Company Culture</v-btn
               ></span
             >
             <span
@@ -90,7 +94,7 @@
                 :class="selectedCategory === 'news' ? 'active' : ''"
                 class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                >Highnote News</v-btn
+                @click="handleCategoryClick('news')">Highnote News</v-btn
               ></span
             >
           </v-btn-toggle>
@@ -172,6 +176,7 @@
     height: 85px;
     padding: 10px 20px;
     text-transform: unset !important;
+    letter-spacing: unset;
   }
 
   .switch-btn-inner:hover {

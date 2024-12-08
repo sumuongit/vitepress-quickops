@@ -4,6 +4,10 @@
   import PricingTable from '../components/pricing/pricing-table.vue';
 
   const selectedPackage = ref('annually');
+
+  const handlePackageClick = (pack) => {
+  selectedPackage.value = pack;
+};
 </script>
 
 <template>
@@ -54,7 +58,7 @@
                 :class="selectedPackage === 'annually' ? 'active' : ''"
                 class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                >Annually (15%)</v-btn
+                @click="handlePackageClick('annually')">Annually (15%)</v-btn
               ></span
             >
             <span
@@ -65,7 +69,7 @@
                 :class="selectedPackage === 'monthly' ? 'active' : ''"
                 class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                >Monthly</v-btn
+                @click="handlePackageClick('monthly')">Monthly</v-btn
               ></span
             >
           </v-btn-toggle>
@@ -147,6 +151,7 @@
     height: 85px;
     padding: 10px 20px;
     text-transform: unset !important;
+    letter-spacing: unset;
   }
 
   .switch-btn-inner:hover {
@@ -171,7 +176,7 @@
   .overlap-save {
     position: absolute;
     top: 230px;
-    left: 785px;
+    left: 795px;
     z-index: 1000;
   }
 
@@ -186,7 +191,7 @@
   @media screen and (max-width: 1280px) {
     .overlap-save {
       top: 230px;
-      left: 465px;
+      left: 475px;
     }
 
     .overlap-popular {
