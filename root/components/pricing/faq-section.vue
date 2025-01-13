@@ -1,28 +1,28 @@
 <script setup>
-  import FAQComponent from '../../components/reusable-component/reusable-expansion-panels.vue';
-  import ReviewerComponent from '../../components/pricing/reviewer-carousel.vue';
-  const faqList = [
-    {
-      question: 'Can we modify our package plan if our usage changes?',
-      answer:
-        'Yes, you can adjust your package plan to accommodate changes in your usage. QuickOps allows you to upgrade or downgrade your plan based on your current needs. Adjustments will be applied starting from the next billing cycle.'
-    },
-    {
-      question: 'What types of payments do you accept?',
-      answer:
-        'We accept a variety of payment methods, including: \n Credit and Debit Cards: Visa, MasterCard, American Express, and Discover. \n Other Payment Methods: Contact us for additional options or to inquire about specific requirements.'
-    },
-    {
-      question: 'Are there any hidden costs?',
-      answer:
-        'QuickOps does not have any hidden costs. All pricing is transparent, and any additional charges will be clearly outlined before you finalize your purchase.'
-    },
-    {
-      question: 'Do you offer a trial period for your paid plans?',
-      answer:
-        'Yes, we provide a 14-day free trial for both our Team and Enterprise plans. This trial lets you experience the full range of features available in these plans before making a commitment.'
-    }
-  ];
+import FAQComponent from '../../components/reusable-component/reusable-expansion-panels.vue';
+import ReviewerComponent from '../../components/pricing/reviewer-carousel.vue';
+const faqList = [
+  {
+    question: 'Can we modify our package plan if our usage changes?',
+    answer:
+      'Yes, you can adjust your package plan to accommodate changes in your usage. QuickOps allows you to upgrade or downgrade your plan based on your current needs. Adjustments will be applied starting from the next billing cycle.'
+  },
+  {
+    question: 'What types of payments do you accept?',
+    answer:
+      'We accept a variety of payment methods, including: \n Credit and Debit Cards: Visa, MasterCard, American Express, and Discover. \n Other Payment Methods: Contact us for additional options or to inquire about specific requirements.'
+  },
+  {
+    question: 'Are there any hidden costs?',
+    answer:
+      'QuickOps does not have any hidden costs. All pricing is transparent, and any additional charges will be clearly outlined before you finalize your purchase.'
+  },
+  {
+    question: 'Do you offer a trial period for your paid plans?',
+    answer:
+      'Yes, we provide a 14-day free trial for both our Team and Enterprise plans. This trial lets you experience the full range of features available in these plans before making a commitment.'
+  }
+];
 </script>
 
 <template>
@@ -40,7 +40,7 @@
           </div>
 
           <div>
-            <v-btn density="default" href ="/contact-us" class="elevation-0 talk-to-expert-btn">
+            <v-btn density="default" href="/contact-us" class="elevation-0 talk-to-expert-btn">
               <span style="margin-right: 5px">Talk to an Expert</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="14" viewBox="0 0 15 14" fill="none">
                 <path
@@ -66,97 +66,95 @@
 </template>
 
 <style scoped>
-  .container {
-    display: flex;
-    justify-content: center;
-    background: linear-gradient(180deg, #fff 0%, #edf2f6 100%);
-  }
+.container {
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(180deg, #fff 0%, #edf2f6 100%);
+}
 
-  .content-body {
-    display: flex;
-    flex-direction: column;
-    width: 80%;
-    gap: 100px;
-    padding: 80px 0 100px 0;
-  }
+.content-body {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  gap: 100px;
+  padding: 80px 0 100px 0;
+}
 
-  .little-bar {
-    width: 10px;
-    height: 16px;
-    border-radius: 1px;
-    background: var(
-      --gradiant,
-      linear-gradient(180deg, #fc6200 0%, #d24121 100%)
-    );
-  }
+.little-bar {
+  width: 10px;
+  height: 16px;
+  border-radius: 1px;
+  background: var(--gradiant,
+      linear-gradient(180deg, #fc6200 0%, #d24121 100%));
+}
 
-  .features {
-    color: var(--Black, #000);
-    font-family: 'General Sans';
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-  }
+.features {
+  color: var(--Black, #000);
+  font-family: 'General Sans';
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
 
-  .simplified-developer {
-    color: #000009;
-    font-family: 'General Sans';
-    font-size: 36px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-  }
+.simplified-developer {
+  color: #000009;
+  font-family: 'General Sans';
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
 
-  .talk-to-expert-btn {
-    width: 197px;
-    height: 52px;
-    color: #000;
-    border-radius: 6px;
-    border: 1px solid #dce4ed;
-    background: #fff;
-    text-transform: unset !important;
-    font-family: 'General Sans';
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 24px;
-    letter-spacing: -0.16px;
-    text-decoration: none;
-    
-  }
-  .talk-to-expert-btn:hover {
+.talk-to-expert-btn {
+  width: 197px;
+  height: 52px;
+  color: #000;
+  border-radius: 6px;
+  border: 1px solid #dce4ed;
+  background: #fff;
+  text-transform: unset !important;
+  font-family: 'General Sans';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.16px;
+  text-decoration: none;
+
+}
+
+.talk-to-expert-btn:hover {
   color: #000;
 }
 
-  .flex-1-1 {
-    flex: 1 1 !important;
+.flex-1-1 {
+  flex: 1 1 !important;
+}
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+  .content-body {
+    gap: 80px;
+    padding: 100px 0 100px 0;
+  }
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+  .content-body {
+    width: 90%;
+    padding: 25px 0 100px 0;
   }
 
-  /* Adjust size for a 1280px screen */
-  @media screen and (max-width: 1280px) {
-    .content-body {
-      gap: 80px;
-      padding: 100px 0 100px 0;
-    }
+  .flex-direction-column {
+    flex-direction: column;
   }
 
-  /* Further adjustments for smaller screens */
-  @media screen and (max-width: 768px) {
-    .content-body {
-      width: 90%;
-      padding: 25px 0 100px 0;
-    }
-
-    .flex-direction-column {
-      flex-direction: column;
-    }
-
-    .simplified-developer {
-      width: 100% !important;
-    }
+  .simplified-developer {
+    width: 100% !important;
   }
+}
 
-  @media screen and (max-width: 480px) {
-  }
+@media screen and (max-width: 480px) {}
 </style>

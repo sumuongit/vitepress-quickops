@@ -111,8 +111,7 @@
           </div>
         </div>
         <v-container fluid>
-          <v-row>
-            <!-- <transition-group name="fade" tag="div" class="d-flex flex-wrap"> -->
+          <v-row>          
             <ReusableFeatureCard
               v-for="(card, index) in cards"
               :key="index"
@@ -124,7 +123,6 @@
               :description="card.description"
               :shortDescription="card.shortDescription"
             />
-            <!-- </transition-group> -->
           </v-row>
         </v-container>
       </div>

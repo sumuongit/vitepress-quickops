@@ -17,6 +17,7 @@ const cardsAnnually = [
     btnBgColor: '#FFFFFF',
     btnIcon: '../images/pricing/arrow-up-right-black.png',
     bgColor: '#FFFFFF',
+    disableHover: false,
 
     // Adding onClick function to redirect to "Book a Demo" page
     onClick: function () {
@@ -37,7 +38,8 @@ const cardsAnnually = [
     btnTextColor: '#FFFFFF',
     btnBgColor: '#FC6200',
     btnIcon: '../images/pricing/arrow-up-right-white.png',
-    bgColor: '#111A4A'
+    bgColor: '#111A4A',
+    disableHover: true
   },
   {
     title: 'Enterprise Plan',
@@ -52,7 +54,8 @@ const cardsAnnually = [
     // url: '/book-a-demo',
     url: '/contact-us',
     btnIcon: '../images/pricing/arrow-up-right-black.png',
-    bgColor: '#FFFFFF'
+    bgColor: '#FFFFFF',
+    disableHover: false
   }
 ];
 
@@ -71,6 +74,7 @@ const cardsMonthly = [
     btnBgColor: '#FFFFFF',
     btnIcon: '../images/pricing/arrow-up-right-black.png',
     bgColor: '#FFFFFF',
+    disableHover: false,
 
     // Adding onClick function to redirect to "Book a Demo" page
     onClick: function () {
@@ -92,7 +96,8 @@ const cardsMonthly = [
     btnTextColor: '#FFFFFF',
     btnBgColor: '#FC6200',
     btnIcon: '../images/pricing/arrow-up-right-white.png',
-    bgColor: '#111A4A'
+    bgColor: '#111A4A',
+    disableHover: true
   },
 
   {
@@ -108,7 +113,8 @@ const cardsMonthly = [
     // url: '/book-a-demo',
     url: '/contact-us',
     btnIcon: '../images/pricing/arrow-up-right-black.png',
-    bgColor: '#FFFFFF'
+    bgColor: '#FFFFFF',
+    disableHover: false
   }
 ];
 
@@ -127,7 +133,7 @@ const selectedCards = computed(() => {
       <ReusableCard v-for="(card, index) in selectedCards" :key="index" :title="card.title" :subtitle="card.subtitle"
         :content1="card.content1" :content2="card.content2" :content1Color="card.content1Color" :color="card.color"
         :btnText="card.btnText" :btnTextColor="card.btnTextColor" :btnBgColor="card.btnBgColor" :btnIcon="card.btnIcon"
-        :bgColor="card.bgColor" :button-url="card.url" data-aos="fade-right" 
+        :bgColor="card.bgColor" :button-url="card.url" :disableHover="card.disableHover" data-aos="fade-right" 
         data-aos-delay="index * 100">
       </ReusableCard>
     </div>

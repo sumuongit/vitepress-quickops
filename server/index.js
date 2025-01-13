@@ -55,7 +55,18 @@ app.post('/api/send-email', async (req, res) => {
 // Catch-all route to serve the index.html for any undefined routes (single-page app fallback)
 app.get('*', (req, res) => {
     //res.sendFile(path.join(__dirname, '..', 'root', '.vitepress', 'dist', 'index.html'));
-    res.sendFile(path.join(__dirname, 'public/dist/index.html'));
+    //res.sendFile(path.join(__dirname, 'public/dist/index.html'));
+    if (req.path === '/solutions') {
+        res.sendFile(path.join(__dirname, 'public/dist/solutions.html'));
+    } else if (req.path === '/pricing') {
+        res.sendFile(path.join(__dirname, 'public/dist/pricing.html'));
+    } else if (req.path === '/blog') {
+        res.sendFile(path.join(__dirname, 'public/dist/blog.html'));
+    } else if (req.path === '/contact-us') {
+        res.sendFile(path.join(__dirname, 'public/dist/contact-us.html'));
+    } else {
+        res.sendFile(path.join(__dirname, 'public/dist/index.html'));
+    }
 });
 
 // Start Server

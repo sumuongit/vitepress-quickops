@@ -1,5 +1,5 @@
 <script setup>
-  import Footer from '../footer-main.vue';
+import Footer from '../footer-main.vue';
 </script>
 
 <template>
@@ -71,34 +71,34 @@
 </template>
 
 <style scoped>
-  .footer-head {
-    display: flex;
-    width: 100%;
-    height: 400px;
-    flex-shrink: 0;
-    border-radius: 30px;
-    background: #fff;
-  }
+.footer-head {
+  display: flex;
+  width: 100%;
+  height: 400px;
+  flex-shrink: 0;
+  border-radius: 30px;
+  background: #fff;
+}
 
-  .schedule-footer {
-    color: #111a4a;
-    font-family: 'General Sans Medium';
-    font-size: 40px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-  }
+.schedule-footer {
+  color: #111a4a;
+  font-family: 'General Sans Medium';
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
 
-  .learn-about-footer {
-    color: #3f3e3e;
-    font-family: Inter;
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 35px;
-  }
+.learn-about-footer {
+  color: #3f3e3e;
+  font-family: Inter;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 35px;
+}
 
-  .schedule-btn {
+.schedule-btn {
   width: 197px;
   height: 56px;
   color: #fff;
@@ -112,71 +112,72 @@
   background: #fc6200;
   text-transform: unset !important;
   text-decoration: none;
-  }
-  .schedule-btn:hover {
-  color: #fff;
 }
 
+.schedule-btn:hover {
+  color: #fff;
+  background: #E25800;
+}
 
-  .demo-btn {
+.demo-btn {
+  width: 197px;
+  height: 56px;
+  color: #fff;
+  font-family: 'General Sans';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.16px;
+  border-radius: 6px;
+  background: #2a335d;
+  text-transform: unset !important;
+  text-decoration: none;
+}
+
+.demo-btn:hover {
+  color: #fff;
+  background: #3F476D;
+}
+
+.ready-to-simplify-bg {
+  background: url('/images/ready-to-simplify-bg.png');
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+
+/* Adjust size for a 1280px screen */
+@media screen and (max-width: 1280px) {
+  .schedule-footer {
+    font-size: 36px;
+  }
+}
+
+/* Further adjustments for smaller screens */
+@media screen and (max-width: 768px) {
+  .footer-head {
+    height: auto;
+    padding-bottom: 50px;
+  }
+
+  .schedule-learn-container {
+    flex-direction: column;
+  }
+
+  .schedule-learn {
+    padding: 40px 20px 40px 20px !important;
+  }
+
+  .scedule-demo-btn {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .scedule-demo-btn button {
     width: 197px;
-    height: 56px;
-    color: #fff;
-    font-family: 'General Sans';
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 24px;
-    letter-spacing: -0.16px;
-    border-radius: 6px;
-    background: #2a335d;
-    text-transform: unset !important;
-    text-decoration: none;
   }
+}
 
-  .demo-btn:hover {
-    color: #fff;
-  }
-
-  .ready-to-simplify-bg {
-    background: url('/images/ready-to-simplify-bg.png');
-    background-size: cover;
-    background-position: 50% 50%;
-    background-repeat: no-repeat;
-  }
-
-  /* Adjust size for a 1280px screen */
-  @media screen and (max-width: 1280px) {
-    .schedule-footer {
-      font-size: 36px;
-    }
-  }
-
-  /* Further adjustments for smaller screens */
-  @media screen and (max-width: 768px) {
-    .footer-head {
-      height: auto;
-      padding-bottom: 50px;
-    }
-
-    .schedule-learn-container {
-      flex-direction: column;
-    }
-
-    .schedule-learn {
-      padding: 40px 20px 40px 20px !important;
-    }
-
-    .scedule-demo-btn {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .scedule-demo-btn button {
-      width: 197px;
-    }
-  }
-
-  @media screen and (max-width: 480px) {
-  }
+@media screen and (max-width: 480px) {}
 </style>

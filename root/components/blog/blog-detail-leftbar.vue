@@ -103,5 +103,6 @@ const facebookShareUrl = computed(
 
 .book-a-demo-btn:hover {
   color: #fff;
+  background: #E25800;
 }
 </style>

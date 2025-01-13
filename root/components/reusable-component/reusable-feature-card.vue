@@ -22,7 +22,7 @@
   const windowWidth = ref(
     typeof window !== 'undefined' ? window.innerWidth : 0
   );
-  const isMobile = computed(() => windowWidth.value < 768);
+  let isMobile;
 
   // Watch for window resize using a reactive windowWidth
   const handleResize = () => {
@@ -30,6 +30,7 @@
   };
 
   onMounted(() => {
+    isMobile = computed(() => windowWidth.value < 768);
     if (typeof window !== 'undefined') {
       windowWidth.value = window.innerWidth;
       window.addEventListener('resize', handleResize);

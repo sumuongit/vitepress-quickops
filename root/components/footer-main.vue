@@ -1,23 +1,13 @@
 <script setup>
-// const navigateToGetADemo = () => {
-//   window.location.href = '/book-a-demo.html';
-// };
+import { computed } from 'vue';
+import { useRoute } from 'vitepress';
 
-// const navigateToSolutions = () => {
-//   window.location.href = '/solutions.html';
-// };
+const route = useRoute();
 
-// const navigateToPricing = () => {
-//   window.location.href = '/pricing.html';
-// };
-
-// const navigateToBlog = () => {
-//   window.location.href = '/blog.html';
-// };
-
-// const navigateToContactUs = () => {
-//   window.location.href = '/contact-us.html';
-// };
+const isContactUsActive = computed(() => route.path === '/contact-us');
+const isSolutionsActive = computed(() => route.path === '/solutions');
+const isPricingActive = computed(() => route.path === '/pricing');
+const isBlogActive = computed(() => route.path === '/blog');
 </script>
 
 <template>
@@ -112,18 +102,17 @@
           </div>
           <div class="fbr-right">
             <div class="second-column">
-              <!-- <div @click="navigateToGetADemo">Get Started</div> -->
-              <!-- <div @click="navigateToContactUs">Get Started</div>
-              <div @click="navigateToSolutions">Solutions</div>
-              <div @click="navigateToPricing">Pricing</div> -->
-
-              <v-btn href="/contact-us" variant="text">Get Started</v-btn>
-              <v-btn href="/solutions" variant="text">Solutions</v-btn>
-              <v-btn href="/pricing" variant="text">Pricing</v-btn>
+              <v-btn href="/contact-us" variant="text" class="contact-us-btn"
+                :class="{ 'active-btn': isContactUsActive }">Get Started</v-btn>
+              <v-btn href="/solutions" variant="text" class="solutions-btn"
+                :class="{ 'active-btn': isSolutionsActive }">Solutions</v-btn>
+              <v-btn href="/pricing" variant="text" class="pricing-btn"
+                :class="{ 'active-btn': isPricingActive }">Pricing</v-btn>
             </div>
             <div class="third-column">
-              <v-btn href="/blog" variant="text">Blog</v-btn>
-              <v-btn href="/contact-us" variant="text">Contact Us</v-btn>
+              <v-btn href="/blog" variant="text" class="blog-btn" :class="{ 'active-btn': isBlogActive }">Blog</v-btn>
+              <v-btn href="/contact-us" variant="text" class="contact-us-btn"
+                :class="{ 'active-btn': isContactUsActive }">Contact Us</v-btn>
             </div>
           </div>
         </div>
@@ -278,6 +267,18 @@
 .v-btn.v-btn--density-default {
   height: auto;
   padding: 0;
+}
+
+.contact-us-btn:hover,
+.solutions-btn:hover,
+.pricing-btn:hover,
+.blog-btn:hover {
+  color: #FC6200;
+}
+
+.active-btn {
+  color: #FC6200 !important;
+  pointer-events: none;
 }
 
 /* Adjust size for a 1280px screen */

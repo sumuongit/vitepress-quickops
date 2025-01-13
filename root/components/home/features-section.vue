@@ -371,6 +371,7 @@ onUnmounted(() => {
 
 .demo-btn:hover {
   color: #fff;
+  background: #E25800;
 }
 
 .talk-to-expert-btn {
@@ -393,6 +394,7 @@ onUnmounted(() => {
 
 .talk-to-expert-btn:hover {
   color: #000;
+  background: #E5E5E5;
 }
 
 .cloud-native-environment-container {

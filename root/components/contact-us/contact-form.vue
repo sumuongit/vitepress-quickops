@@ -223,6 +223,10 @@ const submitForm = async () => {
   background: var(--Color-3, #fc6200);
 }
 
+.message-btn:hover {
+  background: #E25800;
+}
+
 /* Adjust size for a 1280px screen */
 @media screen and (max-width: 1280px) {}
 
