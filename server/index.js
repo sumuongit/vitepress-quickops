@@ -1,11 +1,17 @@
 const express = require('express');
+const mongoose = require('mongoose');
+const userRoute = require('./routes/user');
+const blogRoute = require('./routes/blog');
+const cookieParser = require('cookie-parser');
+const sendEmailQuery = require("../server/utils/send-email-query");
+
 const cors = require('cors');
 const path = require('path');
 require('dotenv').config();
-const sendEmail = require("../server/utils/send-email");
 
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5004;
+const mongoDbString = process.env.DATABASE_CONN;
 
 let ORIGIN = '';
 if (process.env.NODE_ENV === 'development') {
@@ -29,18 +35,20 @@ const corsOptions = {
 
 // Middleware
 app.use(express.json());
+app.use(cookieParser());
 //app.use(cors({ origin: ORIGIN }));
 app.use(cors(corsOptions));
+app.use('/api', userRoute);
+app.use('/api', blogRoute);
 
 // Serve static files from the VitePress `dist` directory
 //app.use(express.static(path.join(__dirname, '..', 'root', '.vitepress', 'dist')));
 app.use(express.static(path.join(__dirname, 'public/dist')));
 
-// Call API
-app.post('/api/send-email', async (req, res) => {
+app.post('/api/send-email-query', async (req, res) => {
     const { name, designation, email, phoneNumber, message, companyName, industryName } = req.body;
     try {
-        const sent = await sendEmail({ name, designation, email, phoneNumber, message, companyName, industryName });
+        const sent = await sendEmailQuery({ name, designation, email, phoneNumber, message, companyName, industryName });
 
         if (sent.error) {
             return res.status(500).json({ error: 'Error sending email' });
@@ -55,6 +63,7 @@ app.post('/api/send-email', async (req, res) => {
 // Catch-all route to serve the index.html for any undefined routes (single-page app fallback)
 app.get('*', (req, res) => {
     //res.sendFile(path.join(__dirname, '..', 'root', '.vitepress', 'dist', 'index.html'));
+    //console.log(`Serving index.html for: ${req.path}`);
     //res.sendFile(path.join(__dirname, 'public/dist/index.html'));
     if (req.path === '/solutions') {
         res.sendFile(path.join(__dirname, 'public/dist/solutions.html'));
@@ -64,10 +73,28 @@ app.get('*', (req, res) => {
         res.sendFile(path.join(__dirname, 'public/dist/blog.html'));
     } else if (req.path === '/contact-us') {
         res.sendFile(path.join(__dirname, 'public/dist/contact-us.html'));
+    } else if (req.path === '/register') {
+        res.sendFile(path.join(__dirname, 'public/dist/register.html'));
+    } else if (req.path === '/sign-in') {
+        res.sendFile(path.join(__dirname, 'public/dist/sign-in.html'));
+    } else if (req.path === '/forgot-password') {
+        res.sendFile(path.join(__dirname, 'public/dist/forgot-password.html'));
+    } else if (req.path === '/reset-password') {
+        res.sendFile(path.join(__dirname, 'public/dist/reset-password.html'));
     } else {
         res.sendFile(path.join(__dirname, 'public/dist/index.html'));
     }
 });
+
+mongoose.connect(mongoDbString);
+const database = mongoose.connection;
+database.on('error', (error) => {
+    console.error('Database connection error:', error);
+});
+
+database.once('connected', () => {
+    console.log('Database Connected');
+})
 
 // Start Server
 app.listen(PORT, () => {

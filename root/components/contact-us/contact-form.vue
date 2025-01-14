@@ -78,7 +78,7 @@ const submitForm = async () => {
   if (validateForm()) {
     isSubmitting.value = true;
     try {
-      await axios.post(`${baseUrl}/api/send-email`, {
+      await axios.post(`${baseUrl}/api/send-email-query`, {
         name: formData.value.name,
         designation: formData.value.designation,
         email: formData.value.email,

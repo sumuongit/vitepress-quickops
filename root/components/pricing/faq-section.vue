@@ -126,6 +126,7 @@ const faqList = [
 
 .talk-to-expert-btn:hover {
   color: #000;
+  background: #E5E5E5;
 }
 
 .flex-1-1 {
