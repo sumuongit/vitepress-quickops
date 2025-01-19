@@ -26,8 +26,8 @@ export default defineConfig({
   },
   vite: {
     ssr: {
-      noExternal: [/\.css$/, /^vuetify/],
-    },
+      noExternal: [/\.css$/, /^vuetify/],      
+    },    
     // server: {
     //   host: '0.0.0.0',
     //   port: 4201

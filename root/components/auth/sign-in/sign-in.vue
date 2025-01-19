@@ -4,6 +4,7 @@ import { useRouter } from 'vitepress';
 import { jwtDecode } from 'jwt-decode';
 import BaseLayout from '../../layout/base-layout.vue';
 import Header from '../header-sign-in.vue';
+import Footer from '../../footer-main.vue';
 import Signin from '../sign-in/signin-form.vue';
 
 const router = useRouter();
@@ -33,6 +34,9 @@ onMounted(() => {
       <Header></Header>
     </template>
     <Signin></Signin>
+    <template v-slot:footer>
+      <Footer></Footer>
+    </template>
   </BaseLayout>
 </template>
 

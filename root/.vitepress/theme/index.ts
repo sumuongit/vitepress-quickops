@@ -43,7 +43,12 @@ export default {
   },
   //Layout: BaseLayout,
   enhanceApp({ app }) {
-    // app.component('BaseLayout', BaseLayout)   
+    if (typeof window !== 'undefined') {
+      // Dynamically import and register QuillEditor on the client side
+      import('@vueup/vue-quill').then(({ QuillEditor }) => {
+        app.component('QuillEditor', QuillEditor);       
+      });
+    }
     app.use(vuetify);
   }
 } //satisfies Theme

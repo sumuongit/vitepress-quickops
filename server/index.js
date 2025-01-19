@@ -81,6 +81,8 @@ app.get('*', (req, res) => {
         res.sendFile(path.join(__dirname, 'public/dist/forgot-password.html'));
     } else if (req.path === '/reset-password') {
         res.sendFile(path.join(__dirname, 'public/dist/reset-password.html'));
+    } else if (req.path === '/create-blog') {
+        res.sendFile(path.join(__dirname, 'public/dist/create-blog.html'));
     } else {
         res.sendFile(path.join(__dirname, 'public/dist/index.html'));
     }

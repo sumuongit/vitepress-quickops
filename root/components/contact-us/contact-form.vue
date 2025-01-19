@@ -116,48 +116,48 @@ const submitForm = async () => {
   <div class="d-flex flex-column ga-16 wrapper">
     <div>
       <v-form>
-        <div class="d-flex flex-column gap-4">
-          <div class="d-flex justify-space-between">
-            <div class="d-flex flex-column w-45">
+        <div class="d-flex flex-column ga-4">
+          <div class="d-flex justify-space-between w-100 ga-5">
+            <div class="d-flex flex-column w-50">
               <v-text-field variant="underlined" v-model="formData.name" label="Name"
                 :error-messages="errors.name ? [errors.name] : []" @input="errors.name = rules.name(formData.name)"
                 required />
             </div>
-            <div class="d-flex flex-column w-45">
+            <div class="d-flex flex-column w-50">
               <v-text-field variant="underlined" v-model="formData.designation" label="Designation"
                 :error-messages="errors.designation ? [errors.designation] : []"
                 @input="errors.designation = rules.designation(formData.designation)" required />
             </div>
           </div>
 
-          <div class="d-flex justify-space-between">
-            <div class="d-flex flex-column w-45">
+          <div class="d-flex justify-space-between w-100 ga-5">
+            <div class="d-flex flex-column w-50">
               <v-text-field variant="underlined" v-model="formData.email" label="Email"
                 :error-messages="errors.email ? [errors.email] : []" @input="errors.email = rules.email(formData.email)"
                 required />
             </div>
-            <div class="d-flex flex-column w-45">
+            <div class="d-flex flex-column w-50">
               <v-text-field variant="underlined" v-model="formData.phoneNumber" label="Phone Number"
                 :error-messages="errors.phoneNumber ? [errors.phoneNumber] : []"
                 @input="errors.phoneNumber = rules.phoneNumber(formData.phoneNumber)" required />
             </div>
           </div>
 
-          <div class="d-flex justify-space-between">
-            <div class="d-flex flex-column w-45">
+          <div class="d-flex justify-space-between w-100 ga-5">
+            <div class="d-flex flex-column w-50">
               <v-text-field variant="underlined" v-model="formData.companyName" label="Company"
                 :error-messages="errors.companyName ? [errors.companyName] : []"
                 @input="errors.companyName = rules.companyName(formData.companyName)" required />
             </div>
 
-            <div class="d-flex flex-column w-45">
+            <div class="d-flex flex-column w-50">
               <v-select variant="underlined" v-model="formData.industryName" :items="industryOptions"
                 label="Select Industry" :error-messages="errors.industryName ? [errors.industryName] : []"
                 @input="errors.industryName = rules.industryName(formData.industryName)" required />
             </div>
           </div>
          
-            <div class="d-flex flex-column">
+            <div class="d-flex flex-column w-100">
               <v-textarea variant="underlined" v-model="formData.message" label="Message"
                 :error-messages="errors.message ? [errors.message] : []"
                 @input="errors.message = rules.message(formData.message)" required />
@@ -198,14 +198,6 @@ const submitForm = async () => {
   width: 100%;
   padding: 50px;
   color: #000;
-}
-
-.w-45 {
-  width: 45%;
-}
-
-.gap-4 {
-  gap: 25px;
 }
 
 .message-btn {

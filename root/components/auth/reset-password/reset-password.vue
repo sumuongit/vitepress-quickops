@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import BaseLayout from '../../layout/base-layout.vue';
 import Header from '../header-reset-password.vue';
+import Footer from '../../footer-main.vue';
 import ResetPassword from '../reset-password/reset-password-form.vue';
 import ReturnToSignIn from '../reset-password/return-to-signin.vue';
 import NavBar from '../../nav-bar.vue';
@@ -25,6 +26,9 @@ const handleResetComplete = () => {
     <template v-else-if="currentView === 'signin'">
       <NavBar></NavBar>
       <ReturnToSignIn></ReturnToSignIn>
+    </template>
+    <template v-slot:footer>
+      <Footer></Footer>
     </template>
   </BaseLayout>
 </template>

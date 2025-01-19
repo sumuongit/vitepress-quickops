@@ -1,5 +1,17 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { jwtDecode } from 'jwt-decode';
+import axios from 'axios';
+
+const props = defineProps({
+  banner: String,
+  date: String,
+  author: String,
+  title: String,
+  category: String,
+  //slug: String
+  id: String
+});
 
 let baseUrl = '';
 if (import.meta.env.MODE === 'development') {
@@ -10,14 +22,19 @@ if (import.meta.env.MODE === 'development') {
   console.log('Running client in unknown or development mode');
 }
 
-const props = defineProps({
-  banner: String,
-  date: String,
-  author: String,
-  title: String,
-  category: String,
-  slug: String
-});
+const isAuthenticated = ref(false);
+const userRole = ref('user');
+
+const isTokenExpired = (token) => {
+  try {
+    const payload = jwtDecode(token);
+    const currentTime = Math.floor(Date.now() / 1000);
+    return payload.exp < currentTime;
+  } catch (error) {
+    // console.error('Invalid token format:', error);
+    return true;
+  }
+};
 
 const windowWidth = ref(
   typeof window !== 'undefined' ? window.innerWidth : 0
@@ -29,11 +46,38 @@ const handleResize = () => {
   windowWidth.value = window.innerWidth;
 };
 
+const onUpdate = (id) => {
+  console.log(`Update blog with ID: ${id}`);
+};
 
-onMounted(() => {
+const onDelete = (id) => {
+  console.log(`Delete blog with ID: ${id}`);
+};
+
+onMounted(async () => {
   if (typeof window !== 'undefined') {
     windowWidth.value = window.innerWidth;
     window.addEventListener('resize', handleResize);
+  }
+
+  const token = localStorage.getItem('authToken');
+
+  if (token) {
+    if (!isTokenExpired(token)) {
+      const decodedToken = jwtDecode(token);
+      isAuthenticated.value = true;
+      userRole.value = decodedToken.role || 'user';
+    } else {
+      //const refreshToken = Cookies.get('refreshToken');
+      //if (!refreshToken) throw new Error('No refresh token found.');
+      const refreshResponse = await axios.post(`${baseUrl}/api/auth/refreshToken`, {}, {
+        withCredentials: true, // Ensures cookies are sent with the request
+      });
+      localStorage.setItem('authToken', refreshResponse.data.token);
+      const decodedToken = jwtDecode(token);
+      isAuthenticated.value = true;
+      userRole.value = decodedToken.role || 'user';
+    }
   }
 });
 
@@ -48,32 +92,50 @@ const minimizetitle = (title, maxlength) => {
     return title.slice(0, maxlength) + "...";
   }
   return title;
-
 };
 </script>
 
 <template>
   <v-col :cols="isMobile ? 12 : 4" class="d-flex justify-center align-center" style="width: 200px; font:15px">
     <div class="d-flex">
-      <a :href="`${baseUrl}/blogs/${props.slug}`">
-        <v-card class="d-flex flex-column elevation-0">
-          <v-card-title class="d-flex flex-column ga-2">
-            <div class="d-flex justify-center align-center">
-              <v-img width="100%" :src="props.banner" aspect-ratio="16/9" cover></v-img>
-            </div>
-            <div class="d-flex ga-1 date-author">
-              <span>{{ props.date }}</span>
-              <span>-</span>
-              <span>
-                {{ props.author }}
-              </span>
-            </div>
-          </v-card-title>
-          <v-card-text class="d-flex pb-0">
-            <span class="blog-title">{{ minimizetitle(props.title, 58) }}</span>
-          </v-card-text>
-        </v-card>
-      </a>
+      <!-- <a :href="`${baseUrl}/blogs/${props.slug}`"> -->
+      <v-card class="d-flex flex-column elevation-0">
+        <v-card-title class="d-flex flex-column ga-2">
+          <div class="d-flex justify-center align-center">
+            <v-img width="100%" :src="props.banner" aspect-ratio="16/9" cover></v-img>
+          </div>
+          <div class="d-flex ga-1 date-author">
+            <span>{{ props.date }}</span>
+            <span>-</span>
+            <span>
+              {{ props.author }}
+            </span>
+          </div>
+        </v-card-title>
+        <v-card-text class="d-flex pb-0">
+          <span class="blog-title">{{ minimizetitle(props.title, 58) }}</span>
+        </v-card-text>
+        <!-- Add buttons container -->
+        <div class="d-flex justify-space-between px-2 pt-2 pb-2">
+          <!-- Left-aligned button -->
+          <v-btn :href="`${baseUrl}/blogs/${props.id}`" density="default"
+            class="elevation-0 action-btn">
+            Read More
+          </v-btn>
+          <!-- Right-aligned buttons -->
+          <div class="d-flex ga-2">
+            <v-btn v-if="isAuthenticated && userRole === 'admin'" @click="onUpdate(props.id)" density="default"
+              class="elevation-0 action-btn">
+              Update
+            </v-btn>
+            <v-btn v-if="isAuthenticated && userRole === 'admin'" @click="onDelete(props.id)" density="default"
+              class="elevation-0 action-btn">
+              Delete
+            </v-btn>
+          </div>
+        </div>
+      </v-card>
+      <!-- </a> -->
     </div>
   </v-col>
 </template>
@@ -81,7 +143,7 @@ const minimizetitle = (title, maxlength) => {
 .v-card {
   background: transparent;
   width: 500px;
-  height: 450px;
+  /* height: 450px; */
   overflow: hidden;
 }
 
@@ -115,6 +177,27 @@ a {
 
 a:hover .v-card {
   background-color: rgb(235, 245, 247);
+}
+
+.action-btn {
+  /* width: 197px;
+  height: 56px; */
+  color: #fff;
+  font-family: 'General Sans';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.16px;
+  border-radius: 6px;
+  background: #2A335D;
+  text-transform: unset !important;
+  text-decoration: none;
+}
+
+.action-btn:hover {
+  color: #fff;
+  background: #3F476D;
 }
 
 /* Adjust size for a 1280px screen */

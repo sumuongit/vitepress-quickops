@@ -1,6 +1,7 @@
 <script setup>
 import BaseLayout from '../../layout/base-layout.vue';
 import Header from '../header-register.vue';
+import Footer from '../../footer-main.vue';
 import Register from '../register/register-form.vue';
 import { onMounted } from 'vue';
 import { useRouter } from 'vitepress';
@@ -59,6 +60,9 @@ onMounted(async () => {
       <Header></Header>
     </template>
     <Register></Register>
+    <template v-slot:footer>
+      <Footer></Footer>
+    </template>
   </BaseLayout>
 </template>
 

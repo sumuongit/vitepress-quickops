@@ -165,9 +165,9 @@ const submitRegisterForm = async () => {
 </script>
 
 <template>
-  <div class="d-flex flex-column justify-center align-center ga-5">
-    <div class="d-flex flex-column justify-center align-center mt-10 w-25 wrapper">
-      <v-form class="w-100">
+  <div class="d-flex flex-column justify-center align-center ga-5" style="margin-bottom: 200px;">
+    <div class="d-flex flex-column justify-center align-center mt-10 wrapper">
+      <v-form>
         <div class="d-flex flex-column align-center ga-5 register-form">
           <v-text-field variant="underlined" v-model="formData.name" label="Name"
             :error-messages="errors.name ? [errors.name] : []" @input="errors.name = rules.name(formData.name)"
@@ -219,12 +219,11 @@ const submitRegisterForm = async () => {
 .register-form {
   border: 1px solid #000;
   padding: 50px 75px;
-  display: flex;
+  /* display: flex;
   flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  max-width: 424px;
-  margin: auto;
+  gap: 16px;  */
+  width: 424px;
+  /* margin: auto; */
 }
 
 .v-text-field {
@@ -262,7 +261,7 @@ const submitRegisterForm = async () => {
 @media screen and (max-width: 768px) {
   .register-form {
     padding: 50px 65px;
-    max-width: unset;
+    width: unset;
   }
 }
 

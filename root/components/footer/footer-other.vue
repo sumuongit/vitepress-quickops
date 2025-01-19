@@ -94,7 +94,7 @@ import Footer from '../footer-main.vue';
   line-height: 24px;
   letter-spacing: -0.16px;
   border-radius: 6px;
-  background: #2a335d;
+  background: #2A335D;
   text-transform: unset !important;
   text-decoration: none;
 }

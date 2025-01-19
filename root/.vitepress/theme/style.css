@@ -234,7 +234,7 @@ img {
   font-size: 16px;
   font-style: normal;
   font-weight: 500;
-  line-height: 20px;   
+  line-height: 20px;
 }
 
 .v-textarea .v-input__control textarea {
@@ -246,15 +246,15 @@ img {
   line-height: 20px;
 }
 
-.v-btn--active:hover > .v-btn__overlay {
+.v-btn--active:hover>.v-btn__overlay {
   opacity: 0;
 }
 
-.v-btn:hover > .v-btn__overlay {
+.v-btn:hover>.v-btn__overlay {
   opacity: 0;
 }
 
-.v-btn--active > .v-btn__overlay {
+.v-btn--active>.v-btn__overlay {
   opacity: 0;
 }
 
@@ -286,4 +286,8 @@ hr {
 p {
   border-bottom: none;
   box-shadow: none;
+}
+
+.ql-container {
+  height: 300px !important;  
 }

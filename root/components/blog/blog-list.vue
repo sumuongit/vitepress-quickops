@@ -1,16 +1,39 @@
 <script setup>
-import { ref, watch, computed } from 'vue';
+import { ref, watch, computed, onMounted } from 'vue';
 import ReusableBlogCard from '../../components/reusable-component/reusable-blog-card.vue';
-import blogData from '../../data/blog-data.json';
+//import blogData from '../../data/blog-data.json';
+import axios from 'axios'; //
 
-const blogItems = ref(blogData);
+const blogItems = ref([]);
 
 const props = defineProps({
   category: String
 });
 
+let baseUrl = '';
+if (import.meta.env.MODE === 'development') {
+  baseUrl = import.meta.env.VITE_DEV_BASE_URL;
+} else if (import.meta.env.MODE === 'production') {
+  baseUrl = import.meta.env.VITE_PRO_BASE_URL;
+} else {
+  console.log('Running client in unknown or development mode');
+}
+
 const itemsPerPage = 9;
 const currentPage = ref(1);
+
+const fetchBlogData = async () => {
+  try {
+    const response = await axios.get(`${baseUrl}/api/blog/read-all`);
+    blogItems.value = response.data;
+  } catch (error) {
+    console.error("Error fetching blog data:", error);
+  }
+};
+
+onMounted(() => {
+  fetchBlogData();
+});
 
 watch(
   () => props.category,
@@ -52,7 +75,7 @@ const isListExhausted = computed(() => {
           <v-row>
             <ReusableBlogCard v-for="(card, index) in paginatedItems" :key="index" :banner="card.banner"
               :title="card.title" :date="card.date" :author="card.author" :category="card.categoryFull"
-              :slug="card.slug">
+              :slug="card.slug" :id="card._id">
             </ReusableBlogCard>
           </v-row>
         </v-container>

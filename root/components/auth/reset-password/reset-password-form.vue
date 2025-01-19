@@ -72,7 +72,7 @@ onMounted(async () => {
       withCredentials: true
     });
     localStorage.removeItem('authToken');
-    router.go('/');
+    router.go('/sign-in');
   }
 
   try {
@@ -91,7 +91,7 @@ onMounted(async () => {
     //   withCredentials: true
     // });
     localStorage.removeItem('authToken');
-    router.go('/');
+    router.go('/sign-in');
   }
 });
 
@@ -131,8 +131,7 @@ const submitResetPasswordForm = async () => {
       if (response.data.success) {
         snackbarMessage.value = 'Password reset successfully!';
         snackbarColor.value = 'success';
-        snackbar.value = true;
-        //router.go('/');
+        snackbar.value = true;       
         emit('reset-complete');
       } else {
         throw new Error('Password not reset. Please try again.');
@@ -171,9 +170,9 @@ const submitResetPasswordForm = async () => {
 </script>
 
 <template>
-  <div class="d-flex flex-column justify-center align-center ga-5">
-    <div class="d-flex flex-column justify-center align-center mt-10 w-25 wrapper">
-      <v-form class="w-100">
+  <div class="d-flex flex-column justify-center align-center ga-5" style="margin-bottom: 200px;">
+    <div class="d-flex flex-column justify-center align-center mt-10 wrapper">
+      <v-form>
         <div class="d-flex flex-column align-center ga-5 reset-password-form">
           <v-text-field variant="underlined" v-model="formData.password" :type="showPassword ? 'text' : 'password'"
             label="New Password" class="w-100" @click:append-inner="showPassword = !showPassword"
@@ -222,12 +221,11 @@ const submitResetPasswordForm = async () => {
 .reset-password-form {
   border: 1px solid #000;
   padding: 50px 75px;
-  display: flex;
+  /* display: flex;
   flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  max-width: 424px;
-  margin: auto;
+  gap: 16px;  */
+  width: 424px;
+  /* margin: auto; */
 }
 
 .v-text-field {
@@ -264,7 +262,7 @@ const submitResetPasswordForm = async () => {
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
   .reset-password-form {
-    max-width: unset;
+    width: unset;
   }
 }
 
