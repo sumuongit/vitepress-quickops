@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { formatDate } from '../../utils/formatDate';
 import { jwtDecode } from 'jwt-decode';
 import axios from 'axios';
 
@@ -44,10 +45,6 @@ const isMobile = computed(() => windowWidth.value < 768);
 // Watch for window resize using a reactive windowWidth
 const handleResize = () => {
   windowWidth.value = window.innerWidth;
-};
-
-const onUpdate = (id) => {
-  console.log(`Update blog with ID: ${id}`);
 };
 
 const onDelete = (id) => {
@@ -105,7 +102,7 @@ const minimizetitle = (title, maxlength) => {
             <v-img width="100%" :src="props.banner" aspect-ratio="16/9" cover></v-img>
           </div>
           <div class="d-flex ga-1 date-author">
-            <span>{{ props.date }}</span>
+            <span>{{ formatDate(props.date) }}</span>
             <span>-</span>
             <span>
               {{ props.author }}
@@ -118,13 +115,14 @@ const minimizetitle = (title, maxlength) => {
         <!-- Add buttons container -->
         <div class="d-flex justify-space-between px-2 pt-2 pb-2">
           <!-- Left-aligned button -->
-          <v-btn :href="`${baseUrl}/blogs/${props.id}`" density="default"
+          <!-- <v-btn :href="`${baseUrl}/blogs/${props.id}`" density="default" -->
+           <v-btn :href="`/blog-detail?id=${props.id}`" density="default"
             class="elevation-0 action-btn">
             Read More
           </v-btn>
           <!-- Right-aligned buttons -->
           <div class="d-flex ga-2">
-            <v-btn v-if="isAuthenticated && userRole === 'admin'" @click="onUpdate(props.id)" density="default"
+            <v-btn v-if="isAuthenticated && userRole === 'admin'" :href="`/update-blog?id=${props.id}`" density="default"
               class="elevation-0 action-btn">
               Update
             </v-btn>
@@ -175,7 +173,7 @@ a {
   text-decoration: none;
 }
 
-a:hover .v-card {
+.v-card:hover {
   background-color: rgb(235, 245, 247);
 }
 

@@ -22,9 +22,9 @@ import BlogDetailLayout from '../components/blog/blog-detail-layout.vue';
 import BlogDetailTopBar from '../components/blog/blog-detail-topbar.vue';
 import BlogDetailLeftBar from '../components/blog/blog-detail-leftbar.vue';
 import BlogDetailBottomBar from '../components/blog/blog-detail-bottombar.vue';
-import blogData from '../data/blog-data.json';
+//import blogData from '../data/blog-data.json';
 
-const blogItems = ref(blogData);
+const blogItems = ref('');
 const currentSlug = ref('');
 const foundBlog = ref(null);
 

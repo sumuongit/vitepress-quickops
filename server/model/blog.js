@@ -3,8 +3,7 @@ const bCrypt = require('bcryptjs');
 
 const blogSchema = new mongoose.Schema({
     title: {
-        rquired: true,   
-        unique: true,  
+        required: true,          
         trim: true,    
         type: String
     },
@@ -18,13 +17,11 @@ const blogSchema = new mongoose.Schema({
         type: Date
     },
     category: {
-        required: true,     
-        trim: true,        
+        required: true,   
         type: String
     },
-    slug: {
-        required: true,     
-        trim: true,        
+    description: {
+        required: true,    
         type: String
     },
     content: {
@@ -34,15 +31,7 @@ const blogSchema = new mongoose.Schema({
     banner: {
         required: true,      
         type: String
-    },
-    createdAt: {
-        default: Date.now,
-        type: Date
-    },
-    updatedAt: {
-        default: Date.now,
-        type: Date
-    }     
+    }    
 })
 
 module.exports = mongoose.model('Blog', blogSchema);

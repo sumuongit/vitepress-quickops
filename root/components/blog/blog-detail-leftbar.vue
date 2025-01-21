@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { formatDate } from '../../utils/formatDate';
 
 let baseUrl = '';
 if (import.meta.env.MODE === 'development') {
@@ -14,20 +15,20 @@ const props = defineProps({
   date: String,
   author: String,
   title: String,
-  slug: String
+  id: String
 });
 
 const linkedinShareUrl = computed(
   () =>
-    `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
+    `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${baseUrl}/blogs/${props.id}.html`)}`
 );
 const twitterShareUrl = computed(
   () =>
-    `https://twitter.com/intent/tweet?url=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
+    `https://twitter.com/intent/tweet?url=${encodeURIComponent(`${baseUrl}/blogs/${props.id}.html`)}`
 );
 const facebookShareUrl = computed(
   () =>
-    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${baseUrl}/blogs/${props.slug}.html`)}`
+    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${baseUrl}/blogs/${props.id}.html`)}`
 );
 </script>
 
@@ -35,7 +36,7 @@ const facebookShareUrl = computed(
   <div class="d-flex flex-column ga-10">
     <div class="d-flex flex-column ga-1">
       <div class="textHead">Date</div>
-      <div class="text">{{ props.date }}</div>
+      <div class="text">{{ formatDate(props.date) }}</div>
     </div>
     <div class="d-flex flex-column ga-1">
       <div class="textHead">Author</div>

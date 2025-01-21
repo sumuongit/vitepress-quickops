@@ -1,7 +1,7 @@
 <script setup>
   const props = defineProps({
     title: String,
-    categoryFull: String
+    category: String
   });
 </script>
 
@@ -13,7 +13,7 @@
   >
     <div class="d-flex justify-center align-center ga-1 pa-2">
       <v-btn density="default" class="elevation-0 blog-category"
-        >{{ props.categoryFull }}
+        >{{ props.category }}
       </v-btn>
     </div>
     <div class="d-flex align-center ga-2">

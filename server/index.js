@@ -43,6 +43,7 @@ app.use('/api', blogRoute);
 
 // Serve static files from the VitePress `dist` directory
 //app.use(express.static(path.join(__dirname, '..', 'root', '.vitepress', 'dist')));
+app.use(express.static(path.join(__dirname, 'public/image/blog')));
 app.use(express.static(path.join(__dirname, 'public/dist')));
 
 app.post('/api/send-email-query', async (req, res) => {
@@ -83,6 +84,10 @@ app.get('*', (req, res) => {
         res.sendFile(path.join(__dirname, 'public/dist/reset-password.html'));
     } else if (req.path === '/create-blog') {
         res.sendFile(path.join(__dirname, 'public/dist/create-blog.html'));
+    } else if (req.path === '/update-blog') {
+        res.sendFile(path.join(__dirname, 'public/dist/update-blog.html'));
+    } else if (req.path === '/blog-detail') {
+        res.sendFile(path.join(__dirname, 'public/dist/blog-detail.html'));
     } else {
         res.sendFile(path.join(__dirname, 'public/dist/index.html'));
     }

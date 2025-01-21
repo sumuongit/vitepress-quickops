@@ -21,7 +21,7 @@ class blogData {
 
     async readAll() {
         try {
-            const result = await blogModel.find().sort({ createdAt: 'desc' });
+            const result = await blogModel.find().sort({ date: 'desc' });
             return { success: true, data: result };
         } catch (err) {
             return { success: false, message: err.message };

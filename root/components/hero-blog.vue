@@ -128,22 +128,22 @@ onMounted(async () => {
                 :class="selectedCategory === 'all' ? 'active' : ''" class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
                 @click="handleCategoryClick('all')">All</v-btn></span>
-            <span class="d-flex align-center" :class="selectedCategory === 'insights' ? 'active' : ''"><v-btn
-                value="insights" :class="selectedCategory === 'insights' ? 'active' : ''" class="switch-btn-inner"
+            <span class="d-flex align-center" :class="selectedCategory === 'Opinions & Insights' ? 'active' : ''"><v-btn
+                value="Opinions & Insights" :class="selectedCategory === 'Opinions & Insights' ? 'active' : ''" class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                @click="handleCategoryClick('insights')">Opinions & Insights</v-btn></span>
-            <span class="d-flex align-center" :class="selectedCategory === 'platform' ? 'active' : ''"><v-btn
-                value="platform" :class="selectedCategory === 'platform' ? 'active' : ''" class="switch-btn-inner"
+                @click="handleCategoryClick('Opinions & Insights')">Opinions & Insights</v-btn></span>
+            <span class="d-flex align-center" :class="selectedCategory === 'The Platform' ? 'active' : ''"><v-btn
+                value="The Platform" :class="selectedCategory === 'The Platform' ? 'active' : ''" class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                @click="handleCategoryClick('platform')">The Platform</v-btn></span>
-            <span class="d-flex align-center" :class="selectedCategory === 'culture' ? 'active' : ''"><v-btn
-                value="culture" :class="selectedCategory === 'culture' ? 'active' : ''" class="switch-btn-inner"
+                @click="handleCategoryClick('The Platform')">The Platform</v-btn></span>
+            <span class="d-flex align-center" :class="selectedCategory === 'Company Culture' ? 'active' : ''"><v-btn
+                value="Company Culture" :class="selectedCategory === 'Company Culture' ? 'active' : ''" class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                @click="handleCategoryClick('culture')">Company Culture</v-btn></span>
-            <span class="d-flex align-center" :class="selectedCategory === 'news' ? 'active' : ''"><v-btn value="news"
-                :class="selectedCategory === 'news' ? 'active' : ''" class="switch-btn-inner"
+                @click="handleCategoryClick('Company Culture')">Company Culture</v-btn></span>
+            <span class="d-flex align-center" :class="selectedCategory === 'Highnote News' ? 'active' : ''"><v-btn value="Highnote News"
+                :class="selectedCategory === 'Highnote News' ? 'active' : ''" class="switch-btn-inner"
                 style="width: auto; padding: 10px; background-color: #ebf5f7"
-                @click="handleCategoryClick('news')">Highnote News</v-btn></span>
+                @click="handleCategoryClick('Highnote News')">Highnote News</v-btn></span>
           </v-btn-toggle>
         </div>
       </div>

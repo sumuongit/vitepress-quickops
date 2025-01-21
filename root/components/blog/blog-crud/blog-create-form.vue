@@ -1,7 +1,10 @@
 <script setup>
 import { ref, computed } from 'vue';
+import { useRouter } from 'vitepress';
 import axios from 'axios';
 import '@vueup/vue-quill/dist/vue-quill.snow.css';
+
+const router = useRouter();
 
 let baseUrl = '';
 if (import.meta.env.MODE === 'development') {
@@ -17,6 +20,10 @@ const snackbarMessage = ref('');
 const snackbarColor = ref('');
 const isDatePickerShown = ref(false);
 
+const quillEditorRef = ref(null);
+const fileUploadRef = ref(null);
+const isEditorReady = ref(false);
+
 const isSubmitting = ref(false);
 
 const formData = ref({
@@ -24,7 +31,7 @@ const formData = ref({
   author: '',
   date: new Date(),
   category: null,
-  slug: '',
+  description: '',
   banner: null,
   content: ''
 });
@@ -34,13 +41,13 @@ const errors = ref({
   author: null,
   date: null,
   category: null,
-  slug: null,
+  description: null,
   banner: null,
   content: null
 });
 
 const categories = [
-  'Opinion & Insights',
+  'Opinions & Insights',
   'The Platform',
   'Company Culture',
   'Highnote News'
@@ -51,7 +58,7 @@ const rules = {
   author: value => (value ? '' : 'Author Name is required'),
   date: value => (value ? '' : 'Date is required'),
   category: value => (value ? '' : 'Category is required'),
-  slug: value => (value ? '' : 'Slug is required'),
+  description: value => (value ? '' : 'Description is required'),
   banner: value => (value ? '' : 'Banner Image is required'),
   content: (value) => {
     if (!value || typeof value !== 'string' || value.trim() === '') {
@@ -62,11 +69,24 @@ const rules = {
 };
 
 const formattedDate = computed(() => {
-  const date = formData.value.date;
-  return `${date.getDate().toString().padStart(2, '0')}-${(date.getMonth() + 1)
-    .toString()
-    .padStart(2, '0')}-${date.getFullYear()}`;
+  const date = new Date(formData.value.date);
+  if (!isNaN(date)) {
+    return `${date.getDate().toString().padStart(2, '0')}-${(date.getMonth() + 1)
+      .toString()
+      .padStart(2, '0')}-${date.getFullYear()}`;
+  }
 });
+
+const isTokenExpired = (token) => {
+  try {
+    const payload = jwtDecode(token);
+    const currentTime = Math.floor(Date.now() / 1000);
+    return payload.exp < currentTime;
+  } catch (error) {
+    //console.error('Invalid token format:', error);
+    return true;
+  }
+};
 
 const validateForm = () => {
   let isValid = true;
@@ -91,44 +111,111 @@ const handleBannerUpload = (event) => {
   }
 };
 
-const handleInputChange = (value) => {
-  const content = typeof value === 'string' ? value : '';
-  formData.value.content = content;
-  errors.value.content = rules.content(content);
+const onEditorReady = () => {
+  isEditorReady.value = true;
+};
+
+const handleContentChange = () => {
+  if (isEditorReady.value && quillEditorRef.value) {
+    const content = quillEditorRef.value.getHTML();
+    formData.value.content = content;
+    errors.value.content = rules.content(content);
+  }
 };
 
 const submitForm = async () => {
   if (validateForm()) {
     isSubmitting.value = true;
     try {
-      await axios.post(`${baseUrl}/api/blog/create`, {
-        title: formData.value.title,
-        author: formData.value.author,
-        date: formData.value.date,
-        category: formData.value.category,
-        slug: formData.value.slug,
-        banner: formData.value.banner,
-        content: formData.value.content
-      });
+      const token = localStorage.getItem('authToken');
+      if (token && isTokenExpired(token)) throw new Error('Token expired. Please log in again.');
 
-      snackbarMessage.value = 'Blog has been created successfully!';
+      // Create FormData object
+      const formDataObj = new FormData();
+      formDataObj.append('title', formData.value.title);
+      formDataObj.append('author', formData.value.author);
+      formDataObj.append('date', formData.value.date.toISOString());
+      formDataObj.append('category', formData.value.category);
+      formDataObj.append('description', formData.value.description);
+      if (formData.value.banner) {
+        formDataObj.append('banner', formData.value.banner);
+      }
+      formDataObj.append('content', formData.value.content);
+
+      await axios.post(`${baseUrl}/api/blog/create`, formDataObj,
+        {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+          },
+          withCredentials: true
+        }
+      );
+
+      snackbarMessage.value = 'Blog has been created successfully';
       snackbarColor.value = 'success';
       snackbar.value = true;
     } catch (error) {
-      console.error('Error creating blog:', error);
-      snackbarMessage.value =
-        'An error occurred while creating the blog. Please try again later.';
-      snackbarColor.value = 'error';
-      snackbar.value = true;
+      try {
+        const refreshResponse = await axios.post(`${baseUrl}/api/auth/refreshToken`, {}, {
+          withCredentials: true
+        });
+
+        localStorage.setItem('authToken', refreshResponse.data.token);
+
+        // Create FormData object
+        const formDataObj = new FormData();
+        formDataObj.append('title', formData.value.title);
+        formDataObj.append('author', formData.value.author);
+        formDataObj.append('date', formData.value.date.toISOString());
+        formDataObj.append('category', formData.value.category);
+        formDataObj.append('description', formData.value.description);
+        if (formData.value.banner) {
+          formDataObj.append('banner', formData.value.banner);
+        }
+        formDataObj.append('content', formData.value.content);
+
+        await axios.post(`${baseUrl}/api/blog/create`, formDataObj,
+          {
+            headers: {
+              'Authorization': `Bearer ${refreshResponse.data.token}`,
+            },
+            withCredentials: true
+          }
+        );
+
+        snackbarMessage.value = 'Blog has been created successfully';
+        snackbarColor.value = 'success';
+        snackbar.value = true;
+      }
+
+      catch {
+        localStorage.removeItem('authToken');
+        router.go('/');
+      }
     } finally {
       isSubmitting.value = false;
     }
 
-    Object.keys(formData.value).forEach(key => {
-      formData.value[key] = '';
+    // Reset the form fields
+    Object.keys(formData.value).forEach((key) => {
+      if (key !== 'date') {
+        formData.value[key] = '';
+      }
     });
+
+    // Clear Quill editor content
+    if (quillEditorRef.value) {
+      quillEditorRef.value.setContents([]);
+    }
+
+    // Reset file input
+    if (fileUploadRef.value) {
+      fileUploadRef.value.value = '';
+    }
+      formData.value.banner = null;
+      errors.value.banner = rules.banner(null);   
   } else {
-    snackbarMessage.value = 'Please fill in all required fields correctly.';
+    snackbarMessage.value = 'Please fill up all required fields correctly.';
     snackbarColor.value = 'error';
     snackbar.value = true;
   }
@@ -146,14 +233,21 @@ const submitForm = async () => {
                 :error-messages="errors.title ? [errors.title] : []" @input="errors.title = rules.title(formData.title)"
                 required />
             </div>
+
+            <div class="d-flex flex-column w-50">
+              <v-text-field variant="underlined" v-model="formData.description" label="Description"
+                :error-messages="errors.description ? [errors.description] : []"
+                @input="errors.description = rules.description(formData.description)" required />
+            </div>
+          </div>
+
+          <div class="d-flex justify-space-between w-100 ga-5">
             <div class="d-flex flex-column w-50">
               <v-text-field variant="underlined" v-model="formData.author" label="Author Name"
                 :error-messages="errors.author ? [errors.author] : []"
                 @input="errors.author = rules.author(formData.author)" required />
             </div>
-          </div>
 
-          <div class="d-flex justify-space-between w-100 ga-5">
             <div class="d-flex flex-column w-50">
               <v-menu v-model="isDatePickerShown">
                 <template #activator="{ props }">
@@ -164,32 +258,27 @@ const submitForm = async () => {
                   @update:modelValue="isDatePickerShown = false"></v-date-picker>
               </v-menu>
             </div>
+          </div>
+
+          <div class="d-flex justify-space-between w-100 ga-5">
             <div class="d-flex flex-column w-50">
               <v-select variant="underlined" v-model="formData.category" :items="categories" label="Select Category"
                 :error-messages="errors.category ? [errors.category] : []"
                 @input="errors.category = rules.category(formData.category)" required />
             </div>
-          </div>
-
-          <div class="d-flex justify-space-between w-100 ga-5">
-            <div class="d-flex flex-column w-50">
-              <v-text-field variant="underlined" v-model="formData.slug" label="Slug"
-                :error-messages="errors.slug ? [errors.slug] : []" @input="errors.slug = rules.slug(formData.slug)"
-                placeholder="modernizing-your-application-architecture" required />
-            </div>
 
             <div class="d-flex flex-column w-50">
               <v-text-field type="file" variant="underlined" @change="handleBannerUpload" label="Banner Image"
-                accept='.jpeg, .png, .jpg' :error-messages="errors.banner ? [errors.banner] : []"
+                ref="fileUploadRef" accept='.jpeg, .png, .jpg, .JPG, .JPEG, .PNG'
+                :error-messages="errors.banner ? [errors.banner] : []"
                 @input="errors.banner = rules.banner(formData.banner)" required />
             </div>
           </div>
 
           <div class="d-flex flex-column w-100">
             <v-label class="mb-1">Content</v-label>
-            <QuillEditor v-model="formData.content" theme="snow"
-              @textChange="(delta, oldContents, source) => handleInputChange($refs.quillEditorRef.getText().trim())"
-              ref="quillEditorRef" />
+            <QuillEditor v-model="formData.content" theme="snow" toolbar="full" :options="quillConfig"
+              @ready="onEditorReady" @textChange="handleContentChange" ref="quillEditorRef" />
             <p v-if="errors.content" class="contentErrorMessage">{{ errors.content }}</p>
           </div>
 
