@@ -1,8 +1,17 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vitepress';
 import axios from 'axios';
 import '@vueup/vue-quill/dist/vue-quill.snow.css';
+
+const QuillEditor = ref(null);
+
+onMounted(() => {
+  // Lazy load the QuillEditor only in the client
+  import('@vueup/vue-quill').then((module) => {
+    QuillEditor.value = module.QuillEditor;
+  });
+});
 
 const router = useRouter();
 
@@ -21,7 +30,7 @@ const snackbarColor = ref('');
 const isDatePickerShown = ref(false);
 
 const quillEditorRef = ref(null);
-const fileUploadRef = ref(null);
+const fileInputRef = ref(null);
 const isEditorReady = ref(false);
 
 const isSubmitting = ref(false);
@@ -59,7 +68,11 @@ const rules = {
   date: value => (value ? '' : 'Date is required'),
   category: value => (value ? '' : 'Category is required'),
   description: value => (value ? '' : 'Description is required'),
-  banner: value => (value ? '' : 'Banner Image is required'),
+  banner: (value) => {
+    if (!value) return 'Banner Image is required';
+    if (value.size > 10 * 1024 * 1024) return 'Banner image size should be less than 10 MB!';
+    return '';
+  },
   content: (value) => {
     if (!value || typeof value !== 'string' || value.trim() === '') {
       return 'Content is required';
@@ -99,7 +112,7 @@ const validateForm = () => {
   return isValid;
 };
 
-const handleBannerUpload = (event) => {
+const handleFileUpload = (event) => {
   const fileInput = event.target;
   if (fileInput.files && fileInput.files.length > 0) {
     const file = fileInput.files[0];
@@ -137,6 +150,9 @@ const submitForm = async () => {
       formDataObj.append('date', formData.value.date.toISOString());
       formDataObj.append('category', formData.value.category);
       formDataObj.append('description', formData.value.description);
+      // if (fileInputRef.value) {
+      //   formDataObj.append('banner', fileInputRef.value);
+      // }
       if (formData.value.banner) {
         formDataObj.append('banner', formData.value.banner);
       }
@@ -169,6 +185,9 @@ const submitForm = async () => {
         formDataObj.append('date', formData.value.date.toISOString());
         formDataObj.append('category', formData.value.category);
         formDataObj.append('description', formData.value.description);
+        // if (fileInputRef.value) {
+        //   formDataObj.append('banner', fileInputRef.value);
+        // }
         if (formData.value.banner) {
           formDataObj.append('banner', formData.value.banner);
         }
@@ -182,12 +201,10 @@ const submitForm = async () => {
             withCredentials: true
           }
         );
-
         snackbarMessage.value = 'Blog has been created successfully';
         snackbarColor.value = 'success';
         snackbar.value = true;
       }
-
       catch {
         localStorage.removeItem('authToken');
         router.go('/');
@@ -209,11 +226,11 @@ const submitForm = async () => {
     }
 
     // Reset file input
-    if (fileUploadRef.value) {
-      fileUploadRef.value.value = '';
+    if (fileInputRef.value) {
+      // fileInputRef.value.internalValue = null;
+      // fileInputRef.value.banner = null;
+      // errors.value.banner = rules.banner(null);
     }
-      formData.value.banner = null;
-      errors.value.banner = rules.banner(null);   
   } else {
     snackbarMessage.value = 'Please fill up all required fields correctly.';
     snackbarColor.value = 'error';
@@ -230,12 +247,13 @@ const submitForm = async () => {
           <div class="d-flex justify-space-between w-100 ga-5">
             <div class="d-flex flex-column w-50">
               <v-text-field variant="underlined" v-model="formData.title" label="Title"
-                :error-messages="errors.title ? [errors.title] : []" @input="errors.title = rules.title(formData.title)"
-                required />
+                prepend-inner-icon="mdi-text-recognition" :error-messages="errors.title ? [errors.title] : []"
+                @input="errors.title = rules.title(formData.title)" required />
             </div>
 
             <div class="d-flex flex-column w-50">
               <v-text-field variant="underlined" v-model="formData.description" label="Description"
+                prepend-inner-icon="mdi-text-box-outline"
                 :error-messages="errors.description ? [errors.description] : []"
                 @input="errors.description = rules.description(formData.description)" required />
             </div>
@@ -244,15 +262,15 @@ const submitForm = async () => {
           <div class="d-flex justify-space-between w-100 ga-5">
             <div class="d-flex flex-column w-50">
               <v-text-field variant="underlined" v-model="formData.author" label="Author Name"
-                :error-messages="errors.author ? [errors.author] : []"
-                @input="errors.author = rules.author(formData.author)" required />
+                prepend-inner-icon="mdi-account-outline" :error-messages="errors.author ? [errors.author] : []"
+                required />
             </div>
 
             <div class="d-flex flex-column w-50">
               <v-menu v-model="isDatePickerShown">
                 <template #activator="{ props }">
-                  <v-text-field v-bind="props" v-model="formattedDate" label="Date" readonly
-                    :append-inner-icon="IconCalendar" class="fromDate-bg-color" />
+                  <v-text-field v-bind="props" v-model="formattedDate" label="Date"
+                    prepend-inner-icon="mdi-calendar-range" readonly class="fromDate-bg-color" />
                 </template>
                 <v-date-picker v-model="formData.date" :hide-header="true"
                   @update:modelValue="isDatePickerShown = false"></v-date-picker>
@@ -263,22 +281,27 @@ const submitForm = async () => {
           <div class="d-flex justify-space-between w-100 ga-5">
             <div class="d-flex flex-column w-50">
               <v-select variant="underlined" v-model="formData.category" :items="categories" label="Select Category"
-                :error-messages="errors.category ? [errors.category] : []"
-                @input="errors.category = rules.category(formData.category)" required />
+                prepend-inner-icon="mdi-alpha-c-circle-outline"
+                :error-messages="errors.category ? [errors.category] : []" required />
             </div>
 
             <div class="d-flex flex-column w-50">
-              <v-text-field type="file" variant="underlined" @change="handleBannerUpload" label="Banner Image"
-                ref="fileUploadRef" accept='.jpeg, .png, .jpg, .JPG, .JPEG, .PNG'
+              <v-text-field type="file" variant="underlined" @change="handleFileUpload" label="Banner Image"
+                ref="fileInputRef" accept='.jpeg, .png, .jpg, .JPG, .JPEG, .PNG'
                 :error-messages="errors.banner ? [errors.banner] : []"
                 @input="errors.banner = rules.banner(formData.banner)" required />
             </div>
+            <!-- <div class="d-flex flex-column w-50">
+              <v-file-input variant="underlined" v-model="formData.banner" label="Banner Image" ref="fileInputRef"
+                @change="handleFileUpload" accept="image/*" :error-messages="errors.banner ? [errors.banner] : []"
+                required />
+            </div> -->
           </div>
 
-          <div class="d-flex flex-column w-100">
+          <div v-if="QuillEditor" class="d-flex flex-column w-100">
             <v-label class="mb-1">Content</v-label>
-            <QuillEditor v-model="formData.content" theme="snow" toolbar="full" :options="quillConfig"
-              @ready="onEditorReady" @textChange="handleContentChange" ref="quillEditorRef" />
+            <QuillEditor v-model="formData.content" theme="snow" toolbar="full" @ready="onEditorReady"
+              @textChange="handleContentChange" ref="quillEditorRef" />
             <p v-if="errors.content" class="contentErrorMessage">{{ errors.content }}</p>
           </div>
 

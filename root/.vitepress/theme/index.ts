@@ -7,7 +7,7 @@ import { createVuetify } from 'vuetify'
 import { aliases, mdi } from 'vuetify/iconsets/mdi'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
-import '@mdi/font/css/materialdesignicons.css'
+import '@mdi/font/css/materialdesignicons.css';
 
 const customTheme = {
   dark: false,
@@ -43,12 +43,12 @@ export default {
   },
   //Layout: BaseLayout,
   enhanceApp({ app }) {
-    if (typeof window !== 'undefined') {
+    //if (typeof window !== 'undefined') {
       // Dynamically import and register QuillEditor on the client side
-      import('@vueup/vue-quill').then(({ QuillEditor }) => {
-        app.component('QuillEditor', QuillEditor);       
-      });
-    }
+      // import('@vueup/vue-quill').then(({ QuillEditor }) => {
+      //   app.component('QuillEditor', QuillEditor);       
+      // });
+    //}
     app.use(vuetify);
   }
 } //satisfies Theme

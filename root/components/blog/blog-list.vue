@@ -27,11 +27,16 @@ const fetchBlogData = async () => {
     blogItems.value = Array.isArray(response.data.data) ? response.data.data.map(item => {
       item.date = new Date(item.date).toLocaleDateString();
       return item;
-    }) : [];    
+    }) : [];
   } catch (error) {
     console.error("Error fetching blog data:", error);
     blogItems.value = [];
   }
+};
+
+const handleBlogDeletion = (deletedId) => {
+  blogItems.value = blogItems.value.filter(item => item._id !== deletedId);
+  //currentPage.value = 1;
 };
 
 onMounted(() => {
@@ -79,8 +84,8 @@ const isListExhausted = computed(() => {
         <v-container fluid>
           <v-row>
             <ReusableBlogCard v-for="(card, index) in paginatedItems" :key="index" :banner="card.banner"
-              :title="card.title" :date="card.date" :author="card.author" :category="card.category"
-              :id="card._id">
+              :title="card.title" :date="card.date" :author="card.author" :category="card.category" :id="card._id"
+              @blog-deleted="handleBlogDeletion">
             </ReusableBlogCard>
           </v-row>
         </v-container>

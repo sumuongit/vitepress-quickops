@@ -169,18 +169,18 @@ const submitRegisterForm = async () => {
     <div class="d-flex flex-column justify-center align-center mt-10 wrapper">
       <v-form>
         <div class="d-flex flex-column align-center ga-5 register-form">
-          <v-text-field variant="underlined" v-model="formData.name" label="Name"
+          <v-text-field variant="underlined" v-model="formData.name" label="Name" prepend-inner-icon="mdi-account-outline"
             :error-messages="errors.name ? [errors.name] : []" @input="errors.name = rules.name(formData.name)"
             required />
-          <v-text-field variant="underlined" v-model="formData.email" label="Email Address"
+          <v-text-field variant="underlined" v-model="formData.email" label="Email Address" prepend-inner-icon="mdi-email-outline" 
             :error-messages="errors.email ? [errors.email] : []" @input="errors.email = rules.email(formData.email)"
             placeholder="youremail@anwargroup.net" required />
           <v-text-field variant="underlined" v-model="formData.password" :type="showPassword ? 'text' : 'password'"
-            label="Password" class="w-100" @click:append-inner="showPassword = !showPassword"
+            label="Password" prepend-inner-icon="mdi-lock-outline" class="w-100" @click:append-inner="showPassword = !showPassword"
             :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
             :error-messages="errors.password ? [errors.password] : []"
             @input="errors.password = rules.password(formData.password)" required />
-          <v-select variant="underlined" v-model="formData.role" :items="['admin', 'user']" label="Role"
+          <v-select variant="underlined" v-model="formData.role" :items="['admin', 'user']" label="Role" prepend-inner-icon="mdi-account-circle-outline"
             :error-messages="errors.role ? [errors.role] : []" @change="errors.role = rules.role(formData.role)"
             required />
           <div class="d-flex justify-center">

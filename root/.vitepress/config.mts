@@ -26,7 +26,7 @@ export default defineConfig({
   },
   vite: {
     ssr: {
-      noExternal: [/\.css$/, /^vuetify/],      
+      noExternal: [/\.css$/, /^vuetify/, '@vueup/vue-quill'],      
     },    
     // server: {
     //   host: '0.0.0.0',

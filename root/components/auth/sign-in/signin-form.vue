@@ -119,10 +119,11 @@ const submitSigninForm = async () => {
       <v-form>
         <div class="d-flex flex-column align-center ga-5 signin-form">
           <v-text-field variant="underlined" v-model="formData.email" label="Email Address"
-            :error-messages="errors.email ? [errors.email] : []" @input="errors.email = rules.email(formData.email)"
-            required />
+            prepend-inner-icon="mdi-email-outline" :error-messages="errors.email ? [errors.email] : []"
+            @input="errors.email = rules.email(formData.email)" required />
           <v-text-field variant="underlined" v-model="formData.password" :type="showPassword ? 'text' : 'password'"
-            label="Password" class="w-100" @click:append-inner="showPassword = !showPassword"
+            label="Password" class="w-100" prepend-inner-icon="mdi-lock-outline" 
+            @click:append-inner="showPassword = !showPassword"
             :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
             :error-messages="errors.password ? [errors.password] : []"
             @input="errors.password = rules.password(formData.password)" required />

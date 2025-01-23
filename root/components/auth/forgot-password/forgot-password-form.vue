@@ -109,7 +109,7 @@ const submitForgotPasswordForm = async () => {
     <div class="d-flex flex-column justify-center align-center mt-10 wrapper">
       <v-form>
         <div class="d-flex flex-column align-center ga-5 fetch-email-form">
-          <v-text-field variant="underlined" v-model="formData.email" label="Email Address"
+          <v-text-field variant="underlined" v-model="formData.email" label="Email Address" prepend-inner-icon="mdi-email-outline" 
             :error-messages="errors.email ? [errors.email] : []" @input="errors.email = rules.email(formData.email)"
             placeholder="youremail@anwargroup.net" required />
           <div class="d-flex justify-center">

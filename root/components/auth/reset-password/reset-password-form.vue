@@ -175,12 +175,12 @@ const submitResetPasswordForm = async () => {
       <v-form>
         <div class="d-flex flex-column align-center ga-5 reset-password-form">
           <v-text-field variant="underlined" v-model="formData.password" :type="showPassword ? 'text' : 'password'"
-            label="New Password" class="w-100" @click:append-inner="showPassword = !showPassword"
+            label="New Password" prepend-inner-icon="mdi-lock-outline" class="w-100" @click:append-inner="showPassword = !showPassword" 
             :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
             :error-messages="errors.password ? [errors.password] : []"
             @input="errors.password = rules.password(formData.password)" required />
           <v-text-field variant="underlined" v-model="formData.confirmPassword"
-            :type="showConfirmPassword ? 'text' : 'password'" label="Confirm Password" class="w-100"
+            :type="showConfirmPassword ? 'text' : 'password'" label="Confirm Password" prepend-inner-icon="mdi-lock-outline" class="w-100"
             @click:append-inner="showConfirmPassword = !showConfirmPassword"
             :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
             :error-messages="errors.confirmPassword ? [errors.confirmPassword] : []"

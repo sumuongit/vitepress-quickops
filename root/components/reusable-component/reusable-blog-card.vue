@@ -3,6 +3,9 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { formatDate } from '../../utils/formatDate';
 import { jwtDecode } from 'jwt-decode';
 import axios from 'axios';
+import { useRouter } from 'vitepress';
+
+const router = useRouter();
 
 const props = defineProps({
   banner: String,
@@ -10,7 +13,6 @@ const props = defineProps({
   author: String,
   title: String,
   category: String,
-  //slug: String
   id: String
 });
 
@@ -25,6 +27,7 @@ if (import.meta.env.MODE === 'development') {
 
 const isAuthenticated = ref(false);
 const userRole = ref('user');
+const emit = defineEmits();
 
 const isTokenExpired = (token) => {
   try {
@@ -47,8 +50,55 @@ const handleResize = () => {
   windowWidth.value = window.innerWidth;
 };
 
-const onDelete = (id) => {
-  console.log(`Delete blog with ID: ${id}`);
+const onDelete = async (id) => {
+  try {
+    const token = localStorage.getItem('authToken');
+    if (token && isTokenExpired(token)) throw new Error('Token expired. Please log in again.');
+
+    await axios.delete(`${baseUrl}/api/blog/delete/${id}`, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+      withCredentials: true
+    });
+    // Emit an event to the parent component to update the blog list
+    emit('blog-deleted', id);
+    closeDialog();
+  } catch (error) {
+    try {
+      const refreshResponse = await axios.post(`${baseUrl}/api/auth/refreshToken`, {}, {
+        withCredentials: true
+      });
+
+      localStorage.setItem('authToken', refreshResponse.data.token);
+
+      await axios.post(`${baseUrl}/api/blog/delete/${id}`,
+        {
+          headers: {
+            'Authorization': `Bearer ${refreshResponse.data.token}`,
+          },
+          withCredentials: true
+        }
+      );
+    }
+    catch {
+      localStorage.removeItem('authToken');
+      router.go('/');
+    }
+  }
+};
+
+const dialog = ref(false);
+const dialogBlogId = ref(null);
+
+const showDialog = (id) => {
+  dialogBlogId.value = id;
+  dialog.value = true;
+};
+
+const closeDialog = () => {
+  dialog.value = false;
+  dialogBlogId.value = null;
 };
 
 onMounted(async () => {
@@ -116,17 +166,16 @@ const minimizetitle = (title, maxlength) => {
         <div class="d-flex justify-space-between px-2 pt-2 pb-2">
           <!-- Left-aligned button -->
           <!-- <v-btn :href="`${baseUrl}/blogs/${props.id}`" density="default" -->
-           <v-btn :href="`/blog-detail?id=${props.id}`" density="default"
-            class="elevation-0 action-btn">
+          <v-btn :href="`/blog-detail?id=${props.id}`" density="default" class="elevation-0 action-btn">
             Read More
           </v-btn>
           <!-- Right-aligned buttons -->
           <div class="d-flex ga-2">
-            <v-btn v-if="isAuthenticated && userRole === 'admin'" :href="`/update-blog?id=${props.id}`" density="default"
-              class="elevation-0 action-btn">
+            <v-btn v-if="isAuthenticated && userRole === 'admin'" :href="`/update-blog?id=${props.id}`"
+              density="default" class="elevation-0 action-btn">
               Update
             </v-btn>
-            <v-btn v-if="isAuthenticated && userRole === 'admin'" @click="onDelete(props.id)" density="default"
+            <v-btn v-if="isAuthenticated && userRole === 'admin'" @click="showDialog(props.id)" density="default"
               class="elevation-0 action-btn">
               Delete
             </v-btn>
@@ -135,14 +184,29 @@ const minimizetitle = (title, maxlength) => {
       </v-card>
       <!-- </a> -->
     </div>
+    <v-dialog v-model="dialog" class="custom-dialog" max-width="400">
+      <v-card class="pa-5 v-card-bg-color">
+        <v-card-title class="d-flex justify-center text-h6">Confirm Deletion</v-card-title>
+        <v-card-text>Are you sure you want to delete this blog <b>{{ props.title }}</b>?</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn text @click="closeDialog" density="default" class="elevation-0 action-btn">Cancel</v-btn>
+          <v-btn text @click="onDelete(dialogBlogId)" density="default" class="elevation-0 action-btn">Delete</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-col>
 </template>
 <style scoped>
 .v-card {
-  background: transparent;
+  /* background: transparent; */
   width: 500px;
   /* height: 450px; */
   overflow: hidden;
+}
+
+.v-card-bg-color:hover {
+  background-color: #FFF !important;
 }
 
 .v-img {

@@ -60,14 +60,26 @@ exports.readAll = async function (req, res) {
 
 exports.update = async function (req, res) {
     try {
-        const blogToUpdate = req.body;
+        // const blogToUpdate = req.body;
+        // console.log(req.file)
+        // console.log(req.file.filename)
+        // console.log(req.body)
 
-        if (!blogToUpdate.title || !blogToUpdate.author || !blogToUpdate.date || !blogToUpdate.category || !blogToUpdate.content || !blogToUpdate.description || !blogToUpdate.banner) {
+        // if (!blogToUpdate.title || !blogToUpdate.author || !blogToUpdate.date || !blogToUpdate.category || !blogToUpdate.content || !blogToUpdate.description || !blogToUpdate.banner) {
+        //     return res.status(400).json({ message: "All fields are required." });
+        // }
+
+        if (req.file) {
+            req.body.banner = req.file.filename;
+        }
+
+        const { title, author, date, category, content, description, banner } = req.body;
+        if (!title || !author || !date || !category || !content || !description || !banner) {
             return res.status(400).json({ message: "All fields are required." });
         }
 
         const options = { new: true };
-        const blog = await blogService.update(req.params.id, blogToUpdate, options);
+        const blog = await blogService.update(req.params.id, req.body, options);
         res.status(200).json(blog);
     }
     catch (error) {
