@@ -19,8 +19,7 @@ export default defineConfig({
 
     // For PNG favicon
     //['link', { rel: 'icon', type: 'image/png', href: '/images/favicon.png', sizes: '105x96' }]
-  ],
-
+  ], 
   themeConfig: {
 
   },

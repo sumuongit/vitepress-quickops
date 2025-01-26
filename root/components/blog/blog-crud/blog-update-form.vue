@@ -91,6 +91,10 @@ const formattedDate = computed(() => {
   }
 });
 
+const closeDatePicker = () => {
+  isDatePickerShown.value = false;
+};
+
 const isTokenExpired = (token) => {
   try {
     const payload = jwtDecode(token);
@@ -283,13 +287,13 @@ const submitForm = async () => {
             </div>
 
             <div class="d-flex flex-column w-50">
-              <v-menu v-model="isDatePickerShown">
+              <v-menu v-model="isDatePickerShown" :close-on-content-click="false">
                 <template #activator="{ props }">
                   <v-text-field v-bind="props" v-model="formattedDate" label="Date"
                     prepend-inner-icon="mdi-calendar-range" readonly class="fromDate-bg-color" />
                 </template>
                 <v-date-picker v-model="formData.date" :hide-header="true"
-                  @update:modelValue="isDatePickerShown = false"></v-date-picker>
+                  @update:modelValue="closeDatePicker"></v-date-picker>
               </v-menu>
             </div>
           </div>
