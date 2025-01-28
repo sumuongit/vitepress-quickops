@@ -370,7 +370,7 @@ const submitForm = async () => {
 
 .create-blog-form {
   border: 1px solid #000;
-  padding: 50px 75px;
+  padding: 50px 55px;
   /* display: flex;
   flex-direction: column;
   gap: 16px;  */
@@ -412,6 +412,7 @@ const submitForm = async () => {
   }
 
   .create-blog-form {
+    padding: 50px 25px;
     width: unset;
   }
 }

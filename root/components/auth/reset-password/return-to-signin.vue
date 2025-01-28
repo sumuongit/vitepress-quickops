@@ -4,12 +4,12 @@ import { useRouter } from 'vitepress';
 const router = useRouter();
 
 const returnToSignIn = async () => {
-  router.go('/');
+  router.go('/sign-in');
 };
 </script>
 
 <template>
-  <div class="d-flex flex-column justify-center align-center ga-5">
+  <div class="d-flex flex-column justify-center align-center ga-5" style="margin-bottom: 200px;">
     <div class="d-flex flex-column justify-center align-center wrapper">
       <div class="d-flex flex-column align-center ga-5 return-to-signin-form">
         <div class="sub-title">
@@ -102,8 +102,12 @@ const returnToSignIn = async () => {
 
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
+  .wrapper {
+    margin-top: 50%;
+  }
+
   .return-to-signin-form {
-    max-width: unset;
+    max-width: 375px;
   }
 }
 

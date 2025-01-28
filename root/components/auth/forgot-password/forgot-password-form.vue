@@ -147,7 +147,7 @@ const submitForgotPasswordForm = async () => {
 
 .fetch-email-form {
   border: 1px solid #000;
-  padding: 50px 75px;
+  padding: 50px 55px;
   width: 424px;
 }
 
@@ -185,7 +185,8 @@ const submitForgotPasswordForm = async () => {
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
   .fetch-email-form {
-    width: unset;
+    padding: 50px 25px;
+    width: 375px;
   }
 }
 

@@ -220,7 +220,7 @@ const submitResetPasswordForm = async () => {
 
 .reset-password-form {
   border: 1px solid #000;
-  padding: 50px 75px;
+  padding: 50px 55px;
   /* display: flex;
   flex-direction: column;
   gap: 16px;  */
@@ -262,7 +262,8 @@ const submitResetPasswordForm = async () => {
 /* Further adjustments for smaller screens */
 @media screen and (max-width: 768px) {
   .reset-password-form {
-    width: unset;
+    padding: 50px 25px;
+    width: 375px;
   }
 }
 
