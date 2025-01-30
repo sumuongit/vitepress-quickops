@@ -83,7 +83,7 @@ const onDelete = async (id) => {
     }
     catch {
       localStorage.removeItem('authToken');
-      router.go('/');
+      router.go('/sign-in');
     }
   }
 };
@@ -184,7 +184,7 @@ const minimizetitle = (title, maxlength) => {
       </v-card>
       <!-- </a> -->
     </div>
-    <v-dialog v-model="dialog" class="custom-dialog" max-width="400">
+    <v-dialog v-model="dialog" max-width="400">
       <v-card class="pa-5 v-card-bg-color">
         <v-card-title class="d-flex justify-center text-h6">Confirm Deletion</v-card-title>
         <v-card-text>Are you sure you want to delete this blog <b>{{ props.title }}</b>?</v-card-text>

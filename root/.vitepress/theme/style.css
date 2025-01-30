@@ -291,3 +291,7 @@ p {
 .ql-container {
   height: 300px !important;  
 }
+
+.v-overlay__content {
+  align-items: center;
+}

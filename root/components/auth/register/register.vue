@@ -48,7 +48,7 @@ onMounted(async () => {
       //   withCredentials: true
       // });
       localStorage.removeItem('authToken');
-      router.go('/');
+      router.go('/sign-in');
     }
   }
 });

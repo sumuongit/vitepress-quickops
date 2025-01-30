@@ -20,15 +20,15 @@ const props = defineProps({
 
 const linkedinShareUrl = computed(
   () =>
-    `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${baseUrl}/blogs/${props.id}.html`)}`
+    `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${baseUrl}/blog-detail?id=${props.id}`)}`
 );
 const twitterShareUrl = computed(
   () =>
-    `https://twitter.com/intent/tweet?url=${encodeURIComponent(`${baseUrl}/blogs/${props.id}.html`)}`
+    `https://twitter.com/intent/tweet?url=${encodeURIComponent(`${baseUrl}/blog-detail?id=${props.id}`)}`
 );
 const facebookShareUrl = computed(
   () =>
-    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${baseUrl}/blogs/${props.id}.html`)}`
+    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${baseUrl}/blog-detail?id=${props.id}`)}`
 );
 </script>
 

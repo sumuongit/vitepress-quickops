@@ -1,6 +1,7 @@
 const blogmodel = require('../model/blog');
 const blogServiceLayer = require('../service/blog');
 const fs = require('fs').promises;
+const path = require('path');
 
 const blogService = new blogServiceLayer();
 
@@ -32,10 +33,51 @@ exports.create = async function (req, res) {
     }
 };
 
+// exports.read = async function (req, res) {
+//     try {
+//         const blogResponse = await blogService.read(req.params.id);       
+
+//         if (!blogResponse || !blogResponse.data) {
+//             return res.status(404).json({ error: 'Blog not found' });
+//         } else {
+//             res.status(200).json(blogResponse);
+//         }
+//     }
+//     catch (error) {
+//         res.status(500).json({
+//             success: false,
+//             message: error.message
+//         });
+//     }
+// };
+
+const replaceMetaTags = (html, blog) => {
+    return html
+        .replace(/__META_OG_TITLE__/g, blog.title)
+        .replace(/__META_OG_DESCRIPTION__/g, blog.description)
+        .replace(/__META_OG_IMAGE__/g, `${process.env.PRO_ORIGIN}/${blog.banner}`)
+        .replace(/__META_OG_URL__/g, `${process.env.PRO_ORIGIN}/blog-detail?id=${blog.id}`);
+};
+
 exports.read = async function (req, res) {
     try {
-        const blogToRead = await blogService.read(req.params.id);
-        res.status(200).json(blogToRead);
+        const blogResponse = await blogService.read(req.params.id);
+
+        if (!blogResponse || !blogResponse.data) {
+            return res.status(404).json({ error: 'Blog not found' });
+        }
+
+        const blogData = blogResponse.data;
+
+        // Read the template HTML file
+        const blogDetailFilePath = path.resolve(__dirname, '..', 'public', 'dist', 'index.html');
+        let htmlContent = await fs.readFile(blogDetailFilePath, 'utf-8');
+        htmlContent = replaceMetaTags(htmlContent, blogData);
+
+        res.json({
+            html: htmlContent,
+            data: blogResponse,
+        });
     }
     catch (error) {
         res.status(500).json({
@@ -59,16 +101,7 @@ exports.readAll = async function (req, res) {
 };
 
 exports.update = async function (req, res) {
-    try {
-        // const blogToUpdate = req.body;
-        // console.log(req.file)
-        // console.log(req.file.filename)
-        // console.log(req.body)
-
-        // if (!blogToUpdate.title || !blogToUpdate.author || !blogToUpdate.date || !blogToUpdate.category || !blogToUpdate.content || !blogToUpdate.description || !blogToUpdate.banner) {
-        //     return res.status(400).json({ message: "All fields are required." });
-        // }
-
+    try {   
         if (req.file) {
             req.body.banner = req.file.filename;
         }

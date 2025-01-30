@@ -42,7 +42,6 @@ app.use('/api', userRoute);
 app.use('/api', blogRoute);
 
 // Serve static files from the VitePress `dist` directory
-//app.use(express.static(path.join(__dirname, '..', 'root', '.vitepress', 'dist')));
 app.use(express.static(path.join(__dirname, 'public/image/blog')));
 app.use(express.static(path.join(__dirname, 'public/dist')));
 
@@ -63,9 +62,6 @@ app.post('/api/send-email-query', async (req, res) => {
 
 // Catch-all route to serve the index.html for any undefined routes (single-page app fallback)
 app.get('*', (req, res) => {
-    //res.sendFile(path.join(__dirname, '..', 'root', '.vitepress', 'dist', 'index.html'));
-    //console.log(`Serving index.html for: ${req.path}`);
-    //res.sendFile(path.join(__dirname, 'public/dist/index.html'));
     if (req.path === '/solutions') {
         res.sendFile(path.join(__dirname, 'public/dist/solutions.html'));
     } else if (req.path === '/pricing') {

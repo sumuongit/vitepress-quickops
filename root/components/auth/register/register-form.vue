@@ -144,7 +144,7 @@ const submitRegisterForm = async () => {
         //   withCredentials: true
         // });
         localStorage.removeItem('authToken');
-        router.go('/');
+        router.go('/sign-in');
       }
     } finally {
       snackbar.value = true;

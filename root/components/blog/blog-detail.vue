@@ -19,44 +19,37 @@ const blog = ref(null);
 const isLoading = ref(true);
 const error = ref(null);
 
+const updateMetaTags = (html) => {
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = html;
+
+    const metaTags = tempDiv.querySelectorAll("meta");
+    metaTags.forEach((meta) => {
+        //const name = meta.getAttribute("name") || meta.getAttribute("property");
+        const nameAttr = meta.getAttribute("name");
+        const propertyAttr = meta.getAttribute("property");
+
+        let existingMeta = document.querySelector(
+            nameAttr ? `meta[name='${nameAttr}']` : `meta[property='${propertyAttr}']`
+        );
+
+        //if (name) {
+        //let existingMeta = document.querySelector(`meta[name='${name}'], meta[property='${name}']`);
+        if (existingMeta) {
+            existingMeta.setAttribute("content", meta.getAttribute("content"));
+        } else {
+            document.head.appendChild(meta);
+        }
+        //}
+    });
+};
+
 const fetchBlogData = async (id) => {
     try {
         const response = await axios.get(`${baseUrl}/api/blog/read/${id}`);
-        blog.value = response.data.data;
-
-        // Set meta tags dynamically based on fetched blog data
-        const { title, description, banner } = blog.value;
-
-        // Update document title
-        document.title = title;
-
-        // Update meta description
-        let metaDescription = document.querySelector('meta[name="description"]');
-        if (!metaDescription) {
-            metaDescription = document.createElement('meta');
-            metaDescription.name = 'description';
-            document.head.appendChild(metaDescription);
-        }
-        metaDescription.content = description;
-
-        // Update Open Graph tags
-        const ogTags = [
-            { property: 'og:title', content: title },
-            { property: 'og:description', content: description },
-            { property: 'og:image', content: banner },
-            { property: 'og:url', content: `${window.location.origin}/blog-detail?id=${id}` },
-            { property: 'og:type', content: 'article' },
-        ];
-
-        ogTags.forEach((tag) => {
-            let metaTag = document.querySelector(`meta[property="${tag.property}"]`);
-            if (!metaTag) {
-                metaTag = document.createElement('meta');
-                metaTag.setAttribute('property', tag.property);
-                document.head.appendChild(metaTag);
-            }
-            metaTag.content = tag.content;
-        });
+        const { html, data } = response.data;
+        updateMetaTags(html);
+        blog.value = data.data;
     } catch (err) {
         error.value = err.response?.data?.error || 'Failed to fetch blog data.';
     } finally {
@@ -69,7 +62,6 @@ onMounted(async () => {
     const blogId = queryParams.get('id');
     if (blogId) {
         await fetchBlogData(blogId);
-        //setFrontmatter(blogData.value);
     } else {
         error.value = 'Blog ID is missing in the URL.';
     }

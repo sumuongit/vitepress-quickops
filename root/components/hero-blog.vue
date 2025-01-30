@@ -31,7 +31,7 @@ const signout = async () => {
       withCredentials: true
     });
     localStorage.removeItem('authToken');
-    router.go('/');
+    router.go('/sign-in');
   } catch (error) {
     console.error("Error during signout:", error);
   }
