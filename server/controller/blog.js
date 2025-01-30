@@ -56,7 +56,8 @@ const replaceMetaTags = (html, blog) => {
         .replace(/__META_OG_TITLE__/g, blog.title)
         .replace(/__META_OG_DESCRIPTION__/g, blog.description)
         .replace(/__META_OG_IMAGE__/g, `${process.env.PRO_ORIGIN}/${blog.banner}`)
-        .replace(/__META_OG_URL__/g, `${process.env.PRO_ORIGIN}/blog-detail?id=${blog.id}`);
+        .replace(/__META_OG_URL__/g, `${process.env.PRO_ORIGIN}/blog-detail?id=${blog.id}`)
+        .replace(/__META_OG_TYPE__/g, 'article');
 };
 
 exports.read = async function (req, res) {

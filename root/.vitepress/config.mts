@@ -12,7 +12,7 @@ export default defineConfig({
         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
         })(window,document,'script','dataLayer','GTM-P4C56NSB');`
     ],
-
+  
     ['meta', { name: 'google-site-verification', content: 'ILZaMCb8F__zBjmw45-GHAGKPuUkeYKbHVOLmf-mQtM' }],
 
     ["meta", { name: "description", content: "__META_OG_DESCRIPTION__" }],
@@ -20,6 +20,7 @@ export default defineConfig({
     ["meta", { property: "og:description", content: "__META_OG_DESCRIPTION__" }],
     ["meta", { property: "og:image", content: "__META_OG_IMAGE__" }],
     ["meta", { property: "og:url", content: "__META_OG_URL__" }],
+    ["meta", { property: "og:type", content: "__META_OG_TYPE__" }],
 
     ['link', { rel: 'icon', href: '/favicon.ico' }],
 
