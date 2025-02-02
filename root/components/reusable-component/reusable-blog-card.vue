@@ -272,6 +272,10 @@ a {
   .v-img {
     height: 200px;
   }
+
+  .blog-title {
+    font-size: 18px !important;
+  }
 }
 
 /* Further adjustments for smaller screens */

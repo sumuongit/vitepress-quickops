@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch, toRaw } from 'vue';
 import BlogDetailLayout from '../../components/blog/blog-detail-layout.vue';
 import BlogDetailTopBar from '../../components/blog/blog-detail-topbar.vue';
 import BlogDetailLeftBar from '../../components/blog/blog-detail-leftbar.vue';
@@ -19,43 +19,53 @@ const blog = ref(null);
 const isLoading = ref(true);
 const error = ref(null);
 
-const updateMetaTags = (html) => {
-    const tempDiv = document.createElement("div");
-    tempDiv.innerHTML = html;
+const updateMetaTags = (blog) => {
+    const blogRawData = toRaw(blog);
 
-    const metaTags = tempDiv.querySelectorAll("meta");
-    metaTags.forEach((meta) => {
-        //const name = meta.getAttribute("name") || meta.getAttribute("property");
-        const nameAttr = meta.getAttribute("name");
-        const propertyAttr = meta.getAttribute("property");
+    if (!blogRawData) return;
 
-        let existingMeta = document.querySelector(
-            nameAttr ? `meta[name='${nameAttr}']` : `meta[property='${propertyAttr}']`
-        );
+    document.title = blogRawData.title;
 
-        //if (name) {
-        //let existingMeta = document.querySelector(`meta[name='${name}'], meta[property='${name}']`);
-        if (existingMeta) {
-            existingMeta.setAttribute("content", meta.getAttribute("content"));
+    const metaTags = [
+        { name: "description", content: blogRawData.description },
+        { property: "og:title", content: blogRawData.title },
+        { property: "og:description", content: blogRawData.description },
+        { property: "og:image", content: `${baseUrl}/${blogRawData.banner}` },
+        { property: "og:url", content: `${baseUrl}/blog-detail?id=${blogRawData._id}` },
+        { property: "og:type", content: "article" }
+    ];
+
+    metaTags.forEach(({ name, property, content }) => {
+        let meta = document.querySelector(`meta[${name ? 'name' : 'property'}='${name || property}']`);
+        if (meta) {
+            meta.setAttribute("content", content);
         } else {
+            meta = document.createElement("meta");
+            if (name) meta.setAttribute("name", name);
+            if (property) meta.setAttribute("property", property);
+            meta.setAttribute("content", content);
             document.head.appendChild(meta);
         }
-        //}
     });
 };
 
 const fetchBlogData = async (id) => {
     try {
         const response = await axios.get(`${baseUrl}/api/blog/read/${id}`);
-        const { html, data } = response.data;
-        updateMetaTags(html);
-        blog.value = data.data;
+        blog.value = response.data.data;
     } catch (err) {
         error.value = err.response?.data?.error || 'Failed to fetch blog data.';
     } finally {
         isLoading.value = false;
     }
 };
+
+// Watch for blog data change and update meta tags dynamically
+watch(blog, (newValue) => {
+    if (newValue) {
+        updateMetaTags(newValue);
+    }
+});
 
 onMounted(async () => {
     const queryParams = new URLSearchParams(window.location.search);

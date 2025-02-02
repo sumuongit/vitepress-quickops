@@ -12,7 +12,7 @@ export default defineConfig({
         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
         })(window,document,'script','dataLayer','GTM-P4C56NSB');`
     ],
-  
+
     ['meta', { name: 'google-site-verification', content: 'ILZaMCb8F__zBjmw45-GHAGKPuUkeYKbHVOLmf-mQtM' }],
 
     ["meta", { name: "description", content: "__META_OG_DESCRIPTION__" }],
