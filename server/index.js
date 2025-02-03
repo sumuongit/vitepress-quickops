@@ -1,9 +1,14 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const fs = require('fs').promises;
 const userRoute = require('./routes/user');
 const blogRoute = require('./routes/blog');
 const cookieParser = require('cookie-parser');
 const sendEmailQuery = require("../server/utils/send-email-query");
+
+
+const blogServiceLayer = require('./service/blog');
+const blogService = new blogServiceLayer();
 
 const cors = require('cors');
 const path = require('path');
@@ -58,6 +63,38 @@ app.post('/api/send-email-query', async (req, res) => {
         console.error('Error sending email:', error);
         return res.status(500).json({ error: 'Internal server error' });
     }
+});
+
+const replaceMetaTags = (html, blog) => {
+    const updatedHtml = html
+        .replace(/__META_OG_TITLE__/g, blog.title)
+        .replace(/__META_OG_DESCRIPTION__/g, blog.description)
+        .replace(/__META_OG_IMAGE__/g, `${process.env.PRO_ORIGIN}/${blog.banner}`)
+        .replace(/__META_OG_URL__/g, `${process.env.PRO_ORIGIN}/blog-detail?id=${blog.id}`)
+        .replace(/__META_OG_TYPE__/g, 'article');
+
+    return updatedHtml;
+};
+
+app.get('/blog-detail', async (req, res) => {   
+    const userAgent = req.headers['user-agent'];
+    const isCrawler = /(googlebot|bot|crawl|slurp|spider|facebookexternalhit|LinkedInBot|Twitterbot)/i.test(userAgent);
+
+    if (isCrawler) {
+        const blogResponse = await blogService.read(req.query.id);
+        if (!blogResponse || !blogResponse.data) {
+            return res.status(404).send('Blog not found');
+        }
+
+        const blogDetailFilePath = path.resolve(__dirname, 'public', 'dist', 'blog-detail.html');
+        let htmlContent = await fs.readFile(blogDetailFilePath, 'utf-8');
+        htmlContent = replaceMetaTags(htmlContent, blogResponse.data);
+
+        res.setHeader('Content-Type', 'text/html');
+        return res.send(htmlContent);
+    }
+
+    res.sendFile(path.join(__dirname, 'public', 'dist', 'index.html'));
 });
 
 // Catch-all route to serve the index.html for any undefined routes (single-page app fallback)
