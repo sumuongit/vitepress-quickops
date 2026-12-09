@@ -1,59 +1,222 @@
-## Table of Contents
+# QuickOps Website
 
-- [General Info](#general-info)
-- [Technologies](#technologies)
-- [Setup](#setup)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
+A full-stack website developed for QuickOps, using VitePress and Vue.js for the frontend and Node.js, Express.js and MongoDB for backend services.
 
-## General Info
+The application provides a product website with content management capabilities, user authentication, blog publishing and contact enquiry functionality.
 
-This is QuickOps Website
+## Features
 
-## Technologies
+### Website and Frontend
+- Product website built with VitePress and Vue.js.
+- Responsive user interface using Vuetify.
+- Website pages for product information, solutions, pricing and contact enquiries.
+- Blog listing and individual blog detail pages.
+- Rich-text content editing using Vue Quill.
+- HTTP communication with backend services using Axios.
 
-This application is created with:
+### User Authentication
+- User registration and sign-in.
+- JWT-based authentication.
+- Access token and refresh token handling.
+- Secure password hashing using bcrypt.
+- Forgot-password and password-reset functionality.
+- Token validation and sign-out functionality.
 
-- VS Code
-- VitePress
-- VueJS
+### Blog Management
+- Create, read, update and delete blog posts.
+- Blog content management with title, author, category, date and description.
+- Blog banner image upload.
+- Dynamic blog detail pages.
+- Open Graph metadata generation for social media sharing and search engine crawlers.
 
-## Setup
+### Contact Enquiries
+- Contact form submission.
+- Backend email processing using Nodemailer.
+- SMTP-based email integration.
 
-To clone and run this repository you will need [Git](https://git-scm.com/) installed on your computer. From your command line:
+## Technology Stack
 
+| Category | Technologies |
+|---|---|
+| Frontend | VitePress, Vue.js |
+| UI Framework | Vuetify |
+| Rich Text Editor | Vue Quill |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| API Communication | Axios, REST APIs |
+| File Upload | Multer |
+| Email | Nodemailer, SMTP |
+| Development Tools | ESLint, Prettier, Nodemon |
+
+## Project Structure
+
+```text
+vitepress-quickops/
+│
+├── root/
+│   ├── .vitepress/
+│   │   └── config.mts
+│   └── ...                 # VitePress website source
+│
+├── server/
+│   ├── controller/         # Request controllers
+│   ├── data/               # Data access layer
+│   ├── middleware/         # Authentication and upload middleware
+│   ├── model/              # Mongoose models
+│   ├── routes/             # API routes
+│   ├── service/            # Business logic
+│   ├── utils/              # Email and utility functions
+│   └── index.js            # Express application entry point
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
 ```
-# Clone this repository
-$ git clone https://172.17.18.200/aes-cloud/quickops-website.git
-# Go into the repository
-$ cd quickops-website
+
+## Prerequisites
+
+Make sure the following are installed:
+
+- Node.js and npm
+- MongoDB database
+- Git
+- A code editor such as Visual Studio Code
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/sumuongit/vitepress-quickops.git
+
+cd vitepress-quickops
 ```
 
-## Installation
+### 2. Install Frontend Dependencies
 
-```
-# Install dependencies
+From the project root directory:
+
+```bash
 npm install
-
-# Or if using Yarn
-yarn install
 ```
 
-## Usage
+### 3. Install Backend Dependencies
 
+```bash
+cd server
+npm install
+cd ..
 ```
-# Run the development server
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the appropriate server configuration directory and configure the following variables:
+
+```env
+NODE_ENV=development
+PORT=5004
+
+DATABASE_CONN=your_mongodb_connection_string
+SECRET_KEY=your_jwt_secret
+
+DEV_ORIGIN=http://localhost:4202
+PRO_ORIGIN=your_production_website_url
+
+SMTP_HOST=your_smtp_host
+SMTP_PORT=your_smtp_port
+SMTP_USER=your_smtp_username
+SMTP_PASS=your_smtp_password
+
+EMAIL_FROM=your_sender_email
+EMAIL_TO=your_receiver_email
+```
+
+Use appropriate values for your local environment. Do not commit actual credentials or secrets to the repository.
+
+### 5. Run the Application
+
+From the project root directory:
+
+```bash
+npm run dev
+```
+
+This starts the VitePress development server and the Express backend server concurrently.
+
+The VitePress development server uses port `4202` by default, while the Express backend uses port `5004` unless configured otherwise.
+
+### 6. Run the Frontend Separately
+
+```bash
 npm run root:dev
-
-# Or if using Yarn
-yarn root:dev
 ```
 
-## Contributing
+### 7. Build the Frontend
 
-- Fork the repository
-- Create a topic branch
-- Implement your feature or bug fix
-- Add, commit, and push your changes
-- Submit a pull request
+```bash
+npm run root:build
+```
+
+### 8. Run Code Linting
+
+```bash
+npm run lint
+```
+
+## Backend API Overview
+
+The Express backend exposes REST API endpoints for authentication, blog management and contact enquiries.
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/signin` | Authenticate a user |
+| POST | `/api/auth/signout` | Sign out |
+| POST | `/api/auth/refreshToken` | Refresh access token |
+| POST | `/api/auth/forgotPassword` | Request password reset |
+| POST | `/api/auth/validateResetToken` | Validate password reset token |
+| POST | `/api/auth/resetPassword` | Reset password |
+
+### Blog Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/blog/create` | Create a blog post |
+| GET | `/api/blog/read/:id` | Retrieve a blog post |
+| GET | `/api/blog/read-all` | Retrieve all blog posts |
+| PATCH | `/api/blog/update/:id` | Update a blog post |
+| DELETE | `/api/blog/delete/:id` | Delete a blog post |
+
+The create, update and delete operations require authentication middleware.
+
+### Contact Enquiries
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/send-email-query` | Submit a contact enquiry |
+
+## Application Architecture
+
+The application follows a frontend-backend architecture:
+
+1. **Frontend:** VitePress and Vue.js provide the website interface and user interactions.
+2. **API Layer:** Express.js exposes REST endpoints for authentication, blog management and contact enquiries.
+3. **Business Logic:** Controllers and service layers handle application operations.
+4. **Data Access:** Mongoose manages communication with MongoDB.
+5. **Authentication:** JWT-based access tokens and refresh tokens support authenticated operations.
+6. **Email Integration:** Nodemailer handles email delivery through the configured SMTP service.
+
+## Development Notes
+
+- The frontend and backend maintain separate dependency configurations.
+- MongoDB connection details and authentication secrets are configured through environment variables.
+- The production deployment requires the frontend build output to be made available to the Express server's static-file directory.
+- SMTP configuration is required for email-related functionality.
+
+## License
+
+Add a repository-level license only if you have the rights to license the project and its included components.
