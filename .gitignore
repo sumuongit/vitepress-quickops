@@ -1,7 +1,65 @@
+
+# Dependencies
 node_modules/
+server/node_modules/
+
+# VitePress generated files
 root/.vitepress/dist/
 root/.vitepress/cache/
-
-server/node_modules/
-server/public/dist/
 server/.vitepress/
+
+# Build output
+server/public/dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Local environment overrides
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Runtime files
+*.pid
+*.pid.lock
+*.seed
+
+# Cache
+.cache/
+.npm/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# Coverage reports
+coverage/
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# IDE and editor files
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Diagnostic reports
+report.*.json

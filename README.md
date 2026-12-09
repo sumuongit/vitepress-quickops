@@ -112,28 +112,36 @@ cd ..
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the appropriate server configuration directory and configure the following variables:
+The project uses separate environment configurations for the VitePress frontend and Express backend.
 
-```env
-NODE_ENV=development
-PORT=5004
+**Backend configuration**
 
-DATABASE_CONN=your_mongodb_connection_string
-SECRET_KEY=your_jwt_secret
+Copy the root environment template:
 
-DEV_ORIGIN=http://localhost:4202
-PRO_ORIGIN=your_production_website_url
-
-SMTP_HOST=your_smtp_host
-SMTP_PORT=your_smtp_port
-SMTP_USER=your_smtp_username
-SMTP_PASS=your_smtp_password
-
-EMAIL_FROM=your_sender_email
-EMAIL_TO=your_receiver_email
+```bash
+cp .env.example .env
 ```
 
-Use appropriate values for your local environment. Do not commit actual credentials or secrets to the repository.
+Configure the MongoDB connection, JWT secret, frontend origins and SMTP credentials in the root `.env` file.
+
+**Frontend configuration**
+
+Copy the VitePress environment template:
+
+```bash
+cp root/.env.example root/.env
+```
+
+Configure the development and production API base URLs:
+
+```env
+VITE_DEV_BASE_URL=http://localhost:5004
+VITE_PRO_BASE_URL=https://quickops.io
+```
+
+Update these values according to your local and production environments.
+
+**Important:** Environment files contain configuration values and potentially sensitive credentials. Do not commit `.env` files to version control. The `.env.example` files contain placeholders for reference and should not contain actual secrets.
 
 ### 5. Run the Application
 
